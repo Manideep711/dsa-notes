@@ -1,3 +1,6 @@
+import { BIT_DS } from "./ds/bit_manipulation/index.js";
+import { SORTING_DS } from "./ds/sorting/index.js";
+import { HASHING_DS } from "./ds/hashing/index.js";
 import { BINARY_SEARCH_DS } from "./ds/binary_search/index.js";
 import { SLIDING_WINDOW_DS } from "./ds/sliding_window/index.js";
 import { RECURSION_DS } from "./ds/recursion_backtracking/index.js";
@@ -13,6 +16,9 @@ import { DP_DS } from "./ds/dp/index.js";
 
 // Add one imported note file here, then append it to DATA.
 export const DATA = [
+  BIT_DS,
+  SORTING_DS,
+  HASHING_DS,
   BINARY_SEARCH_DS,
   SLIDING_WINDOW_DS,
   RECURSION_DS,
