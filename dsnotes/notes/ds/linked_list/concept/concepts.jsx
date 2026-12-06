@@ -80,7 +80,7 @@ export const llConceptsTab = {
           </figure>
 
           <div className="trick-box">
-            <div className="trick-title">ShashCode Golden Rules for Linked Lists</div>
+            <div className="trick-title">Golden Rules for Linked Lists</div>
             <ul className="ds-ul" style={{ marginBottom: 0 }}>
               <li>
                 <strong className="ds-strong">Never Mutate <code className="ds-code">head</code> Directly:</strong>{" "}
@@ -112,7 +112,7 @@ export const llConceptsTab = {
               {"  "}<span className="fn">Node</span>(<span className="type">T</span> data) {"{ "}
               <span className="kw">this</span>.data = data; <span className="kw">this</span>.next = <span className="kw">null</span>; {"}\n"}
               {"}\n\n"}
-              <span className="cmt">// Insert at 1-based position (ShashCode MyLinkedList)</span>{"\n"}
+              <span className="cmt">// Insert at 1-based position (MyLinkedList)</span>{"\n"}
               <span className="kw">public void</span> <span className="fn">insertNode</span>(<span className="kw">int</span> data, <span className="kw">int</span> position) {"{\n"}
               {"  "}<span className="kw">if</span> (position &gt; size + <span className="num">1</span> || position &lt;= <span className="num">0</span>) <span className="kw">return</span>;{"\n"}
               {"  "}<span className="kw">if</span> (position == <span className="num">1</span>) {"{ "}
@@ -415,7 +415,7 @@ export const llConceptsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cmt">// 1. Iterative Reversal — O(N) time, O(1) space (ShashCode Lecture 147)</span>{"\n"}
+              <span className="cmt">// 1. Iterative Reversal — O(N) time, O(1) space </span>{"\n"}
               <span className="kw">public</span> <span className="type">ListNode</span> <span className="fn">reverseList</span>(<span className="type">ListNode</span> head) {"{\n"}
               {"  "}<span className="type">ListNode</span> prev = <span className="kw">null</span>;{"\n"}
               {"  "}<span className="type">ListNode</span> cur = head;{"\n"}

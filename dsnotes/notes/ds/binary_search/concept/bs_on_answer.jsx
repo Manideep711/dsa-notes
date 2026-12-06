@@ -115,7 +115,7 @@ export const bsAnswerTab = {
 
           <div className="trick-box">
             <div className="trick-title">
-              ShashCode 3-Step Checklist for Any BS on Answer Problem
+              3-Step Checklist for Any BS on Answer Problem
             </div>
             <ol className="ds-steps" style={{ marginBottom: 0 }}>
               <li>
@@ -198,7 +198,7 @@ export const bsAnswerTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Lecture 048: Aggressive Cows — O(N log N + N log(max - min))</span>{"\n"}
+              <span className="cm">// Aggressive Cows — O(N log N + N log(max - min))</span>{"\n"}
               <span className="kw">public int</span> <span className="fn">aggressiveCows</span>(<span className="kw">int</span>[] stalls, <span className="kw">int</span> k) {"{\n"}
               {"  "}<span className="type">Arrays</span>.<span className="fn">sort</span>(stalls);{"\n"}
               {"  "}<span className="kw">int</span> n = stalls.length, start = <span className="type">Integer</span>.MAX_VALUE;{"\n"}
@@ -309,7 +309,7 @@ export const bsAnswerTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Lecture 048: Allocate Minimum Pages — O(N log(sum - max))</span>{"\n"}
+              <span className="cm">// Allocate Minimum Pages — O(N log(sum - max))</span>{"\n"}
               <span className="kw">public int</span> <span className="fn">findPages</span>(<span className="kw">int</span>[] arr, <span className="kw">int</span> k) {"{\n"}
               {"  "}<span className="kw">if</span> (k &gt; arr.length) <span className="kw">return</span> -<span className="num">1</span>;{"\n"}
               {"  "}<span className="kw">int</span> start = <span className="num">0</span>, end = <span className="num">0</span>;{"\n"}
@@ -366,7 +366,7 @@ export const bsAnswerTab = {
           </p>
 
           <div className="callout proof">
-            <div className="callout-label">ShashCode Partition Rule — Cross-Check l1 &le; r2 &amp;&amp; l2 &le; r1</div>
+            <div className="callout-label">Partition Rule — Cross-Check l1 &le; r2 &amp;&amp; l2 &le; r1</div>
             Total left-half size is <code className="ds-code">N / 2</code> where{" "}
             <code className="ds-code">N = n₁ + n₂</code>. Once we pick{" "}
             <code className="ds-code">cut1</code> elements from <code className="ds-code">nums1</code>,
@@ -430,7 +430,7 @@ export const bsAnswerTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Lecture 049: LeetCode 4 — Median of Two Sorted Arrays (O(log(min(n1, n2))))</span>{"\n"}
+              <span className="cm">// LeetCode 4 — Median of Two Sorted Arrays (O(log(min(n1, n2))))</span>{"\n"}
               <span className="kw">public double</span> <span className="fn">findMedianSortedArrays</span>(<span className="kw">int</span>[] nums1, <span className="kw">int</span>[] nums2) {"{\n"}
               {"  "}<span className="kw">if</span> (nums1.length &gt; nums2.length) <span className="kw">return</span> <span className="fn">findMedianSortedArrays</span>(nums2, nums1);{"\n"}
               {"  "}<span className="kw">int</span> n1 = nums1.length, n2 = nums2.length, N = n1 + n2;{"\n"}

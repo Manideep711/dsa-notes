@@ -138,7 +138,7 @@ export const queueConceptsTab = {
               </p>
             </div>
             <div className="prop-card">
-              <h4 className="ds-h4" style={{ color: tokens.accent2 }}>SIZE COUNTER (SHASHCODE)</h4>
+              <h4 className="ds-h4" style={{ color: tokens.accent2 }}>SIZE COUNTER (SIZE COUNTER)</h4>
               <p className="ds-p" style={{ marginBottom: 0 }}>
                 Track <code className="ds-code">size</code> explicitly (<code className="ds-code">0..capacity</code>)
                 with <code className="ds-code">front = rear = -1</code>.{" "}
@@ -297,7 +297,7 @@ export const queueConceptsTab = {
           </table>
 
           <div className="callout info">
-            <div className="callout-label">ShashCode Optimization Note</div>
+            <div className="callout-label">Optimization Note</div>
             In Queue-via-Stacks, compromising <code className="ds-code">enqueue</code>{" "}
             makes both <code className="ds-code">dequeue()</code> and <code className="ds-code">peek()</code>{" "}
             run in <code className="ds-code">O(1)</code> without shifting elements back and forth on every read.

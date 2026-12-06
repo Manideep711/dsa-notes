@@ -77,7 +77,7 @@ export const graphCyclesTopoTab = {
           </figure>
 
           <div className="trick-box">
-            <div className="trick-title">ShashCode Edge-Case Checklist (Undirected DFS)</div>
+            <div className="trick-title">Edge-Case Checklist (Undirected DFS)</div>
             <ul className="ds-ul" style={{ marginBottom: 0 }}>
               <li>
                 <strong className="ds-strong">Disconnected Components:</strong> Never start
@@ -96,7 +96,7 @@ export const graphCyclesTopoTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Undirected Cycle Detection using DFS (ShashCode)</span>{"\n"}
+              <span className="cm">// Undirected Cycle Detection using DFS </span>{"\n"}
               <span className="kw">public boolean</span> <span className="fn">checkIfCycle</span>(<span className="kw">int</span> src, <span className="kw">int</span> parent, <span className="type">ArrayList</span>&lt;<span className="type">ArrayList</span>&lt;<span className="type">Integer</span>&gt;&gt; adj, <span className="kw">boolean</span>[] visited) {"{\n"}
               {"  "}visited[src] = <span className="kw">true</span>;{"\n"}
               {"  "}<span className="kw">for</span> (<span className="kw">int</span> neighbour : adj.<span className="fn">get</span>(src)) {"{\n"}
@@ -210,7 +210,7 @@ export const graphCyclesTopoTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Directed Cycle Detection using DFS (ShashCode)</span>{"\n"}
+              <span className="cm">// Directed Cycle Detection using DFS </span>{"\n"}
               <span className="kw">public boolean</span> <span className="fn">dfs</span>(<span className="kw">int</span> src, <span className="kw">boolean</span>[] visited, <span className="type">ArrayList</span>&lt;<span className="type">ArrayList</span>&lt;<span className="type">Integer</span>&gt;&gt; adj, <span className="kw">boolean</span>[] pathVisited) {"{\n"}
               {"  "}visited[src] = <span className="kw">true</span>;{"\n"}
               {"  "}pathVisited[src] = <span className="kw">true</span>;{"\n"}
@@ -323,7 +323,7 @@ export const graphCyclesTopoTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Kahn&apos;s Algorithm — Topological Sort + Cycle Check (ShashCode)</span>{"\n"}
+              <span className="cm">// Kahn&apos;s Algorithm — Topological Sort + Cycle Check </span>{"\n"}
               <span className="kw">static int</span>[] <span className="fn">topoSort</span>(<span className="kw">int</span> V, <span className="type">ArrayList</span>&lt;<span className="type">ArrayList</span>&lt;<span className="type">Integer</span>&gt;&gt; adj) {"{\n"}
               {"  "}<span className="kw">int</span>[] indegree = <span className="kw">new int</span>[V];{"\n"}
               {"  "}<span className="kw">for</span> (<span className="kw">int</span> u = <span className="num">0</span>; u &lt; adj.<span className="fn">size</span>(); u++) {"{\n"}

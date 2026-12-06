@@ -51,7 +51,7 @@ export const trieConceptsTab = {
           </div>
 
           <div className="trick-box">
-            <div className="trick-title">ShashCode Interview &amp; Design Tips</div>
+            <div className="trick-title">Interview &amp; Design Tips</div>
             <ul className="ds-ul" style={{ marginBottom: 0 }}>
               <li>
                 <strong className="ds-strong">Google Go-To Question:</strong>{" "}

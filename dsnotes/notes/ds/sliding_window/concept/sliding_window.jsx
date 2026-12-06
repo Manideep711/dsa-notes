@@ -141,7 +141,7 @@ export const slidingWindowTab = {
           </pre>
 
           <div className="callout info">
-            <div className="callout-label">2-Loop Variant (ShashCode Lecture 79)</div>
+            <div className="callout-label">2-Loop Variant </div>
             You can also compute the first <code className="ds-code">k</code> elements in a
             setup loop, then run a single <code className="ds-code">for (int i = 1; i &lt; n - k + 1; i++)</code>{" "}
             loop doing <code className="ds-code">sum = sum - arr[i - 1] + arr[i + k - 1]</code>.
@@ -248,8 +248,7 @@ export const slidingWindowTab = {
             Given a string <code className="ds-code">s</code>, find the length of the
             longest substring without duplicate characters. A basic{" "}
             <code className="ds-code">HashSet</code> shrinks <code className="ds-code">left</code>{" "}
-            one step at a time (<code className="ds-code">O(2n)</code>). ShashCode&apos;s
-            optimized <code className="ds-code">HashMap&lt;Character, Integer&gt;</code>{" "}
+            one step at a time (<code className="ds-code">O(2n)</code>). optimized <code className="ds-code">HashMap&lt;Character, Integer&gt;</code>{" "}
             stores <code className="ds-code">j + 1</code> (the{" "}
             <strong className="ds-strong">next valid index</strong>) so{" "}
             <code className="ds-code">i</code> jumps directly past the duplicate in{" "}
@@ -257,7 +256,7 @@ export const slidingWindowTab = {
           </p>
 
           <div className="trick-box">
-            <div className="trick-title">Speaker Trick-Box: Why Math.max(map.get(ch), i) is Mandatory</div>
+            <div className="trick-title">Interview Tip: Why Math.max(map.get(ch), i) is Mandatory</div>
             <p className="ds-p" style={{ marginBottom: 0 }}>
               Consider <code className="ds-code">s = &quot;abba&quot;</code>. At{" "}
               <code className="ds-code">j = 2</code> (<code className="ds-code">&apos;b&apos;</code>),{" "}
@@ -293,7 +292,7 @@ export const slidingWindowTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// ShashCode Lecture 84: O(n) Single-Pass, O(min(n, charset)) Space</span>{"\n"}
+              <span className="cm">// O(n) Single-Pass, O(min(n, charset)) Space</span>{"\n"}
               <span className="kw">public int</span> <span className="fn">lengthOfLongestSubstring</span>(<span className="type">String</span> s) {"{\n"}
               {"  "}<span className="kw">int</span> n = s.<span className="fn">length</span>(), ans = <span className="num">0</span>;{"\n"}
               {"  "}<span className="type">Map</span>&lt;<span className="type">Character</span>, <span className="type">Integer</span>&gt; charToNextIndex = <span className="kw">new</span> <span className="type">HashMap</span>&lt;&gt;();{"\n\n"}
@@ -335,7 +334,7 @@ export const slidingWindowTab = {
           </p>
 
           <div className="trick-box">
-            <div className="trick-title">Speaker Trick-Box: How freqMap &amp; uniqueCharCount Work</div>
+            <div className="trick-title">Interview Tip: How freqMap &amp; uniqueCharCount Work</div>
             <ul className="ds-ul">
               <li>
                 <strong className="ds-strong">Expansion (<code className="ds-code">windowEnd</code>):</strong>{" "}
@@ -382,7 +381,7 @@ export const slidingWindowTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// ShashCode Lecture 86: O(M + 2N) ~ O(N + M) Time, O(M) Space</span>{"\n"}
+              <span className="cm">// O(M + 2N) ~ O(N + M) Time, O(M) Space</span>{"\n"}
               <span className="kw">public</span> <span className="type">String</span> <span className="fn">minWindow</span>(<span className="type">String</span> s, <span className="type">String</span> t) {"{\n"}
               {"  "}<span className="type">HashMap</span>&lt;<span className="type">Character</span>, <span className="type">Integer</span>&gt; freqMap = <span className="kw">new</span> <span className="type">HashMap</span>&lt;&gt;();{"\n"}
               {"  "}<span className="kw">for</span> (<span className="kw">int</span> i = <span className="num">0</span>; i &lt; t.<span className="fn">length</span>(); i++) {"{\n"}

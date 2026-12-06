@@ -24,7 +24,7 @@ export const bsConceptsTab = {
           </p>
 
           <div className="callout info">
-            <div className="callout-label">ShashCode Intuition — The Dictionary Analogy</div>
+            <div className="callout-label">Core Intuition — The Dictionary Analogy</div>
             When you look up a word in a physical dictionary, you never read page 1,
             page 2, page 3... You open near the middle: if your word comes alphabetically
             before that page, you tear away the entire right half; if it comes after,
@@ -34,7 +34,7 @@ export const bsConceptsTab = {
 
           <div className="trick-box">
             <div className="trick-title">
-              ShashCode Rule — Why mid = start + (end - start) / 2?
+              Key Rule — Why mid = start + (end - start) / 2?
             </div>
             <p className="ds-p" style={{ marginBottom: 6 }}>
               Writing <code className="ds-code">(start + end) / 2</code> is a classic
@@ -111,7 +111,7 @@ export const bsConceptsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Lecture 043: Order-Agnostic Binary Search (Ascending or Descending)</span>{"\n"}
+              <span className="cm">// Order-Agnostic Binary Search (Ascending or Descending)</span>{"\n"}
               <span className="kw">static int</span> <span className="fn">binarySearchOrderAgnostic</span>(<span className="kw">int</span>[] arr, <span className="kw">int</span> target) {"{\n"}
               {"  "}<span className="kw">int</span> start = <span className="num">0</span>, end = arr.length - <span className="num">1</span>;{"\n"}
               {"  "}<span className="kw">boolean</span> isAsc = arr[start] &lt;= arr[end];{"\n"}
@@ -187,7 +187,7 @@ export const bsConceptsTab = {
 
           <div className="trick-box">
             <div className="trick-title">
-              ShashCode Formula — Count of Occurrences in O(log N)
+              Key Formula — Count of Occurrences in O(log N)
             </div>
             Run Binary Search twice with a boolean flag{" "}
             <code className="ds-code">isFirst</code>: when{" "}
@@ -238,7 +238,7 @@ export const bsConceptsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Lecture 044: First/Last Occurrence + Floor &amp; Ceil</span>{"\n"}
+              <span className="cm">// First/Last Occurrence + Floor &amp; Ceil</span>{"\n"}
               <span className="kw">static int</span> <span className="fn">firstOrLast</span>(<span className="kw">int</span>[] arr, <span className="kw">int</span> target, <span className="kw">boolean</span> isFirst) {"{\n"}
               {"  "}<span className="kw">int</span> ans = -<span className="num">1</span>, start = <span className="num">0</span>, end = arr.length - <span className="num">1</span>;{"\n"}
               {"  "}<span className="kw">while</span> (start &lt;= end) {"{\n"}
@@ -373,7 +373,7 @@ export const bsConceptsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Lecture 047: LeetCode 33 — Search in Rotated Sorted Array (O(log n))</span>{"\n"}
+              <span className="cm">// LeetCode 33 — Search in Rotated Sorted Array (O(log n))</span>{"\n"}
               <span className="kw">public int</span> <span className="fn">search</span>(<span className="kw">int</span>[] arr, <span className="kw">int</span> target) {"{\n"}
               {"  "}<span className="kw">int</span> start = <span className="num">0</span>, end = arr.length - <span className="num">1</span>;{"\n"}
               {"  "}<span className="kw">while</span> (start &lt;= end) {"{\n"}
@@ -501,7 +501,7 @@ export const bsConceptsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// Lecture 046: LeetCode 852 — Peak Index in a Mountain Array (O(log n))</span>{"\n"}
+              <span className="cm">// LeetCode 852 — Peak Index in a Mountain Array (O(log n))</span>{"\n"}
               <span className="kw">public int</span> <span className="fn">peakIndexInMountainArray</span>(<span className="kw">int</span>[] arr) {"{\n"}
               {"  "}<span className="kw">int</span> n = arr.length, start = <span className="num">0</span>, end = n - <span className="num">1</span>;{"\n"}
               {"  "}<span className="kw">while</span> (start &lt;= end) {"{\n"}

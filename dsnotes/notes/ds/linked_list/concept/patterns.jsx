@@ -85,7 +85,7 @@ export const llPatternsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cmt">// ShashCode Lecture 143 — Middle of the Linked List (LC 876)</span>{"\n"}
+              <span className="cmt">// Middle of the Linked List (LC 876)</span>{"\n"}
               <span className="kw">public</span> <span className="type">ListNode</span> <span className="fn">middleNode</span>(<span className="type">ListNode</span> head) {"{\n"}
               {"  "}<span className="type">ListNode</span> slow = head;{"\n"}
               {"  "}<span className="type">ListNode</span> fast = head;{"\n"}
@@ -99,7 +99,7 @@ export const llPatternsTab = {
           </pre>
 
           <div className="trick-box">
-            <div className="trick-title">ShashCode Fast &amp; Slow Family of Problems</div>
+            <div className="trick-title">Fast &amp; Slow Family of Problems</div>
             <ul className="ds-ul" style={{ marginBottom: 0 }}>
               <li>
                 <strong className="ds-strong">Delete Middle Node (LC 2095):</strong>{" "}
@@ -221,7 +221,7 @@ export const llPatternsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cmt">// ShashCode Lecture 149 — Cycle Detection (LC 141) &amp; Cycle Start (LC 142)</span>{"\n"}
+              <span className="cmt">// Cycle Detection (LC 141) &amp; Cycle Start (LC 142)</span>{"\n"}
               <span className="kw">public</span> <span className="type">ListNode</span> <span className="fn">detectCycle</span>(<span className="type">ListNode</span> head) {"{\n"}
               {"  "}<span className="type">ListNode</span> slow = head, fast = head;{"\n"}
               {"  "}<span className="kw">boolean</span> hasCycle = <span className="kw">false</span>;{"\n\n"}
@@ -348,7 +348,7 @@ export const llPatternsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cmt">// ShashCode Lecture 151 — Reverse Nodes in k-Group (LC 25)</span>{"\n"}
+              <span className="cmt">// Reverse Nodes in k-Group (LC 25)</span>{"\n"}
               <span className="kw">private int</span> <span className="fn">findLen</span>(<span className="type">ListNode</span> head) {"{\n"}
               {"  "}<span className="kw">int</span> c = <span className="num">0</span>;{"\n"}
               {"  "}<span className="kw">while</span> (head != <span className="kw">null</span>) {"{ "}head = head.next; c++; {"}\n"}

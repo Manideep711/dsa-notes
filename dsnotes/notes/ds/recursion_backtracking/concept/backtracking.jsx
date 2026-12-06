@@ -28,7 +28,7 @@ export const backtrackingTab = {
           </p>
 
           <div className="callout info">
-            <div className="callout-label">ShashCode Intuition — Why Unchoose (Undo) Is Mandatory</div>
+            <div className="callout-label">Core Intuition — Why Unchoose (Undo) Is Mandatory</div>
             Unlike passing a brand-new <code className="ds-code">String</code>{" "}
             by value, objects like <code className="ds-code">char[][] board</code>{" "}
             or <code className="ds-code">boolean[][] visited</code> live on the
@@ -171,7 +171,7 @@ export const backtrackingTab = {
 
           <div className="trick-box">
             <div className="trick-title">
-              ShashCode Optimization — O(1) Diagonal Hashing
+              Optimization — O(1) Diagonal Hashing
             </div>
             Scanning 3 directions takes <code className="ds-code">O(n)</code> per
             placement. You can make <code className="ds-code">isSafe</code>{" "}
@@ -229,7 +229,7 @@ export const backtrackingTab = {
 
           <div className="trick-box">
             <div className="trick-title">
-              ShashCode Trick — Why &quot;DLRU&quot; Order Gives Sorted Output Free
+              Pro Tip — Why &quot;DLRU&quot; Order Gives Sorted Output Free
             </div>
             Since ASCII order is <code className="ds-code">&apos;D&apos; &lt; &apos;L&apos; &lt; &apos;R&apos; &lt; &apos;U&apos;</code>,
             exploring neighbors in the exact sequence{" "}

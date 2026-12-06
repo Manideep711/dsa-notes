@@ -87,7 +87,7 @@ export const stackConceptsTab = {
           </div>
 
           <div className="trick-box">
-            <div className="trick-title">Speaker Trick-Box: Lazy Deletion &amp; Sentinels</div>
+            <div className="trick-title">Interview Tip: Lazy Deletion &amp; Sentinels</div>
             <ul className="ds-ul">
               <li>
                 <strong className="ds-strong">Why <code className="ds-code">pop()</code> is O(1) without shifting:</strong>{" "}

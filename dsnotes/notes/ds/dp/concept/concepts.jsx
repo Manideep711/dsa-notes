@@ -24,7 +24,7 @@ export const dpConceptsTab = {
           </p>
 
           <div className="callout info">
-            <div className="callout-label">ShashCode Intuition — The Maze &amp; Map Analogy</div>
+            <div className="callout-label">Core Intuition — The Maze &amp; Map Analogy</div>
             Plain recursion is like walking a giant maze without a map: every time
             you reach a junction you&apos;ve visited before, you re-explore the
             exact same corridors from scratch. DP is{" "}
@@ -156,7 +156,7 @@ export const dpConceptsTab = {
       id: "dp2",
       labelText: "Section 02",
       labelColor: tokens.accent4,
-      title: "ShashCode's 4-Step DP Recipe (Recursion → Space Optimized)",
+      title: "The 4-Step DP Recipe (Recursion → Space Optimized)",
       navLabel: "4-Step DP Recipe",
       render: () => (
         <>
@@ -206,7 +206,7 @@ export const dpConceptsTab = {
 
           <div className="trick-box">
             <div className="trick-title">
-              ShashCode Trick — The Index-Shifting Rule (Handling index == -1)
+              Pro Tip — The Index-Shifting Rule (Handling index == -1)
             </div>
             <p className="ds-p" style={{ marginBottom: 6 }}>
               In recursion, base cases often hit <code className="ds-code">index == -1</code>{" "}

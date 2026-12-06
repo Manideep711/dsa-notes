@@ -27,7 +27,7 @@ export const queueDequeTab = {
           </p>
 
           <div className="trick-box">
-            <div className="trick-title">ShashCode Core Insight: "Rightmost Greater Lives Longer"</div>
+            <div className="trick-title">Core Insight: "Rightmost Greater Lives Longer"</div>
             <ul className="ds-ul" style={{ marginBottom: 0 }}>
               <li>
                 <strong className="ds-strong">Pop Smaller from Back:</strong> When a larger

@@ -141,7 +141,7 @@ export const twoPointersTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// ShashCode Lecture 88: O(n) Time, O(1) Space</span>{"\n"}
+              <span className="cm">// O(n) Time, O(1) Space</span>{"\n"}
               <span className="kw">public int</span> <span className="fn">maxArea</span>(<span className="kw">int</span>[] height) {"{\n"}
               {"  "}<span className="kw">int</span> i = <span className="num">0</span>;{"\n"}
               {"  "}<span className="kw">int</span> j = height.length - <span className="num">1</span>;{"\n"}
@@ -264,7 +264,7 @@ export const twoPointersTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// ShashCode Lecture 89: O(n) Time, O(1) Space</span>{"\n"}
+              <span className="cm">// O(n) Time, O(1) Space</span>{"\n"}
               <span className="kw">public int</span> <span className="fn">trap</span>(<span className="kw">int</span>[] height) {"{\n"}
               {"  "}<span className="kw">int</span> n = height.length;{"\n"}
               {"  "}<span className="kw">int</span> left = <span className="num">0</span>, leftMax = <span className="num">0</span>;{"\n"}

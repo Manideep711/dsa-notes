@@ -151,7 +151,7 @@ export const graphBasicsTab = {
           </table>
 
           <div className="trick-box">
-            <div className="trick-title">ShashCode Tip: Weighted Graph &amp; Degree from Edge List</div>
+            <div className="trick-title">Interview Tip: Weighted Graph &amp; Degree from Edge List</div>
             <ul className="ds-ul" style={{ marginBottom: 0 }}>
               <li>
                 For <strong className="ds-strong">weighted</strong> adjacency lists, define a{" "}
@@ -282,7 +282,7 @@ export const graphBasicsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// BFS Traversal (ShashCode)</span>{"\n"}
+              <span className="cm">// BFS Traversal </span>{"\n"}
               <span className="kw">public</span> <span className="type">ArrayList</span>&lt;<span className="type">Integer</span>&gt; <span className="fn">bfsOfGraph</span>(<span className="kw">int</span> V, <span className="type">ArrayList</span>&lt;<span className="type">ArrayList</span>&lt;<span className="type">Integer</span>&gt;&gt; adj) {"{\n"}
               {"  "}<span className="kw">boolean</span>[] visited = <span className="kw">new boolean</span>[V];{"\n"}
               {"  "}<span className="type">Queue</span>&lt;<span className="type">Integer</span>&gt; queue = <span className="kw">new</span> <span className="type">LinkedList</span>&lt;&gt;();{"\n"}
@@ -300,7 +300,7 @@ export const graphBasicsTab = {
               {"  }\n"}
               {"  "}<span className="kw">return</span> res;{"\n"}
               {"}\n\n"}
-              <span className="cm">// DFS Traversal with Disconnected Components (ShashCode)</span>{"\n"}
+              <span className="cm">// DFS Traversal with Disconnected Components </span>{"\n"}
               <span className="kw">public</span> <span className="type">ArrayList</span>&lt;<span className="type">Integer</span>&gt; <span className="fn">dfsOfGraph</span>(<span className="kw">int</span> V, <span className="type">ArrayList</span>&lt;<span className="type">ArrayList</span>&lt;<span className="type">Integer</span>&gt;&gt; adj) {"{\n"}
               {"  "}<span className="type">ArrayList</span>&lt;<span className="type">Integer</span>&gt; res = <span className="kw">new</span> <span className="type">ArrayList</span>&lt;&gt;();{"\n"}
               {"  "}<span className="kw">boolean</span>[] visited = <span className="kw">new boolean</span>[V];{"\n"}

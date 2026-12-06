@@ -37,7 +37,7 @@ export const dpKnapsackLcsTab = {
 
           <div className="trick-box">
             <div className="trick-title">
-              ShashCode Space Trick — 2-Row (prev/cur) vs. 1D Reverse Loop
+              Space Optimization Tip — 2-Row (prev/cur) vs. 1D Reverse Loop
             </div>
             <p className="ds-p" style={{ marginBottom: 6 }}>
               Row <code className="ds-code">i</code> only ever reads from row{" "}
@@ -124,7 +124,7 @@ export const dpKnapsackLcsTab = {
             <code className="ds-code">n</code>) and <code className="ds-code">text2</code>{" "}
             (length <code className="ds-code">m</code>), LCS finds the longest
             subsequence present in both (characters keep relative order, need not
-            be contiguous). Using ShashCode&apos;s{" "}
+            be contiguous). Using &apos;s{" "}
             <strong className="ds-strong">+1 shifted grid</strong>{" "}
             <code className="ds-code">dp[n+1][m+1]</code> avoids{" "}
             <code className="ds-code">i &lt; 0</code> base-case checks:
@@ -446,7 +446,7 @@ export const dpKnapsackLcsTab = {
 
           <pre className="ds-pre">
             <code>
-              <span className="cm">// LeetCode 300: LIS (ShashCode Tabulation) — O(n²) time, O(n) space</span>{"\n"}
+              <span className="cm">// LeetCode 300: LIS (Tabulation) — O(n²) time, O(n) space</span>{"\n"}
               <span className="kw">public int</span> <span className="fn">lengthOfLIS</span>(<span className="kw">int</span>[] nums) {"{\n"}
               {"  "}<span className="kw">int</span> n = nums.length, maxLen = <span className="num">1</span>;{"\n"}
               {"  "}<span className="kw">int</span>[] lis = <span className="kw">new int</span>[n];{"\n"}

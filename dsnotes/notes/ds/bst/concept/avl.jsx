@@ -118,7 +118,7 @@ export const bstAvlTab = {
           </p>
 
           <div className="trick-box">
-            <div className="trick-title">Shashwat&apos;s One-Line Rotation Rule</div>
+            <div className="trick-title">One-Line Rotation Rule</div>
             <ul className="ds-ul" style={{ marginBottom: 0 }}>
               <li>
                 <strong className="ds-strong">Right Rotation (Clockwise):</strong>{" "}

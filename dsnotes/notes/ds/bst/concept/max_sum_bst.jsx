@@ -24,7 +24,7 @@ export const bstMaxSumTab = {
           </div>
 
           <div className="trick-box">
-            <div className="trick-title">Speaker&apos;s Insight — Hard = 2 Mediums Merged</div>
+            <div className="trick-title">Interview Insight — Hard = 2 Mediums Merged</div>
             Most Hard tree problems are just two Medium problems combined:
             <ul className="ds-ul" style={{ marginBottom: 0 }}>
               <li><strong className="ds-strong">Subproblem 1:</strong> Find the sum of a subtree.</li>

@@ -27,7 +27,7 @@ export const recursionTab = {
           </p>
 
           <div className="callout info">
-            <div className="callout-label">ShashCode Intuition — Two Phases of Every Recursive Call</div>
+            <div className="callout-label">Core Intuition — Two Phases of Every Recursive Call</div>
             Think of recursion as a two-way elevator ride:
             <ul className="ds-ul" style={{ marginTop: 6, marginBottom: 0 }}>
               <li>
@@ -141,7 +141,7 @@ export const recursionTab = {
             Trying to mentally trace every nested call for a tree or array
             problem causes instant brain overload. Instead, design every
             recursive function using{" "}
-            <strong className="ds-strong">ShashCode&apos;s 3-Step Leap of Faith</strong>:
+            <strong className="ds-strong">3-Step Leap of Faith</strong>:
           </p>
 
           <ol className="ds-steps">
@@ -324,7 +324,7 @@ export const recursionTab = {
 
           <div className="trick-box">
             <div className="trick-title">
-              ShashCode Complexity Note — String Concatenation vs StringBuilder
+              Complexity Note — String Concatenation vs StringBuilder
             </div>
             Passing <code className="ds-code">cur + s.charAt(idx)</code> creates
             a new <code className="ds-code">String</code> of length{" "}

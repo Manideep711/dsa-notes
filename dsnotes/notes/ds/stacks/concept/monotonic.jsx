@@ -307,7 +307,7 @@ export const stackMonotonicTab = {
           </div>
 
           <div className="trick-box">
-            <div className="trick-title">Speaker Trick-Box: Sentinel 0 &amp; Custom int[] Speedup</div>
+            <div className="trick-title">Interview Tip: Sentinel 0 &amp; Custom int[] Speedup</div>
             <ul className="ds-ul">
               <li>
                 <strong className="ds-strong">Why loop <code className="ds-code">i &lt;= n</code> with <code className="ds-code">curH = 0</code> at <code className="ds-code">i == n</code>?</strong>{" "}

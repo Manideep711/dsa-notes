@@ -100,7 +100,7 @@ export const triePatternsTab = {
           </pre>
 
           <div className="callout warn">
-            <div className="callout-label">ShashCode Interview Tip — LCP</div>
+            <div className="callout-label">Interview Tip — LCP</div>
             Trie solves LCP in <span className="tc tc-n">O(N · L + K)</span> time, where{" "}
             <code className="ds-code">L</code> is average string length and{" "}
             <code className="ds-code">K</code> is LCP length. However,{" "}
