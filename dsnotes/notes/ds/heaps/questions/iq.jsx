@@ -472,5 +472,129 @@ export const iqTab = {
             </>
           ),
         },
+        {
+          id: "iq6",
+          labelText: "Question 06",
+          labelColor: tokens.accent3,
+          title: "Minimum Cost of Ropes",
+          navLabel: "Min Cost of Ropes",
+          render: () => (
+            <>
+              <div className="callout info">
+                <div className="callout-label">GFG / Greedy + Min-Heap</div>
+                Given <code className="ds-code">n</code> ropes of different lengths, connect all of them into a single rope. The cost to connect two ropes is equal to the <strong className="ds-strong">sum of their lengths</strong>. Find the <strong className="ds-strong">minimum total cost</strong>.
+              </div>
+              <h3 className="ds-h3">Greedy Intuition — Always Pick the 2 Shortest</h3>
+              <p className="ds-p">
+                Every rope you merge gets added to the cost of <strong className="ds-strong">all future merges</strong> it participates in. To minimize total cost, keep the longest ropes near the top of the merge tree and always combine the <strong className="ds-strong">two smallest ropes</strong> first using a Min-Heap.
+              </p>
+              <div className="trick-box">
+                <div className="trick-title">Dry Run: ropes = [4, 3, 2, 6]</div>
+                <table className="ds-tbl" style={{margin:0}}>
+                  <thead><tr><th>Step</th><th>Poll 2 Min</th><th>Cost Added</th><th>Heap After Offer</th></tr></thead>
+                  <tbody>
+                    {[
+                      ["1", "2 + 3 = 5", "5", "[4, 5, 6]"],
+                      ["2", "4 + 5 = 9", "5 + 9 = 14", "[6, 9]"],
+                      ["3", "6 + 9 = 15", "14 + 15 = 29", "[15] (size 1 → stop)"],
+                    ].map(([s, p, c, h]) => (
+                      <tr key={s}>
+                        <td>{s}</td>
+                        <td><code className="ds-code">{p}</code></td>
+                        <td><span className="tc tc-n">{c}</span></td>
+                        <td style={{color:"#c8d3e0"}}>{h}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <pre className="ds-pre"><code dangerouslySetInnerHTML={{__html:`<span class="kw">long</span> <span class="fn">minCost</span>(<span class="kw">long</span>[] arr) {
+    <span class="type">PriorityQueue</span>&lt;<span class="type">Long</span>&gt; pq = <span class="kw">new</span> <span class="type">PriorityQueue</span>&lt;&gt;();
+    <span class="kw">for</span> (<span class="kw">long</span> len : arr) pq.<span class="fn">offer</span>(len);
+
+    <span class="kw">long</span> totalCost = <span class="num">0</span>;
+    <span class="kw">while</span> (pq.<span class="fn">size</span>() &gt; <span class="num">1</span>) {
+        <span class="kw">long</span> combined = pq.<span class="fn">poll</span>() + pq.<span class="fn">poll</span>();
+        totalCost += combined;
+        pq.<span class="fn">offer</span>(combined);
+    }
+    <span class="kw">return</span> totalCost;
+}`}} /></pre>
+              <table className="ds-tbl">
+                <thead><tr><th>Metric</th><th>Complexity</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Time</td><td><span className="tc tc-nlogn">O(n log n)</span></td><td>n - 1 merges, each doing 2 polls + 1 offer</td></tr>
+                  <tr><td>Space</td><td><span className="tc tc-n">O(n)</span></td><td>Min-Heap holds up to n rope lengths</td></tr>
+                </tbody>
+              </table>
+            </>
+          ),
+        },
+        {
+          id: "iq7",
+          labelText: "Question 07",
+          labelColor: tokens.accent3,
+          title: "Find Median from Data Stream (Two Heaps)",
+          navLabel: "Median from Stream",
+          render: () => (
+            <>
+              <div className="callout info">
+                <div className="callout-label">LeetCode 295 — Hard</div>
+                Design a data structure that supports <code className="ds-code">addNum(int num)</code> and <code className="ds-code">findMedian()</code> on a continuously growing stream of integers.
+              </div>
+              <h3 className="ds-h3">The Two-Heaps Partition</h3>
+              <p className="ds-p">
+                Split the sorted stream conceptually into two halves:
+              </p>
+              <div className="prop-grid">
+                <div className="prop-card">
+                  <h4 className="ds-h4">LEFT HALF → MAX-HEAP (small)</h4>
+                  <p className="ds-p" style={{marginBottom:0}}>Stores the smaller half of numbers. Its <code className="ds-code">peek()</code> gives the <strong className="ds-strong">largest</strong> of the small half in O(1).</p>
+                </div>
+                <div className="prop-card">
+                  <h4 className="ds-h4" style={{color:tokens.accent2}}>RIGHT HALF → MIN-HEAP (large)</h4>
+                  <p className="ds-p" style={{marginBottom:0}}>Stores the larger half of numbers. Its <code className="ds-code">peek()</code> gives the <strong className="ds-strong">smallest</strong> of the large half in O(1).</p>
+                </div>
+              </div>
+              <div className="formula">
+                <div className="formula-label">Balancing Invariant</div>
+                small.size() == large.size()  OR  small.size() == large.size() + 1
+              </div>
+              <ol className="ds-steps">
+                <li><div>Always push <code className="ds-code">num</code> into <code className="ds-code">small</code> (Max-Heap) first.</div></li>
+                <li><div>Move <code className="ds-code">small.poll()</code> → <code className="ds-code">large</code> (ensures every element in <code className="ds-code">small ≤ large</code>).</div></li>
+                <li><div>If <code className="ds-code">large.size() &gt; small.size()</code>, move <code className="ds-code">large.poll()</code> back to <code className="ds-code">small</code>.</div></li>
+              </ol>
+              <div className="callout info">
+                <div className="callout-label">Try It Live</div>
+                Open <strong>Algorithm Lab → Two-Heaps Median</strong> in the topbar to watch elements flow between the Max-Heap and Min-Heap step by step!
+              </div>
+              <pre className="ds-pre"><code dangerouslySetInnerHTML={{__html:`<span class="kw">class</span> <span class="type">MedianFinder</span> {
+    <span class="type">PriorityQueue</span>&lt;<span class="type">Integer</span>&gt; small = <span class="kw">new</span> <span class="type">PriorityQueue</span>&lt;&gt;(<span class="type">Collections</span>.<span class="fn">reverseOrder</span>()); <span class="cm">// Max-Heap</span>
+    <span class="type">PriorityQueue</span>&lt;<span class="type">Integer</span>&gt; large = <span class="kw">new</span> <span class="type">PriorityQueue</span>&lt;&gt;();                              <span class="cm">// Min-Heap</span>
+
+    <span class="kw">public void</span> <span class="fn">addNum</span>(<span class="kw">int</span> num) {
+        small.<span class="fn">offer</span>(num);
+        large.<span class="fn">offer</span>(small.<span class="fn">poll</span>());
+        <span class="kw">if</span> (large.<span class="fn">size</span>() &gt; small.<span className="fn">size</span>()) {
+            small.<span class="fn">offer</span>(large.<span class="fn">poll</span>());
+        }
+    }
+
+    <span class="kw">public double</span> <span class="fn">findMedian</span>() {
+        <span class="kw">if</span> (small.<span class="fn">size</span>() &gt; large.<span class="fn">size</span>()) <span class="kw">return</span> small.<span class="fn">peek</span>();
+        <span class="kw">return</span> (small.<span class="fn">peek</span>() + large.<span class="fn">peek</span>()) / <span class="num">2.0</span>;
+    }
+}`}} /></pre>
+              <table className="ds-tbl">
+                <thead><tr><th>Operation</th><th>Time</th><th>Space</th></tr></thead>
+                <tbody>
+                  <tr><td>addNum(num)</td><td><span className="tc tc-log">O(log n)</span></td><td><span className="tc tc-n">O(n)</span></td></tr>
+                  <tr><td>findMedian()</td><td><span className="tc tc-1">O(1)</span></td><td>—</td></tr>
+                </tbody>
+              </table>
+            </>
+          ),
+        },
       ],
 };

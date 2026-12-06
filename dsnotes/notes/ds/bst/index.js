@@ -5,11 +5,15 @@ import { bstTwoSumTab } from "./concept/twosum";
 import { bstKthSmallestTab } from "./concept/kth_smallest";
 import { bstLcaTab } from "./concept/lca";
 import { bstIteratorTab } from "./concept/bst_iterator";
+import { bstMaxSumTab } from "./concept/max_sum_bst";
+import { bstAvlTab } from "./concept/avl";
+import { bstTreeMapTab } from "./concept/treemap";
+
 export const BST_DS = {
   id: "bst",
   label: "BST",
   abbr: "B",
-  description: "Binary Search Tree fundamentals — construction, insertion, and search.",
+  description: "Binary Search Tree fundamentals — construction, insertion, validation, and optimal subtree queries.",
   tabs: [
     bstConceptsTab,
     bstDeleteTab,
@@ -17,6 +21,9 @@ export const BST_DS = {
     bstTwoSumTab,
     bstKthSmallestTab,
     bstLcaTab,
-   bstIteratorTab
-  ]
+    bstIteratorTab,
+    bstMaxSumTab,
+    bstAvlTab,
+    bstTreeMapTab,
+  ],
 };

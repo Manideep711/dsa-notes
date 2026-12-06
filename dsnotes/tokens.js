@@ -1,17 +1,19 @@
 export const tokens = {
-  bg: "#0d0f14",
-  surface: "#141720",
-  surface2: "#1a1f2e",
-  border: "#252b3d",
-  accent: "#f0a500",
+  bg: "#09090b",
+  surface: "#111114",
+  surface2: "#18181c",
+  border: "#27272a",
+  borderSubtle: "rgba(255, 255, 255, 0.08)",
+  accent: "#f59e0b",
   accent2: "#3b82f6",
   accent3: "#10b981",
-  accent4: "#a78bfa",
+  accent4: "#a855f7",
   accent5: "#f43f5e",
   danger: "#ef4444",
-  text: "#e2e8f0",
-  muted: "#64748b",
-  codeBg: "#0a0c10",
+  text: "#f4f4f5",
+  textSecondary: "#c4c4cc",
+  muted: "#71717a",
+  codeBg: "#0c0c0f",
 };
 
 export const PALETTE = [
