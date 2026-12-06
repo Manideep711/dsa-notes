@@ -17,9 +17,11 @@ export const trieConceptsTab = {
         <>
           <p className="ds-p">
             A <strong className="ds-strong">Trie</strong> (pronounced <em>try</em>, from
-            re<strong>trie</strong>val) is an <code className="ds-code">n</code>-ary tree
-            where each edge/node represents a single character. Words sharing a common
-            prefix share the same ancestor path from the root.
+            re<strong>trie</strong>val) is a linked, <code className="ds-code">n</code>-ary
+            tree structure used to store and retrieve keys (strings or bit sequences)
+            efficiently. Like a linked list where one node fans out to multiple next
+            nodes, words sharing a common prefix share the same ancestor path from{" "}
+            <code className="ds-code">root</code>.
           </p>
 
           <div className="prop-grid">
@@ -37,13 +39,38 @@ export const trieConceptsTab = {
             <div className="prop-card">
               <h4 className="ds-h4" style={{ color: tokens.accent5 }}>SHARED PREFIX MEMORY</h4>
               <p className="ds-p" style={{ marginBottom: 0 }}>
-                Inserting <code className="ds-code">"car"</code>,{" "}
-                <code className="ds-code">"card"</code>, and{" "}
-                <code className="ds-code">"cat"</code> stores{" "}
-                <code className="ds-code">"c → a"</code> only once — ideal for
-                autocomplete, spell-checkers, and IP routing.
+                Inserting <code className="ds-code">"app"</code>,{" "}
+                <code className="ds-code">"apples"</code>,{" "}
+                <code className="ds-code">"apps"</code>,{" "}
+                <code className="ds-code">"map"</code>, and{" "}
+                <code className="ds-code">"mat"</code> packs{" "}
+                <strong className="ds-strong">19 total characters into only 11 char nodes</strong>{" "}
+                (+ 1 root) — ideal for autocomplete, spell-checkers, and IP routing.
               </p>
             </div>
+          </div>
+
+          <div className="trick-box">
+            <div className="trick-title">ShashCode Interview &amp; Design Tips</div>
+            <ul className="ds-ul" style={{ marginBottom: 0 }}>
+              <li>
+                <strong className="ds-strong">Google Go-To Question:</strong>{" "}
+                <em>"Implement Trie (Prefix Tree)"</em> is one of Google's most frequent
+                direct interview asks — nothing fancy, just clean OOP design.
+              </li>
+              <li>
+                <strong className="ds-strong">Root Stores No Data:</strong> The{" "}
+                <code className="ds-code">root</code> node only acts as a dummy entry
+                pointer holding a <code className="ds-code">TrieNode[26]</code> array
+                (all <code className="ds-code">null</code> initially) and{" "}
+                <code className="ds-code">isEnd = false</code>.
+              </li>
+              <li>
+                <strong className="ds-strong">Never Mutate Root:</strong> Always start
+                traversals with <code className="ds-code">TrieNode temp = root;</code>{" "}
+                so you never lose the tree head.
+              </li>
+            </ul>
           </div>
 
           <figure className="diagram-wrap">
@@ -76,6 +103,47 @@ export const trieConceptsTab = {
               Trie storing "car", "cat", "dog" (* marks isEnd = true)
             </figcaption>
           </figure>
+
+          <h3 className="ds-h3">Search vs. StartsWith — The Two Failure Modes</h3>
+          <p className="ds-p">
+            Suppose <code className="ds-code">"app"</code> is inserted into the Trie:
+          </p>
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Query</th>
+                <th>Traversal Path</th>
+                <th>Result</th>
+                <th>Why?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code className="ds-code">search("app")</code></td>
+                <td><code className="ds-code">root → a → p → p</code></td>
+                <td><span className="tc tc-1">true</span></td>
+                <td>All nodes exist AND <code className="ds-code">isEnd == true</code></td>
+              </tr>
+              <tr>
+                <td><code className="ds-code">search("ap")</code></td>
+                <td><code className="ds-code">root → a → p</code></td>
+                <td><span className="tc tc-bad">false</span></td>
+                <td>Loop finishes, but <code className="ds-code">isEnd == false</code></td>
+              </tr>
+              <tr>
+                <td><code className="ds-code">search("am")</code></td>
+                <td><code className="ds-code">root → a → null</code></td>
+                <td><span className="tc tc-bad">false</span></td>
+                <td>Early exit inside loop (<code className="ds-code">children['m'-'a'] == null</code>)</td>
+              </tr>
+              <tr>
+                <td><code className="ds-code">startsWith("ap")</code></td>
+                <td><code className="ds-code">root → a → p</code></td>
+                <td><span className="tc tc-1">true</span></td>
+                <td>Non-null path exists (doesn't check <code className="ds-code">isEnd</code>)</td>
+              </tr>
+            </tbody>
+          </table>
         </>
       ),
     },
@@ -90,34 +158,57 @@ export const trieConceptsTab = {
       render: () => (
         <>
           <p className="ds-p">
-            Adding a <code className="ds-code">prefixCount</code> integer to each{" "}
-            <code className="ds-code">TrieNode</code> lets you answer{" "}
-            <code className="ds-code">countWordsStartingWith(prefix)</code> in{" "}
-            <span className="tc tc-n">O(L)</span> without any extra traversal.
+            Trie is often considered hard only when implemented monolithically. By putting
+            modular helper methods on <code className="ds-code">TrieNode</code> (
+            <code className="ds-code">containsChar</code>,{" "}
+            <code className="ds-code">add</code>,{" "}
+            <code className="ds-code">getChar</code>,{" "}
+            <code className="ds-code">markWordEnd</code>,{" "}
+            <code className="ds-code">isWord</code>) and mapping lowercase letters via
+            ASCII subtraction <code className="ds-code">ch - 'a'</code> (<code className="ds-code">0..25</code>),
+            every operation becomes clean and readable.
           </p>
+
+          <div className="callout proof">
+            <div className="callout-label">Prefix Count Extension</div>
+            Adding <code className="ds-code">int prefixCount = 0;</code> to each{" "}
+            <code className="ds-code">TrieNode</code> and incrementing it on every character
+            step during <code className="ds-code">insert()</code> lets you answer{" "}
+            <code className="ds-code">countPrefix(prefix)</code> in{" "}
+            <span className="tc tc-n">O(L)</span> without any extra subtree traversal.
+          </div>
 
           <pre className="ds-pre">
             <code>
               <span className="kw">class</span> <span className="type">TrieNode</span> {"{\n"}
               {"  "}<span className="type">TrieNode</span>[] children = <span className="kw">new</span> <span className="type">TrieNode</span>[<span className="num">26</span>];{"\n"}
               {"  "}<span className="kw">boolean</span> isEnd = <span className="kw">false</span>;{"\n"}
-              {"  "}<span className="kw">int</span> prefixCount = <span className="num">0</span>;{"\n"}
+              {"  "}<span className="kw">int</span> prefixCount = <span className="num">0</span>;{"\n\n"}
+              {"  "}<span className="kw">boolean</span> <span className="fn">containsChar</span>(<span className="kw">char</span> ch) {"{ "}
+              <span className="kw">return</span> children[ch - <span className="str">'a'</span>] != <span className="kw">null</span>; {"}\n"}
+              {"  "}<span className="kw">void</span> <span className="fn">add</span>(<span className="kw">char</span> ch) {"{ "}
+              children[ch - <span className="str">'a'</span>] = <span className="kw">new</span> <span className="type">TrieNode</span>(); {"}\n"}
+              {"  "}<span className="type">TrieNode</span> <span className="fn">getChar</span>(<span className="kw">char</span> ch) {"{ "}
+              <span className="kw">return</span> children[ch - <span className="str">'a'</span>]; {"}\n"}
+              {"  "}<span className="kw">void</span> <span className="fn">markWordEnd</span>() {"{ "}
+              isEnd = <span className="kw">true</span>; {"}\n"}
+              {"  "}<span className="kw">boolean</span> <span className="fn">isWord</span>() {"{ "}
+              <span className="kw">return</span> isEnd; {"}\n"}
               {"}\n\n"}
               <span className="kw">class</span> <span className="type">Trie</span> {"{\n"}
               {"  "}<span className="kw">private final</span> <span className="type">TrieNode</span> root = <span className="kw">new</span> <span className="type">TrieNode</span>();{"\n\n"}
               {"  "}<span className="kw">public void</span> <span className="fn">insert</span>(<span className="type">String</span> word) {"{\n"}
-              {"    "}<span className="type">TrieNode</span> curr = root;{"\n"}
+              {"    "}<span className="type">TrieNode</span> temp = root;{"\n"}
               {"    "}<span className="kw">for</span> (<span className="kw">char</span> ch : word.<span className="fn">toCharArray</span>()) {"{\n"}
-              {"      "}<span className="kw">int</span> idx = ch - <span className="str">'a'</span>;{"\n"}
-              {"      "}<span className="kw">if</span> (curr.children[idx] == <span className="kw">null</span>) curr.children[idx] = <span className="kw">new</span> <span className="type">TrieNode</span>();{"\n"}
-              {"      "}curr = curr.children[idx];{"\n"}
-              {"      "}curr.prefixCount++;{"\n"}
+              {"      "}<span className="kw">if</span> (!temp.<span className="fn">containsChar</span>(ch)) temp.<span className="fn">add</span>(ch);{"\n"}
+              {"      "}temp = temp.<span className="fn">getChar</span>(ch);{"\n"}
+              {"      "}temp.prefixCount++;{"\n"}
               {"    }\n"}
-              {"    "}curr.isEnd = <span className="kw">true</span>;{"\n"}
+              {"    "}temp.<span className="fn">markWordEnd</span>();{"\n"}
               {"  }\n\n"}
               {"  "}<span className="kw">public boolean</span> <span className="fn">search</span>(<span className="type">String</span> word) {"{\n"}
               {"    "}<span className="type">TrieNode</span> node = <span className="fn">findNode</span>(word);{"\n"}
-              {"    "}<span className="kw">return</span> node != <span className="kw">null</span> &amp;&amp; node.isEnd;{"\n"}
+              {"    "}<span className="kw">return</span> node != <span className="kw">null</span> &amp;&amp; node.<span className="fn">isWord</span>();{"\n"}
               {"  }\n\n"}
               {"  "}<span className="kw">public boolean</span> <span className="fn">startsWith</span>(<span className="type">String</span> prefix) {"{\n"}
               {"    "}<span className="kw">return</span> <span className="fn">findNode</span>(prefix) != <span className="kw">null</span>;{"\n"}
@@ -127,17 +218,47 @@ export const trieConceptsTab = {
               {"    "}<span className="kw">return</span> node == <span className="kw">null</span> ? <span className="num">0</span> : node.prefixCount;{"\n"}
               {"  }\n\n"}
               {"  "}<span className="kw">private</span> <span className="type">TrieNode</span> <span className="fn">findNode</span>(<span className="type">String</span> s) {"{\n"}
-              {"    "}<span className="type">TrieNode</span> curr = root;{"\n"}
+              {"    "}<span className="type">TrieNode</span> temp = root;{"\n"}
               {"    "}<span className="kw">for</span> (<span className="kw">char</span> ch : s.<span className="fn">toCharArray</span>()) {"{\n"}
-              {"      "}<span className="kw">int</span> idx = ch - <span className="str">'a'</span>;{"\n"}
-              {"      "}<span className="kw">if</span> (curr.children[idx] == <span className="kw">null</span>) <span className="kw">return null</span>;{"\n"}
-              {"      "}curr = curr.children[idx];{"\n"}
+              {"      "}<span className="kw">if</span> (!temp.<span className="fn">containsChar</span>(ch)) <span className="kw">return null</span>;{"\n"}
+              {"      "}temp = temp.<span className="fn">getChar</span>(ch);{"\n"}
               {"    }\n"}
-              {"    "}<span className="kw">return</span> curr;{"\n"}
+              {"    "}<span className="kw">return</span> temp;{"\n"}
               {"  }\n"}
               {"}"}
             </code>
           </pre>
+
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Time Complexity</th>
+                <th>Auxiliary Space</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code className="ds-code">insert(word)</code></td>
+                <td><span className="tc tc-n">O(N)</span></td>
+                <td><span className="tc tc-n">O(N)</span> worst-case</td>
+                <td><code className="ds-code">N = word.length()</code>; shared prefixes reuse nodes</td>
+              </tr>
+              <tr>
+                <td><code className="ds-code">search(word)</code></td>
+                <td><span className="tc tc-n">O(N)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+                <td>Must check <code className="ds-code">node != null &amp;&amp; node.isWord()</code></td>
+              </tr>
+              <tr>
+                <td><code className="ds-code">startsWith(prefix)</code></td>
+                <td><span className="tc tc-n">O(M)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+                <td><code className="ds-code">M = prefix.length()</code>; only checks non-null path</td>
+              </tr>
+            </tbody>
+          </table>
 
           <div className="callout info">
             <div className="callout-label">Try It Live</div>

@@ -208,7 +208,90 @@ const ALGO_META = {
       "}",
     ],
   },
+  knapsack: {
+    id: "knapsack",
+    label: "0/1 Knapsack",
+    badge: "2D DP · O(N·W)",
+    color: tokens.accent4,
+    code: [
+      "for (let i = 1; i <= n; i++) {",
+      "  for (let w = 1; w <= W; w++) {",
+      "    const skip = dp[i - 1][w];",
+      "    let take = 0;",
+      "    if (wt[i - 1] <= w)",
+      "      take = val[i - 1] + dp[i - 1][w - wt[i - 1]];",
+      "    dp[i][w] = Math.max(skip, take);",
+      "  }",
+      "}",
+    ],
+  },
 };
+
+function generateKnapsackSteps() {
+  const wt = [1, 3, 4];
+  const val = [15, 20, 30];
+  const W = 4;
+  const n = wt.length;
+  const dp = Array.from({ length: n + 1 }, () => Array(W + 1).fill(0));
+  const cloneDp = () => dp.map((row) => [...row]);
+  const steps = [];
+
+  steps.push({
+    type: "knapsack",
+    wt,
+    val,
+    W,
+    dp: cloneDp(),
+    cur: null,
+    skipCell: null,
+    takeCell: null,
+    choice: "Base row/col = 0",
+    activeLine: 0,
+    message: "Items: wt=[1,3,4], val=[15,20,30], W=4. Row 0 & Col 0 initialized to 0.",
+  });
+
+  for (let i = 1; i <= n; i++) {
+    for (let w = 1; w <= W; w++) {
+      const skip = dp[i - 1][w];
+      const canTake = wt[i - 1] <= w;
+      const take = canTake ? val[i - 1] + dp[i - 1][w - wt[i - 1]] : -1;
+      dp[i][w] = canTake ? Math.max(skip, take) : skip;
+
+      steps.push({
+        type: "knapsack",
+        wt,
+        val,
+        W,
+        dp: cloneDp(),
+        cur: [i, w],
+        skipCell: [i - 1, w],
+        takeCell: canTake ? [i - 1, w - wt[i - 1]] : null,
+        choice: canTake
+          ? `max(skip=${skip}, take=${val[i - 1]}+${dp[i - 1][w - wt[i - 1]]}=${take}) = ${dp[i][w]}`
+          : `wt=${wt[i - 1]} > w=${w} → skip (${skip})`,
+        activeLine: canTake ? 6 : 2,
+        message: canTake
+          ? `dp[${i}][${w}] (item wt=${wt[i - 1]}, val=${val[i - 1]}): max(skip ${skip}, take ${take}) = ${dp[i][w]}.`
+          : `dp[${i}][${w}]: item wt=${wt[i - 1]} exceeds capacity ${w} → copy skip=${skip}.`,
+      });
+    }
+  }
+
+  steps.push({
+    type: "knapsack",
+    wt,
+    val,
+    W,
+    dp: cloneDp(),
+    cur: [n, W],
+    skipCell: null,
+    takeCell: null,
+    choice: `Optimal = ${dp[n][W]}`,
+    activeLine: 8,
+    message: `DP Table complete! Maximum value for capacity W=${W} is dp[${n}][${W}] = ${dp[n][W]}.`,
+  });
+  return steps;
+}
 
 function generateMonoStackSteps() {
   const nums = [2, 1, 5, 6, 2, 3];
@@ -1162,6 +1245,7 @@ export function AlgorithmLab() {
     if (algoId === "dijkstra") return generateDijkstraSteps();
     if (algoId === "trie") return generateTrieSteps(trieWord);
     if (algoId === "monoStack") return generateMonoStackSteps();
+    if (algoId === "knapsack") return generateKnapsackSteps();
     return generateHeapSteps(heapVal);
   }, [algoId, bstTarget, heapVal, avlCase, trieWord]);
 
@@ -1421,7 +1505,67 @@ export function AlgorithmLab() {
         <div className="ds-lab-card">
           <div className="ds-lab-card-title">Visualization</div>
           <div className="ds-svg-stage">
-            {currentStep.type === "monoStack" ? (
+            {currentStep.type === "knapsack" ? (
+              <div style={{ width: "100%", overflowX: "auto" }}>
+                <table className="ds-tbl" style={{ margin: 0, fontSize: 12.5 }}>
+                  <thead>
+                    <tr>
+                      <th>Item (wt, val)</th>
+                      {[0, 1, 2, 3, 4].map((w) => (
+                        <th key={w} style={{ textAlign: "center" }}>w={w}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {currentStep.dp.map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        <td style={{ fontFamily: "JetBrains Mono", fontSize: 11.5, color: tokens.muted }}>
+                          {rIdx === 0 ? "0 (none)" : `${rIdx} (${currentStep.wt[rIdx - 1]}, $${currentStep.val[rIdx - 1]})`}
+                        </td>
+                        {row.map((cellVal, cIdx) => {
+                          const isCur = currentStep.cur && currentStep.cur[0] === rIdx && currentStep.cur[1] === cIdx;
+                          const isSkip = currentStep.skipCell && currentStep.skipCell[0] === rIdx && currentStep.skipCell[1] === cIdx;
+                          const isTake = currentStep.takeCell && currentStep.takeCell[0] === rIdx && currentStep.takeCell[1] === cIdx;
+
+                          let bg = "transparent";
+                          let color = tokens.textSecondary;
+                          let weight = 400;
+                          if (isCur) {
+                            bg = `${meta.color}2e`;
+                            color = "#fff";
+                            weight = 700;
+                          } else if (isTake) {
+                            bg = `${tokens.accent3}24`;
+                            color = "#6ee7b7";
+                            weight = 600;
+                          } else if (isSkip) {
+                            bg = `${tokens.accent2}24`;
+                            color = "#93c5fd";
+                            weight = 600;
+                          }
+
+                          return (
+                            <td
+                              key={cIdx}
+                              style={{
+                                textAlign: "center",
+                                fontFamily: "JetBrains Mono",
+                                background: bg,
+                                color,
+                                fontWeight: weight,
+                                transition: "background 0.18s ease",
+                              }}
+                            >
+                              {cellVal}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : currentStep.type === "monoStack" ? (
               <svg viewBox="0 0 480 230" width="100%" style={{ maxWidth: 520, height: "auto" }}>
                 {currentStep.nums.map((val, idx) => {
                   const barW = 48;
@@ -2263,6 +2407,26 @@ export function AlgorithmLab() {
                         {val}
                       </span>
                     ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {currentStep.type === "knapsack" && (
+              <>
+                <div className="ds-state-box">
+                  <div className="ds-state-label">Transition (Skip vs Take)</div>
+                  <div className="ds-state-cells">
+                    <span className="ds-cell" style={{ borderColor: `${meta.color}55` }}>
+                      {currentStep.choice}
+                    </span>
+                  </div>
+                </div>
+                <div className="ds-state-box">
+                  <div className="ds-state-label">Legend</div>
+                  <div className="ds-state-cells">
+                    <span className="ds-cell" style={{ borderColor: tokens.accent2, color: "#93c5fd" }}>Blue = Skip</span>
+                    <span className="ds-cell visited">Green = Take</span>
                   </div>
                 </div>
               </>
