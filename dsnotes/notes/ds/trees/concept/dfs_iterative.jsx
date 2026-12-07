@@ -23,8 +23,8 @@ export const treeDfsIterativeTab = {
             Since a Stack operates on the <strong className="ds-strong">LIFO (Last-In, First-Out)</strong> principle, if we want the Left child to be processed first, we <strong className="ds-strong">must push the Right child onto the stack FIRST</strong>, followed by the Left child. This ensures the Left child sits at the top of the stack and gets popped first on the next iteration.
           </div>
           
-          <div className="flex flex-col items-center my-6">
-            <svg viewBox="0 0 320 200" className="w-full max-w-lg" style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
+          <figure className="diagram-wrap">
+            <svg viewBox="0 0 340 200" className="w-full max-w-lg">
               {/* Edges */}
               <line x1="160" y1="30" x2="90" y2="90" stroke={tokens.accent2} strokeWidth="2" />
               <line x1="160" y1="30" x2="230" y2="90" stroke={tokens.accent2} strokeWidth="2" />
@@ -48,11 +48,11 @@ export const treeDfsIterativeTab = {
               <text x="130" y="155" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">5</text>
 
               {/* Order Indicator */}
-              <rect x="230" y="140" width="85" height="45" rx="5" fill="#2a2a2a" stroke="white" strokeWidth="1"/>
-              <text x="272" y="158" textAnchor="middle" fill="white" fontSize="12">Preorder:</text>
-              <text x="272" y="176" textAnchor="middle" fill={tokens.accent2} fontSize="14" fontWeight="bold">1, 2, 4, 5, 3</text>
+              <rect x="215" y="140" width="112" height="45" rx="5" fill="#2a2a2a" stroke="white" strokeWidth="1"/>
+              <text x="271" y="158" textAnchor="middle" fill="white" fontSize="12">Preorder:</text>
+              <text x="271" y="176" textAnchor="middle" fill={tokens.accent2} fontSize="13" fontWeight="bold">1, 2, 4, 5, 3</text>
             </svg>
-          </div>
+          </figure>
 
           <h3 className="ds-h3 mt-6 mb-2">Step-by-step Dry Run</h3>
           <div className="overflow-x-auto my-4">
@@ -355,23 +355,25 @@ export const treeDfsIterativeTab = {
           </p>
 
           <div className="flex flex-col md:flex-row items-center gap-6 my-6">
-            <svg viewBox="0 0 240 280" className="w-full max-w-[200px]" style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
-              <line x1="60" y1="40" x2="110" y2="100" stroke={tokens.accent2} strokeWidth="2" />
-              <line x1="110" y1="100" x2="160" y2="160" stroke={tokens.accent2} strokeWidth="2" />
-              <line x1="160" y1="160" x2="210" y2="220" stroke={tokens.accent2} strokeWidth="2" />
-              
-              <circle cx="60" cy="40" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
-              <text x="60" y="46" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">1</text>
-              
-              <circle cx="110" cy="100" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
-              <text x="110" y="106" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">2</text>
-              
-              <circle cx="160" cy="160" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
-              <text x="160" y="166" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">3</text>
-              
-              <circle cx="210" cy="220" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
-              <text x="210" y="226" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">4</text>
-            </svg>
+            <figure className="diagram-wrap" style={{ margin: 0 }}>
+              <svg viewBox="0 0 260 270" className="w-full max-w-[200px]">
+                <line x1="60" y1="40" x2="110" y2="100" stroke={tokens.accent2} strokeWidth="2" />
+                <line x1="110" y1="100" x2="160" y2="160" stroke={tokens.accent2} strokeWidth="2" />
+                <line x1="160" y1="160" x2="210" y2="220" stroke={tokens.accent2} strokeWidth="2" />
+                
+                <circle cx="60" cy="40" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
+                <text x="60" y="46" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">1</text>
+                
+                <circle cx="110" cy="100" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
+                <text x="110" y="106" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">2</text>
+                
+                <circle cx="160" cy="160" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
+                <text x="160" y="166" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">3</text>
+                
+                <circle cx="210" cy="220" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
+                <text x="210" y="226" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">4</text>
+              </svg>
+            </figure>
             
             <div className="flex-1 text-sm p-6 rounded-lg border border-[#252b3d]" style={{ backgroundColor: "#1a1f2e" }}>
               <strong className="text-white mb-3 block text-lg">Step-by-step Trace:</strong>

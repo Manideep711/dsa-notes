@@ -28,11 +28,11 @@ export const treeQ5 = {
         <svg width="100%" viewBox="0 0 480 210">
           {/* Valid complete tree */}
           <text x="10" y="16" fill="#64748b" fontSize="10" fontFamily="JetBrains Mono">VALID — complete</text>
-          <line x1="100" y1="40" x2="55"  y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="100" y1="40" x2="145" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="55"  y1="90" x2="32"  y2="148" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="55"  y1="90" x2="78"  y2="148" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="145" y1="90" x2="122" y2="148" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="100" y1="30" x2="55"  y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="100" y1="30" x2="145" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="55"  y1="82" x2="32"  y2="142" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="55"  y1="82" x2="78"  y2="142" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="145" y1="82" x2="122" y2="142" stroke="#252b3d" strokeWidth="1.5"/>
           {[["20",100,30],["10",55,82],["30",145,82],["15",32,142],["5",78,142],["25",122,142]].map(([v,cx,cy]) => (
             <g key={cx}>
               <circle cx={cx} cy={cy} r="18" fill="#1a1f2e" stroke={tokens.accent3} strokeWidth="1.5"/>
@@ -42,18 +42,18 @@ export const treeQ5 = {
           <text x="10" y="175" fill={tokens.accent3} fontSize="9" fontFamily="JetBrains Mono">last level fills L→R ✓</text>
           {/* Invalid */}
           <text x="270" y="16" fill="#64748b" fontSize="10" fontFamily="JetBrains Mono">INVALID — gap in last level</text>
-          <line x1="360" y1="40" x2="315" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="360" y1="40" x2="405" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="315" y1="90" x2="292" y2="148" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="405" y1="90" x2="428" y2="148" stroke="#252b3d" strokeWidth="1.5" strokeDasharray="4,3"/>
+          <line x1="360" y1="30" x2="315" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="360" y1="30" x2="405" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="315" y1="82" x2="292" y2="142" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="405" y1="82" x2="428" y2="142" stroke="#252b3d" strokeWidth="1.5" strokeDasharray="4,3"/>
           {[["20",360,30],["10",315,82],["30",405,82],["15",292,142]].map(([v,cx,cy]) => (
             <g key={cx+cy}>
               <circle cx={cx} cy={cy} r="18" fill="#1a1f2e" stroke={tokens.danger} strokeWidth="1.5"/>
               <text x={cx} y={cy+5} textAnchor="middle" fill={tokens.danger} fontSize="12" fontFamily="JetBrains Mono">{v}</text>
             </g>
           ))}
-          <circle cx="428" cy="148" r="18" fill="#1a1f2e" stroke={tokens.danger} strokeWidth="1.5" strokeDasharray="4,3"/>
-          <text x="428" y="153" textAnchor="middle" fill={tokens.danger} fontSize="10" fontFamily="JetBrains Mono">?</text>
+          <circle cx="428" cy="142" r="18" fill="#1a1f2e" stroke={tokens.danger} strokeWidth="1.5" strokeDasharray="4,3"/>
+          <text x="428" y="147" textAnchor="middle" fill={tokens.danger} fontSize="10" fontFamily="JetBrains Mono">?</text>
           <text x="270" y="175" fill={tokens.danger} fontSize="9" fontFamily="JetBrains Mono">skipped left → not complete ✗</text>
         </svg>
         <figcaption>Left: valid complete binary tree — last level fills left-to-right. Right: invalid — gap skips left side.</figcaption>

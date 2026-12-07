@@ -57,12 +57,12 @@ export const treeQ6 = {
       <div className="trick-box">
         <div className="trick-title">Dry Run — Tree: [10, 20, 60, 30, null, 15, null, 40]</div>
         <div className="diagram-wrap" style={{ marginTop: 12 }}>
-          <svg width="100%" viewBox="0 0 420 200">
-            <line x1="210" y1="30" x2="120" y2="88" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="210" y1="30" x2="300" y2="88" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="120" y1="88" x2="70"  y2="150" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="70"  y1="150" x2="50" y2="195" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="300" y1="88" x2="260" y2="150" stroke="#252b3d" strokeWidth="1.5"/>
+          <svg width="100%" viewBox="0 0 420 220">
+            <line x1="210" y1="22" x2="120" y2="80" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="210" y1="22" x2="300" y2="80" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="120" y1="80" x2="70"  y2="142" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="70"  y1="142" x2="50" y2="190" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="300" y1="80" x2="260" y2="142" stroke="#252b3d" strokeWidth="1.5"/>
             {[["10",210,22],["20",120,80],["60",300,80],["30",70,142],["15",260,142],["40",50,190]].map(([v,cx,cy]) => (
               <g key={cx+cy}>
                 <circle cx={cx} cy={cy} r="18" fill="#1a1f2e" stroke={tokens.accent5} strokeWidth="1.5"/>

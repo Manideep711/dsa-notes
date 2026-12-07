@@ -1251,5 +1251,344 @@ export const stringQuestionsTab = {
         </>
       ),
     },
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // QUESTION 4: Roman to Integer (LC 13) & Reverse Words in a String (LC 151)
+    // ═══════════════════════════════════════════════════════════════════════
+    {
+      id: "siq4",
+      labelText: "Question 04",
+      labelColor: tokens.accent5,
+      title: "Roman to Integer (LC 13) & Reverse Words in a String (LC 151)",
+      navLabel: "Roman & Reverse Words",
+      render: () => (
+        <>
+          <div className="callout info">
+            <div className="callout-label">Problems</div>
+            <strong className="ds-strong">Part A (LC 13):</strong> Given a
+            valid Roman numeral string <code className="ds-code">s</code>,
+            convert it to an integer.
+            <br />
+            <strong className="ds-strong">Part B (LC 151):</strong> Given an
+            input string <code className="ds-code">s</code>, reverse the order
+            of words while trimming leading/trailing spaces and collapsing
+            multiple spaces into a single space.
+          </div>
+
+          <h3 className="ds-h3">
+            Part A: Roman to Integer — Subtractive{" "}
+            <code className="ds-code">val &lt; nextVal</code> Trick
+          </h3>
+          <p className="ds-p">
+            Roman numerals are normally additive left-to-right (
+            <code className="ds-code">II = 1 + 1 = 2</code>,{" "}
+            <code className="ds-code">VI = 5 + 1 = 6</code>). The only
+            exception is when a smaller symbol precedes a larger one (
+            <code className="ds-code">IV = 4</code>,{" "}
+            <code className="ds-code">IX = 9</code>,{" "}
+            <code className="ds-code">XL = 40</code>,{" "}
+            <code className="ds-code">XC = 90</code>,{" "}
+            <code className="ds-code">CD = 400</code>,{" "}
+            <code className="ds-code">CM = 900</code>). Instead of writing 6
+            special-case string checks, use one universal rule:
+          </p>
+          <div className="callout proof">
+            <div className="callout-label">Universal Rule</div>
+            At index <code className="ds-code">i</code>, compare{" "}
+            <code className="ds-code">val = map[s[i]]</code> with{" "}
+            <code className="ds-code">nextVal = map[s[i + 1]]</code>. If{" "}
+            <code className="ds-code">val &lt; nextVal</code>, add{" "}
+            <code className="ds-code">nextVal - val</code> and jump{" "}
+            <code className="ds-code">i += 2</code> (or equivalently{" "}
+            <code className="ds-code">res -= val</code> and let the next step
+            add <code className="ds-code">nextVal</code>). Otherwise,{" "}
+            <code className="ds-code">res += val</code>.
+          </div>
+
+          <div className="prop-grid">
+            <div
+              className="prop-card"
+              style={{ borderLeft: `3px solid ${tokens.accent5}` }}
+            >
+              <h4 className="ds-h4" style={{ color: tokens.accent5 }}>
+                HashMap&lt;Character, Integer&gt; — Works, Extra Overhead
+              </h4>
+              <p className="ds-p" style={{ marginBottom: 0 }}>
+                Stores 7 entries in a <code className="ds-code">HashMap</code>.
+                Every lookup boxes <code className="ds-code">char</code> into{" "}
+                <code className="ds-code">Character</code> and computes a hash.
+              </p>
+            </div>
+            <div
+              className="prop-card"
+              style={{ borderLeft: `3px solid ${tokens.accent3}` }}
+            >
+              <h4 className="ds-h4" style={{ color: tokens.accent3 }}>
+                int[128] ASCII Lookup — Direct &amp; Zero Boxing
+              </h4>
+              <p className="ds-p" style={{ marginBottom: 0 }}>
+                Allocate <code className="ds-code">int[128] roman</code> and
+                assign <code className="ds-code">roman[&apos;I&apos;] = 1</code>{" "}
+                … <code className="ds-code">roman[&apos;M&apos;] = 1000</code>.
+                Indexing by <code className="ds-code">char</code> is a single{" "}
+                <span className="tc tc-1">O(1)</span> array read!
+              </p>
+            </div>
+          </div>
+
+          <div className="diagram-wrap">
+            <svg width="100%" viewBox="0 0 640 165">
+              <text
+                x="20"
+                y="22"
+                fill="#94a3b8"
+                fontSize="11"
+                fontFamily="JetBrains Mono"
+              >
+                s = &quot;MCMXCIV&quot; → 1000 + (1000 - 100) + (100 - 10) + (5 - 1) = 1994
+              </text>
+              {[
+                { ch: "M", val: "1000", op: "+1000", col: "#10b981", bg: "#064e3b" },
+                { ch: "C", val: "100", op: "-100", col: "#f43f5e", bg: "#3f1d2b" },
+                { ch: "M", val: "1000", op: "+1000", col: "#10b981", bg: "#064e3b" },
+                { ch: "X", val: "10", op: "-10", col: "#f43f5e", bg: "#3f1d2b" },
+                { ch: "C", val: "100", op: "+100", col: "#10b981", bg: "#064e3b" },
+                { ch: "I", val: "1", op: "-1", col: "#f43f5e", bg: "#3f1d2b" },
+                { ch: "V", val: "5", op: "+5", col: "#10b981", bg: "#064e3b" },
+              ].map((cell, idx) => {
+                const x = 24 + idx * 86;
+                return (
+                  <g key={idx}>
+                    <rect
+                      x={x}
+                      y="38"
+                      width="66"
+                      height="44"
+                      rx="6"
+                      fill={cell.bg}
+                      stroke={cell.col}
+                      strokeWidth="1.5"
+                    />
+                    <text
+                      x={x + 33}
+                      y="58"
+                      textAnchor="middle"
+                      fill="#f8fafc"
+                      fontSize="15"
+                      fontFamily="JetBrains Mono"
+                      fontWeight="bold"
+                    >
+                      {cell.ch}
+                    </text>
+                    <text
+                      x={x + 33}
+                      y="74"
+                      textAnchor="middle"
+                      fill="#94a3b8"
+                      fontSize="10"
+                      fontFamily="JetBrains Mono"
+                    >
+                      {cell.val}
+                    </text>
+                    <text
+                      x={x + 33}
+                      y="104"
+                      textAnchor="middle"
+                      fill={cell.col}
+                      fontSize="11"
+                      fontFamily="JetBrains Mono"
+                      fontWeight="bold"
+                    >
+                      {cell.op}
+                    </text>
+                  </g>
+                );
+              })}
+              <text
+                x="320"
+                y="142"
+                textAnchor="middle"
+                fill="#60a5fa"
+                fontSize="11"
+                fontFamily="JetBrains Mono"
+              >
+                Whenever val &lt; nextVal (C&lt;M, X&lt;C, I&lt;V), subtract val; otherwise add val.
+              </text>
+            </svg>
+            <figcaption>
+              Dry run on &quot;MCMXCIV&quot;: 1000 - 100 + 1000 - 10 + 100 - 1 +
+              5 = 1994.
+            </figcaption>
+          </div>
+
+          <pre className="ds-pre">
+            <code>
+              <span className="kw">public int</span>{" "}
+              <span className="fn">romanToInt</span>(
+              <span className="type">String</span> s) {"{\n"}
+              {"  "}
+              <span className="kw">int</span>[] roman = <span className="kw">new int</span>[<span className="num">128</span>];{"\n"}
+              {"  "}roman[<span className="str">&apos;I&apos;</span>] = <span className="num">1</span>;   roman[<span className="str">&apos;V&apos;</span>] = <span className="num">5</span>;{"\n"}
+              {"  "}roman[<span className="str">&apos;X&apos;</span>] = <span className="num">10</span>;  roman[<span className="str">&apos;L&apos;</span>] = <span className="num">50</span>;{"\n"}
+              {"  "}roman[<span className="str">&apos;C&apos;</span>] = <span className="num">100</span>; roman[<span className="str">&apos;D&apos;</span>] = <span className="num">500</span>;{"\n"}
+              {"  "}roman[<span className="str">&apos;M&apos;</span>] = <span className="num">1000</span>;{"\n\n"}
+              {"  "}
+              <span className="kw">int</span> res = <span className="num">0</span>, n = s.<span className="fn">length</span>();{"\n"}
+              {"  "}
+              <span className="kw">for</span> (<span className="kw">int</span> i = <span className="num">0</span>; i &lt; n; i++) {"{\n"}
+              {"    "}
+              <span className="kw">int</span> val = roman[s.<span className="fn">charAt</span>(i)];{"\n"}
+              {"    "}
+              <span className="kw">if</span> (i + <span className="num">1</span> &lt; n &amp;&amp; val &lt; roman[s.<span className="fn">charAt</span>(i + <span className="num">1</span>)]) {"{\n"}
+              {"      "}res -= val;{"\n"}
+              {"    }"} <span className="kw">else</span> {"{\n"}
+              {"      "}res += val;{"\n"}
+              {"    }\n"}
+              {"  }\n"}
+              {"  "}
+              <span className="kw">return</span> res;{"\n"}
+              {"}"}
+            </code>
+          </pre>
+
+          <h3 className="ds-h3">
+            Part B: Reverse Words in a String (LC 151) — In-Place Cleanup
+          </h3>
+          <p className="ds-p">
+            Using <code className="ds-code">s.trim().split(&quot;\\s+&quot;)</code>{" "}
+            is a quick one-liner, but regex splitting allocates extra arrays and
+            strings. For an <strong className="ds-strong">in-place</strong>{" "}
+            <span className="tc tc-1">O(1)</span> auxiliary-space solution (in
+            languages with mutable strings, or on <code className="ds-code">char[]</code>{" "}
+            in Java), apply the{" "}
+            <strong className="ds-strong">3-step reverse + two-pointer cleanup</strong>:
+          </p>
+          <ol className="ds-steps">
+            <li>
+              <div>
+                <strong className="ds-strong">Reverse the entire array</strong>{" "}
+                from <code className="ds-code">0</code> to{" "}
+                <code className="ds-code">n - 1</code>. Now the words are in
+                reversed order, though each word&apos;s letters are backwards.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong className="ds-strong">Reverse each word</strong>{" "}
+                individually using two pointers (<code className="ds-code">start</code>{" "}
+                to <code className="ds-code">end - 1</code>).
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong className="ds-strong">Clean extra spaces in-place</strong>{" "}
+                with slow/fast pointers (<code className="ds-code">w</code>{" "}
+                write, <code className="ds-code">r</code> read): skip leading
+                spaces, copy word characters, and insert at most one{" "}
+                <code className="ds-code">&apos; &apos;</code> between words.
+              </div>
+            </li>
+          </ol>
+
+          <div className="trick-box">
+            <div className="trick-title">
+              Dry Run — s = &quot;  hello   world  &quot;
+            </div>
+            <ul className="ds-ul" style={{ marginBottom: 0 }}>
+              <li>
+                <strong className="ds-strong">1. Reverse all:</strong>{" "}
+                <code className="ds-code">&quot;  dlrow   olleh  &quot;</code>
+              </li>
+              <li>
+                <strong className="ds-strong">2. Reverse each word:</strong>{" "}
+                <code className="ds-code">&quot;  world   hello  &quot;</code>
+              </li>
+              <li>
+                <strong className="ds-strong">3. Two-pointer space cleanup:</strong>{" "}
+                <code className="ds-code">&quot;world hello&quot;</code> (write
+                pointer <code className="ds-code">w = 11</code>)
+              </li>
+            </ul>
+          </div>
+
+          <pre className="ds-pre">
+            <code>
+              <span className="kw">public</span>{" "}
+              <span className="type">String</span>{" "}
+              <span className="fn">reverseWords</span>(
+              <span className="type">String</span> s) {"{\n"}
+              {"  "}
+              <span className="kw">char</span>[] a = s.<span className="fn">toCharArray</span>();{"\n"}
+              {"  "}
+              <span className="kw">int</span> n = a.length;{"\n"}
+              {"  "}
+              <span className="fn">reverse</span>(a, <span className="num">0</span>, n - <span className="num">1</span>);{"\n\n"}
+              {"  "}
+              <span className="kw">int</span> w = <span className="num">0</span>, r = <span className="num">0</span>;{"\n"}
+              {"  "}
+              <span className="kw">while</span> (r &lt; n) {"{\n"}
+              {"    "}
+              <span className="kw">while</span> (r &lt; n &amp;&amp; a[r] == <span className="str">&apos; &apos;</span>) r++;{"\n"}
+              {"    "}
+              <span className="kw">if</span> (r &gt;= n) <span className="kw">break</span>;{"\n"}
+              {"    "}
+              <span className="kw">if</span> (w &gt; <span className="num">0</span>) a[w++] = <span className="str">&apos; &apos;</span>;{"\n"}
+              {"    "}
+              <span className="kw">int</span> wordStart = w;{"\n"}
+              {"    "}
+              <span className="kw">while</span> (r &lt; n &amp;&amp; a[r] != <span className="str">&apos; &apos;</span>) a[w++] = a[r++];{"\n"}
+              {"    "}
+              <span className="fn">reverse</span>(a, wordStart, w - <span className="num">1</span>);{"\n"}
+              {"  }\n"}
+              {"  "}
+              <span className="kw">return new</span> <span className="type">String</span>(a, <span className="num">0</span>, w);{"\n"}
+              {"}\n\n"}
+              <span className="kw">private void</span>{" "}
+              <span className="fn">reverse</span>(<span className="kw">char</span>[] a, <span className="kw">int</span> l, <span className="kw">int</span> r) {"{\n"}
+              {"  "}
+              <span className="kw">while</span> (l &lt; r) {"{\n"}
+              {"    "}
+              <span className="kw">char</span> tmp = a[l]; a[l++] = a[r]; a[r--] = tmp;{"\n"}
+              {"  }\n"}
+              {"}"}
+            </code>
+          </pre>
+
+          <h3 className="ds-h3">Complexity Analysis</h3>
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Problem</th>
+                <th>Time</th>
+                <th>Space (Aux)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Roman to Integer (int[128])</td>
+                <td>
+                  <span className="tc tc-n">O(n)</span>
+                </td>
+                <td>
+                  <span className="tc tc-1">O(1)</span>
+                </td>
+                <td>Fixed 128-int ASCII table, zero boxing</td>
+              </tr>
+              <tr>
+                <td>Reverse Words (In-Place char[])</td>
+                <td>
+                  <span className="tc tc-n">O(n)</span>
+                </td>
+                <td>
+                  <span className="tc tc-1">O(1)</span>*
+                </td>
+                <td>*O(1) on mutable char[]; O(n) in Java due to immutable String</td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
   ],
 };

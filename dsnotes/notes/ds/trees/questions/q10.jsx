@@ -53,20 +53,20 @@ export const treeQ10 = {
               fill="#64748b" fontSize="9" fontFamily="JetBrains Mono">col {c}</text>
           ))}
           {/* edges */}
-          <line x1="260" y1="40" x2="160" y2="100" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="260" y1="40" x2="360" y2="100" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="160" y1="100" x2="60"  y2="165" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="160" y1="100" x2="260" y2="165" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="360" y1="100" x2="260" y2="165" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="360" y1="100" x2="460" y2="165" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="260" y1="32" x2="160" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="260" y1="32" x2="360" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="160" y1="92" x2="60"  y2="158" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="160" y1="92" x2="242" y2="158" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="360" y1="92" x2="278" y2="158" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="360" y1="92" x2="460" y2="158" stroke="#252b3d" strokeWidth="1.5"/>
           {/* nodes */}
           {[
             ["1",260,32,"(0,0)",tokens.accent5],
             ["2",160,92,"(−1,1)",tokens.accent2],
             ["3",360,92,"(1,1)",tokens.accent2],
             ["7",60,158,"(−2,2)",tokens.accent3],
-            ["6",260,158,"(0,2)",tokens.accent],
-            ["8",260,175,"(0,2)",tokens.danger],
+            ["6",242,158,"(0,2)",tokens.accent],
+            ["8",278,158,"(0,2)",tokens.danger],
             ["10",460,158,"(2,2)",tokens.accent3],
           ].map(([v,cx,cy,coord,col],i) => (
             <g key={i}>

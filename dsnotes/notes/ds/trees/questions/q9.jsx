@@ -39,11 +39,11 @@ export const treeQ9 = {
               fill="#64748b" fontSize="10" fontFamily="JetBrains Mono">col {c}</text>
           ))}
           {/* edges */}
-          <line x1="260" y1="40" x2="170" y2="100" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="260" y1="40" x2="350" y2="100" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="170" y1="100" x2="80"  y2="165" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="170" y1="100" x2="260" y2="165" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="350" y1="100" x2="350" y2="165" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="260" y1="32" x2="170" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="260" y1="32" x2="350" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="170" y1="92" x2="80"  y2="157" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="170" y1="92" x2="260" y2="157" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="350" y1="92" x2="350" y2="157" stroke="#252b3d" strokeWidth="1.5"/>
           {/* nodes */}
           {[
             ["1",260,32,0,tokens.accent5],
@@ -56,7 +56,7 @@ export const treeQ9 = {
             <g key={cx+cy}>
               <circle cx={cx} cy={cy} r="20" fill="#1a1f2e" stroke={color} strokeWidth="1.5"/>
               <text x={cx} y={cy+5} textAnchor="middle" fill={color} fontSize="12" fontFamily="JetBrains Mono">{v}</text>
-              <text x={cx} y={cy+18} textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="JetBrains Mono">c={col}</text>
+              <text x={cx} y={cy+30} textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="JetBrains Mono">c={col}</text>
             </g>
           ))}
           <text x="10" y="50"  fill={tokens.accent5} fontSize="9" fontFamily="JetBrains Mono">Top view:    3, 2, 1, 7, 8</text>

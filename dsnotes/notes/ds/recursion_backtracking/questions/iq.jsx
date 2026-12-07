@@ -841,5 +841,279 @@ export const btQuestionsTab = {
         </>
       ),
     },
+
+    // ─── Question 05: Knight's Tour Problem ─────────────────────────────────
+    {
+      id: "btiq5",
+      labelText: "Question 05",
+      labelColor: tokens.accent5,
+      title: "Knight's Tour Problem (Backtracking)",
+      navLabel: "Knight's Tour",
+      render: () => (
+        <>
+          <div className="callout info">
+            <div className="callout-label">Problem</div>
+            Given an <code className="ds-code">N × N</code> chessboard with a knight starting at{" "}
+            <code className="ds-code">(0, 0)</code> (marked <code className="ds-code">0</code>), visit{" "}
+            <strong className="ds-strong">every square exactly once</strong> using valid L-shaped knight
+            moves, filling <code className="ds-code">board[r][c]</code> with step numbers{" "}
+            <code className="ds-code">0 .. N² - 1</code>. Return <code className="ds-code">true</code> if
+            a valid tour exists, or <code className="ds-code">false</code> otherwise.
+          </div>
+
+          <h3 className="ds-h3">Intuition — 8 L-Shaped Moves &amp; Choose-Explore-Unchoose</h3>
+          <p className="ds-p">
+            A knight moves 2 squares along one axis and 1 square along the perpendicular axis, giving{" "}
+            <strong className="ds-strong">8 candidate moves</strong> from any cell{" "}
+            <code className="ds-code">(r, c)</code>:
+          </p>
+          <div className="prop-grid">
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent5}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent5 }}>8 Direction Offsets</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                <code className="ds-code">dr = {"{-2, -1, 1, 2, 2, 1, -1, -2}"}</code>
+                <br />
+                <code className="ds-code">dc = {"{ 1,  2, 2, 1,-1,-2, -2, -1}"}</code>
+                <br />
+                A cell <code className="ds-code">(nr, nc)</code> is safe iff it is in bounds and{" "}
+                <code className="ds-code">board[nr][nc] == -1</code>.
+              </p>
+            </div>
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent3}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent3 }}>Base Case &amp; Backtrack</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Start with <code className="ds-code">board[0][0] = 0</code> and{" "}
+                <code className="ds-code">moveCount = 1</code>. When{" "}
+                <code className="ds-code">moveCount == N * N</code>, all squares are filled → return{" "}
+                <code className="ds-code">true</code>. If all 8 moves fail, reset{" "}
+                <code className="ds-code">board[nr][nc] = -1</code>.
+              </p>
+            </div>
+          </div>
+
+          <div className="diagram-wrap">
+            <svg viewBox="0 0 640 205" style={{ width: "100%", maxWidth: 640, height: "auto" }}>
+              {/* Left: 5x5 Knight 8 moves from (2,2) */}
+              <text x="115" y="18" textAnchor="middle" fill={tokens.accent5} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">
+                8 Knight Moves from (2, 2)
+              </text>
+              {[0, 1, 2, 3, 4].map((r) =>
+                [0, 1, 2, 3, 4].map((c) => {
+                  const isCenter = r === 2 && c === 2;
+                  const isKnightTarget =
+                    (Math.abs(r - 2) === 2 && Math.abs(c - 2) === 1) ||
+                    (Math.abs(r - 2) === 1 && Math.abs(c - 2) === 2);
+                  return (
+                    <g key={`l-${r}-${c}`}>
+                      <rect
+                        x={30 + c * 34}
+                        y={26 + r * 34}
+                        width="32"
+                        height="32"
+                        rx="4"
+                        fill={
+                          isCenter
+                            ? "rgba(244,114,182,0.28)"
+                            : isKnightTarget
+                              ? "rgba(52,211,153,0.18)"
+                              : (r + c) % 2 === 0
+                                ? "rgba(148,163,184,0.08)"
+                                : "rgba(15,23,42,0.7)"
+                        }
+                        stroke={isCenter ? tokens.accent5 : isKnightTarget ? tokens.accent3 : "#334155"}
+                        strokeWidth={isCenter || isKnightTarget ? "1.6" : "1"}
+                      />
+                      <text
+                        x={46 + c * 34}
+                        y={46 + r * 34}
+                        textAnchor="middle"
+                        fill={isCenter ? tokens.accent5 : isKnightTarget ? tokens.accent3 : "#64748b"}
+                        fontSize="11"
+                        fontFamily="JetBrains Mono"
+                        fontWeight="700"
+                      >
+                        {isCenter ? "K" : isKnightTarget ? "✓" : ""}
+                      </text>
+                    </g>
+                  );
+                })
+              )}
+
+              {/* Arrow */}
+              <text x="278" y="112" textAnchor="middle" fill="#94a3b8" fontSize="20" fontFamily="JetBrains Mono">→</text>
+
+              {/* Right: Complete 5x5 Tour */}
+              <text x="455" y="18" textAnchor="middle" fill={tokens.accent3} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">
+                Sample 5×5 Tour (0 → 24)
+              </text>
+              {[
+                [0, 5, 14, 9, 20],
+                [13, 8, 19, 4, 15],
+                [18, 1, 6, 21, 10],
+                [7, 12, 23, 16, 3],
+                [24, 17, 2, 11, 22],
+              ].map((row, r) =>
+                row.map((val, c) => {
+                  const isEnd = val === 0 || val === 24;
+                  return (
+                    <g key={`r-${r}-${c}`}>
+                      <rect
+                        x={365 + c * 36}
+                        y={26 + r * 34}
+                        width="34"
+                        height="32"
+                        rx="4"
+                        fill={
+                          val === 0
+                            ? "rgba(244,114,182,0.22)"
+                            : val === 24
+                              ? "rgba(52,211,153,0.22)"
+                              : "rgba(15,23,42,0.75)"
+                        }
+                        stroke={val === 0 ? tokens.accent5 : val === 24 ? tokens.accent3 : "#334155"}
+                        strokeWidth={isEnd ? "1.6" : "1"}
+                      />
+                      <text
+                        x={382 + c * 36}
+                        y={46 + r * 34}
+                        textAnchor="middle"
+                        fill={val === 0 ? tokens.accent5 : val === 24 ? tokens.accent3 : "#e2e8f0"}
+                        fontSize="11"
+                        fontFamily="JetBrains Mono"
+                        fontWeight={isEnd ? "700" : "500"}
+                      >
+                        {val}
+                      </text>
+                    </g>
+                  );
+                })
+              )}
+            </svg>
+            <figcaption>
+              Left: the 8 valid L-shaped jumps from <code className="ds-code">(2, 2)</code>.
+              Right: a valid 5×5 tour starting at <code className="ds-code">0</code> and finishing at{" "}
+              <code className="ds-code">24</code> (<code className="ds-code">moveCount == 25</code>).
+            </figcaption>
+          </div>
+
+          <div className="trick-box">
+            <div className="trick-title">Interview Tips — Base Case, Edge Cases &amp; Warnsdorff's Rule</div>
+            <ul className="ds-ul" style={{ marginBottom: 0 }}>
+              <li>
+                <strong className="ds-strong">Base case is <code className="ds-code">moveCount == N * N</code>:</strong>{" "}
+                Since <code className="ds-code">board[0][0] = 0</code> is placed before calling{" "}
+                <code className="ds-code">solve(0, 0, 1, ...)</code>, reaching{" "}
+                <code className="ds-code">moveCount == N * N</code> means steps{" "}
+                <code className="ds-code">0 .. N² - 1</code> are all filled.
+              </li>
+              <li>
+                <strong className="ds-strong">Always undo on dead ends:</strong> Setting{" "}
+                <code className="ds-code">board[nr][nc] = -1</code> on backtrack prevents stale step numbers
+                from blocking alternative branches.
+              </li>
+              <li>
+                <strong className="ds-strong">Board size edge cases:</strong> No Knight's Tour exists for{" "}
+                <code className="ds-code">N = 2, 3, 4</code>. For <code className="ds-code">N = 1</code>,{" "}
+                <code className="ds-code">board[0][0] = 0</code> immediately satisfies{" "}
+                <code className="ds-code">moveCount == 1</code>.
+              </li>
+              <li>
+                <strong className="ds-strong">Warnsdorff's Heuristic (Follow-up):</strong> Always explore the
+                valid neighbor with the <em>fewest</em> onward valid moves first — this prunes dead ends
+                dramatically and finds a tour in nearly <code className="ds-code">O(N²)</code> time!
+              </li>
+            </ul>
+          </div>
+
+          <h3 className="ds-h3">Dry Run — First Steps on 5 × 5 Starting at (0, 0)</h3>
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Step (moveCount)</th>
+                <th>From</th>
+                <th>Try (nr, nc)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Init (0)", "—", "(0, 0)", "board[0][0] = 0"],
+                ["1", "(0, 0)", "(1, 2)", "In bounds & -1 → board[1][2] = 1"],
+                ["2", "(1, 2)", "(0, 4)", "In bounds & -1 → board[0][4] = 2"],
+                ["...", "...", "...", "If stuck before 25 → board[nr][nc] = -1 (backtrack)"],
+                ["25", "—", "moveCount == 25", "Base case hit → return true ✓"],
+              ].map(([s, f, n, a]) => (
+                <tr key={s}>
+                  <td><code className="ds-code">{s}</code></td>
+                  <td style={{ color: "#c8d3e0" }}>{f}</td>
+                  <td><code className="ds-code">{n}</code></td>
+                  <td style={{ color: a.includes("true") ? tokens.accent3 : "#e2e8f0" }}>{a}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <pre className="ds-pre">
+            <code
+              dangerouslySetInnerHTML={{
+                __html: `<span class="kw">class</span> <span class="type">KnightsTour</span> {
+    <span class="kw">private static final int</span>[] dr = {-<span class="num">2</span>, -<span class="num">1</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">1</span>, -<span class="num">1</span>, -<span class="num">2</span>};
+    <span class="kw">private static final int</span>[] dc = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">1</span>, -<span class="num">1</span>, -<span class="num">2</span>, -<span class="num">2</span>, -<span class="num">1</span>};
+
+    <span class="kw">public int</span>[][] <span class="fn">knightsTour</span>(<span class="kw">int</span> n) {
+        <span class="kw">int</span>[][] board = <span class="kw">new int</span>[n][n];
+        <span class="kw">for</span> (<span class="kw">int</span>[] row : board) <span class="type">Arrays</span>.<span class="fn">fill</span>(row, -<span class="num">1</span>);
+
+        board[<span class="num">0</span>][<span class="num">0</span>] = <span class="num">0</span>;
+        <span class="kw">if</span> (!<span class="fn">solve</span>(<span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>, board, n)) <span class="kw">return new int</span>[<span class="num">0</span>][<span class="num">0</span>];
+        <span class="kw">return</span> board;
+    }
+
+    <span class="kw">private boolean</span> <span class="fn">solve</span>(<span class="kw">int</span> r, <span class="kw">int</span> c, <span class="kw">int</span> moveCount, <span class="kw">int</span>[][] board, <span class="kw">int</span> n) {
+        <span class="kw">if</span> (moveCount == n * n) <span class="kw">return true</span>;
+
+        <span class="kw">for</span> (<span class="kw">int</span> k = <span class="num">0</span>; k &lt; <span class="num">8</span>; k++) {
+            <span class="kw">int</span> nr = r + dr[k], nc = c + dc[k];
+            <span class="kw">if</span> (<span class="fn">isSafe</span>(nr, nc, board, n)) {
+                board[nr][nc] = moveCount;
+                <span class="kw">if</span> (<span class="fn">solve</span>(nr, nc, moveCount + <span class="num">1</span>, board, n)) <span class="kw">return true</span>;
+                board[nr][nc] = -<span class="num">1</span>; <span class="cm">// backtrack</span>
+            }
+        }
+        <span class="kw">return false</span>;
+    }
+
+    <span class="kw">private boolean</span> <span class="fn">isSafe</span>(<span class="kw">int</span> r, <span class="kw">int</span> c, <span class="kw">int</span>[][] board, <span class="kw">int</span> n) {
+        <span class="kw">return</span> r &gt;= <span class="num">0</span> &amp;&amp; c &gt;= <span class="num">0</span> &amp;&amp; r &lt; n &amp;&amp; c &lt; n &amp;&amp; board[r][c] == -<span class="num">1</span>;
+    }
+}`,
+              }}
+            />
+          </pre>
+
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Complexity</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Time</td>
+                <td><span className="tc tc-bad">O(8^(N²))</span></td>
+                <td>Up to 8 choices per cell across <code className="ds-code">N²</code> steps</td>
+              </tr>
+              <tr>
+                <td>Space</td>
+                <td><span className="tc tc-n">O(N²)</span></td>
+                <td><code className="ds-code">board[N][N]</code> grid + recursion stack depth <code className="ds-code">N²</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
   ],
 };

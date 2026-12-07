@@ -787,5 +787,420 @@ export const llQuestionsTab = {
         </>
       ),
     },
+    {
+      id: "llq4",
+      labelText: "Question 04",
+      labelColor: tokens.accent5,
+      title: "Sort Linked List of 0s, 1s, 2s & Odd Even Linked List (LC 328)",
+      navLabel: "Sort 0s 1s 2s & Odd Even List",
+      render: () => (
+        <>
+          {/* ── PART A: SORT 0s, 1s, 2s ── */}
+          <div className="callout info">
+            <div className="callout-label">Part A — Problem: Sort a Linked List of 0s, 1s, 2s</div>
+            Given a singly linked list whose nodes contain only <code className="ds-code">0</code>,{" "}
+            <code className="ds-code">1</code>, and <code className="ds-code">2</code>, segregate them
+            so that all <code className="ds-code">0</code>s appear first, followed by all{" "}
+            <code className="ds-code">1</code>s, followed by all <code className="ds-code">2</code>s.
+          </div>
+
+          <h3 className="ds-h3">Counting (Data Replacement) vs. 3-Dummy-Head Relinking</h3>
+          <div className="prop-grid">
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent4}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent4 }}>Approach 1 — Count &amp; Overwrite</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Count occurrences of <code className="ds-code">0, 1, 2</code> in one pass, then overwrite node values in a second pass. Takes <code className="ds-code">O(n)</code> time and <code className="ds-code">O(1)</code> space — <strong className="ds-strong">but fails if modifying node data is disallowed</strong> (e.g. nodes hold objects).
+              </p>
+            </div>
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent3}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent3 }}>Approach 2 — 3 Dummy Heads (Link Relinking)</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Maintain three separate chains (<code className="ds-code">zeroHead</code>,{" "}
+                <code className="ds-code">oneHead</code>, <code className="ds-code">twoHead</code>) with
+                corresponding tail pointers. Detach each node and append it to its bucket in{" "}
+                <strong className="ds-strong">one pass</strong>, then stitch the three chains together.
+              </p>
+            </div>
+          </div>
+
+          <div className="diagram-wrap">
+            <svg width="100%" viewBox="0 0 560 175">
+              {/* zeroHead chain */}
+              <text x="14" y="34" fill={tokens.accent3} fontSize="10.5" fontFamily="JetBrains Mono" fontWeight="bold">zeroHead</text>
+              <rect x="84" y="18" width="40" height="24" rx="5" fill="#1a1f2e" stroke="#64748b" strokeWidth="1.2" strokeDasharray="3,2"/>
+              <text x="104" y="34" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="JetBrains Mono">-1</text>
+              <line x1="124" y1="30" x2="148" y2="30" stroke={tokens.accent3} strokeWidth="1.4"/>
+              <polygon points="148,26 154,30 148,34" fill={tokens.accent3}/>
+              <rect x="155" y="18" width="36" height="24" rx="5" fill="#1a1f2e" stroke={tokens.accent3} strokeWidth="1.5"/>
+              <text x="173" y="34" textAnchor="middle" fill={tokens.accent3} fontSize="12" fontFamily="JetBrains Mono">0</text>
+              <line x1="191" y1="30" x2="215" y2="30" stroke={tokens.accent3} strokeWidth="1.4"/>
+              <polygon points="215,26 221,30 215,34" fill={tokens.accent3}/>
+              <rect x="222" y="18" width="36" height="24" rx="5" fill="#1a1f2e" stroke={tokens.accent3} strokeWidth="1.5"/>
+              <text x="240" y="34" textAnchor="middle" fill={tokens.accent3} fontSize="12" fontFamily="JetBrains Mono">0</text>
+              <text x="240" y="12" textAnchor="middle" fill={tokens.accent3} fontSize="9" fontFamily="JetBrains Mono">zeroTail</text>
+
+              {/* oneHead chain */}
+              <text x="14" y="84" fill={tokens.accent2} fontSize="10.5" fontFamily="JetBrains Mono" fontWeight="bold">oneHead</text>
+              <rect x="84" y="68" width="40" height="24" rx="5" fill="#1a1f2e" stroke="#64748b" strokeWidth="1.2" strokeDasharray="3,2"/>
+              <text x="104" y="84" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="JetBrains Mono">-1</text>
+              <line x1="124" y1="80" x2="148" y2="80" stroke={tokens.accent2} strokeWidth="1.4"/>
+              <polygon points="148,76 154,80 148,84" fill={tokens.accent2}/>
+              <rect x="155" y="68" width="36" height="24" rx="5" fill="#1a1f2e" stroke={tokens.accent2} strokeWidth="1.5"/>
+              <text x="173" y="84" textAnchor="middle" fill={tokens.accent2} fontSize="12" fontFamily="JetBrains Mono">1</text>
+              <line x1="191" y1="80" x2="215" y2="80" stroke={tokens.accent2} strokeWidth="1.4"/>
+              <polygon points="215,76 221,80 215,84" fill={tokens.accent2}/>
+              <rect x="222" y="68" width="36" height="24" rx="5" fill="#1a1f2e" stroke={tokens.accent2} strokeWidth="1.5"/>
+              <text x="240" y="84" textAnchor="middle" fill={tokens.accent2} fontSize="12" fontFamily="JetBrains Mono">1</text>
+              <text x="240" y="62" textAnchor="middle" fill={tokens.accent2} fontSize="9" fontFamily="JetBrains Mono">oneTail</text>
+
+              {/* twoHead chain */}
+              <text x="14" y="134" fill={tokens.accent5} fontSize="10.5" fontFamily="JetBrains Mono" fontWeight="bold">twoHead</text>
+              <rect x="84" y="118" width="40" height="24" rx="5" fill="#1a1f2e" stroke="#64748b" strokeWidth="1.2" strokeDasharray="3,2"/>
+              <text x="104" y="134" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="JetBrains Mono">-1</text>
+              <line x1="124" y1="130" x2="148" y2="130" stroke={tokens.accent5} strokeWidth="1.4"/>
+              <polygon points="148,126 154,130 148,134" fill={tokens.accent5}/>
+              <rect x="155" y="118" width="36" height="24" rx="5" fill="#1a1f2e" stroke={tokens.accent5} strokeWidth="1.5"/>
+              <text x="173" y="134" textAnchor="middle" fill={tokens.accent5} fontSize="12" fontFamily="JetBrains Mono">2</text>
+              <text x="173" y="112" textAnchor="middle" fill={tokens.accent5} fontSize="9" fontFamily="JetBrains Mono">twoTail</text>
+              <text x="216" y="134" fill="#64748b" fontSize="11" fontFamily="JetBrains Mono">→ null</text>
+
+              {/* Stitch arrows */}
+              <path d="M 258 30 Q 320 30 320 55 Q 320 75 196 75" fill="none" stroke={tokens.accent} strokeWidth="1.4" strokeDasharray="4,3"/>
+              <path d="M 258 80 Q 320 80 320 105 Q 320 125 196 125" fill="none" stroke={tokens.accent} strokeWidth="1.4" strokeDasharray="4,3"/>
+
+              {/* Stitch rules */}
+              <rect x="342" y="20" width="206" height="122" rx="8" fill="rgba(251,191,36,0.06)" stroke={tokens.accent} strokeWidth="1.2"/>
+              <text x="445" y="40" textAnchor="middle" fill={tokens.accent} fontSize="10.5" fontFamily="JetBrains Mono" fontWeight="bold">Stitching Rules</text>
+              <text x="354" y="62" fill="#e2e8f0" fontSize="9.5" fontFamily="JetBrains Mono">1. zeroTail.next =</text>
+              <text x="364" y="76" fill={tokens.accent2} fontSize="9.5" fontFamily="JetBrains Mono">oneHead.next != null</text>
+              <text x="364" y="90" fill={tokens.accent2} fontSize="9.5" fontFamily="JetBrains Mono">? oneHead.next : twoHead.next</text>
+              <text x="354" y="110" fill="#e2e8f0" fontSize="9.5" fontFamily="JetBrains Mono">2. oneTail.next = twoHead.next</text>
+              <text x="354" y="128" fill="#e2e8f0" fontSize="9.5" fontFamily="JetBrains Mono">3. twoTail.next = null</text>
+              <text x="280" y="164" textAnchor="middle" fill={tokens.accent3} fontSize="10" fontFamily="JetBrains Mono" fontWeight="bold">Result: 0 → 0 → 1 → 1 → 2 → null (zeroHead.next)</text>
+            </svg>
+          </div>
+
+          <pre className="ds-pre"><code dangerouslySetInnerHTML={{__html:`<span class="kw">class</span> <span class="type">Solution</span> {
+    <span class="kw">public</span> <span class="type">Node</span> <span class="fn">segregate</span>(<span class="type">Node</span> head) {
+        <span class="kw">if</span> (head == <span class="kw">null</span> || head.next == <span class="kw">null</span>) <span class="kw">return</span> head;
+
+        <span class="type">Node</span> zeroHead = <span class="kw">new</span> <span class="type">Node</span>(-<span class="num">1</span>), zeroTail = zeroHead;
+        <span class="type">Node</span> oneHead  = <span class="kw">new</span> <span class="type">Node</span>(-<span class="num">1</span>), oneTail  = oneHead;
+        <span class="type">Node</span> twoHead  = <span class="kw">new</span> <span class="type">Node</span>(-<span class="num">1</span>), twoTail  = twoHead;
+
+        <span class="type">Node</span> curr = head;
+        <span class="kw">while</span> (curr != <span class="kw">null</span>) {
+            <span class="type">Node</span> next = curr.next;
+            curr.next = <span class="kw">null</span>; <span class="cm">// detach node from original chain</span>
+            <span class="kw">if</span> (curr.data == <span class="num">0</span>) {
+                zeroTail.next = curr;
+                zeroTail = curr;
+            } <span class="kw">else if</span> (curr.data == <span class="num">1</span>) {
+                oneTail.next = curr;
+                oneTail = curr;
+            } <span class="kw">else</span> {
+                twoTail.next = curr;
+                twoTail = curr;
+            }
+            curr = next;
+        }
+
+        <span class="cm">// Stitch 0s -> 1s (if present) -> 2s</span>
+        zeroTail.next = (oneHead.next != <span class="kw">null</span>) ? oneHead.next : twoHead.next;
+        oneTail.next = twoHead.next;
+        twoTail.next = <span class="kw">null</span>;
+
+        <span class="kw">return</span> zeroHead.next;
+    }
+}`}} /></pre>
+
+          {/* ── PART B: ODD EVEN LINKED LIST (LC 328) ── */}
+          <div className="callout info" style={{ marginTop: 22 }}>
+            <div className="callout-label">Part B — Problem: Odd Even Linked List (LC 328)</div>
+            Given the <code className="ds-code">head</code> of a singly linked list, group all nodes at{" "}
+            <strong className="ds-strong">odd indices</strong> (1st, 3rd, 5th, ...) together followed by
+            nodes at <strong className="ds-strong">even indices</strong> (2nd, 4th, 6th, ...), preserving
+            relative order. Must run in <code className="ds-code">O(n)</code> time and{" "}
+            <code className="ds-code">O(1)</code> space.
+          </div>
+
+          <h3 className="ds-h3">Two-Pointer In-Place Relinking</h3>
+          <p className="ds-p">
+            Notice this groups by <strong className="ds-strong">node position (1-indexed parity)</strong>,
+            not node values. Keep <code className="ds-code">odd = head</code>,{" "}
+            <code className="ds-code">even = head.next</code>, and save{" "}
+            <code className="ds-code">evenHead = head.next</code>. In each step, hop{" "}
+            <code className="ds-code">odd.next = even.next</code> (then advance{" "}
+            <code className="ds-code">odd</code>) and <code className="ds-code">even.next = odd.next</code>{" "}
+            (then advance <code className="ds-code">even</code>). Finally, attach{" "}
+            <code className="ds-code">odd.next = evenHead</code>!
+          </p>
+
+          <div className="trick-box">
+            <div className="trick-title">Interview Tips (0-1-2 Sort &amp; LC 328)</div>
+            <ul className="ds-ul" style={{ marginBottom: 0 }}>
+              <li>
+                <strong className="ds-strong">Empty bucket edge case (0-1-2 Sort):</strong> Always check{" "}
+                <code className="ds-code">oneHead.next != null</code> before linking{" "}
+                <code className="ds-code">zeroTail.next</code>! If the list has no <code className="ds-code">1</code>s,{" "}
+                <code className="ds-code">zeroTail.next</code> must skip directly to{" "}
+                <code className="ds-code">twoHead.next</code>.
+              </li>
+              <li>
+                <strong className="ds-strong">Prevent cycles with <code className="ds-code">curr.next = null</code> / <code className="ds-code">twoTail.next = null</code>:</strong>{" "}
+                If you don't null-terminate the tail of the <code className="ds-code">2</code>s chain,
+                the last <code className="ds-code">2</code> may still point to a <code className="ds-code">0</code>{" "}
+                or <code className="ds-code">1</code> from the input, creating an infinite loop.
+              </li>
+              <li>
+                <strong className="ds-strong">LC 328 Loop Guard:</strong>{" "}
+                <code className="ds-code">while (even != null &amp;&amp; even.next != null)</code>{" "}
+                handles both odd-length and even-length lists safely without{" "}
+                <code className="ds-code">NullPointerException</code>.
+              </li>
+            </ul>
+          </div>
+
+          <pre className="ds-pre"><code dangerouslySetInnerHTML={{__html:`<span class="kw">class</span> <span class="type">Solution</span> {
+    <span class="kw">public</span> <span class="type">ListNode</span> <span class="fn">oddEvenList</span>(<span class="type">ListNode</span> head) {
+        <span class="kw">if</span> (head == <span class="kw">null</span> || head.next == <span class="kw">null</span>) <span class="kw">return</span> head;
+
+        <span class="type">ListNode</span> odd = head;
+        <span class="type">ListNode</span> even = head.next;
+        <span class="type">ListNode</span> evenHead = even;
+
+        <span class="kw">while</span> (even != <span class="kw">null</span> &amp;&amp; even.next != <span class="kw">null</span>) {
+            odd.next = even.next;
+            odd = odd.next;
+            even.next = odd.next;
+            even = even.next;
+        }
+
+        odd.next = evenHead;
+        <span class="kw">return</span> head;
+    }
+}`}} /></pre>
+
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Problem</th>
+                <th>Time</th>
+                <th>Space</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sort 0s, 1s, 2s (3-Dummy-Head Relinking)</td>
+                <td><span className="tc tc-n">O(n)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+              </tr>
+              <tr>
+                <td>Odd Even Linked List (LC 328)</td>
+                <td><span className="tc tc-n">O(n)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
+    {
+      id: "llq5",
+      labelText: "Question 05",
+      labelColor: tokens.accent5,
+      title: "Merge Sort on Linked List (LC 148)",
+      navLabel: "Merge Sort on Linked List",
+      render: () => (
+        <>
+          <div className="callout info">
+            <div className="callout-label">Problem</div>
+            Given the <code className="ds-code">head</code> of a singly linked list, return the list after
+            sorting it in ascending order. Aim for <code className="ds-code">O(n log n)</code> time
+            and <code className="ds-code">O(log n)</code> recursion stack space (or{" "}
+            <code className="ds-code">O(1)</code> auxiliary heap space by relinking nodes).
+          </div>
+
+          <h3 className="ds-h3">Why Merge Sort Fits Linked Lists Best</h3>
+          <p className="ds-p">
+            Arrays favor Quick Sort because of <code className="ds-code">O(1)</code> random indexing and
+            cache locality. Singly linked lists lack random access, making Quick Sort awkward — whereas{" "}
+            <strong className="ds-strong">Merge Sort</strong> only needs sequential traversal to split
+            at the middle and <code className="ds-code">O(1)</code> pointer relinking to merge two
+            sorted halves!
+          </p>
+
+          <ol className="ds-steps">
+            <li>
+              <div>
+                <strong className="ds-strong">Base Case:</strong> If{" "}
+                <code className="ds-code">head == null || head.next == null</code>, a 0- or 1-node list
+                is already sorted — return <code className="ds-code">head</code>.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong className="ds-strong">Find Middle &amp; Sever (<code className="ds-code">prev.next = null</code>):</strong>{" "}
+                Use <code className="ds-code">slow = head</code>, <code className="ds-code">fast = head</code>,
+                and <code className="ds-code">prev = null</code>. While{" "}
+                <code className="ds-code">fast != null &amp;&amp; fast.next != null</code>, advance{" "}
+                <code className="ds-code">prev = slow</code>, <code className="ds-code">slow = slow.next</code>,{" "}
+                <code className="ds-code">fast = fast.next.next</code>. Then cut the list with{" "}
+                <code className="ds-code">prev.next = null</code> into{" "}
+                <code className="ds-code">[head ... prev]</code> and{" "}
+                <code className="ds-code">[slow ... end]</code>.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong className="ds-strong">Recurse &amp; Merge:</strong> Recursively sort both halves (
+                <code className="ds-code">h1 = sortList(head)</code>,{" "}
+                <code className="ds-code">h2 = sortList(slow)</code>), then merge them with a dummy
+                node by relinking the smaller node at each step.
+              </div>
+            </li>
+          </ol>
+
+          <div className="diagram-wrap">
+            <svg width="100%" viewBox="0 0 560 190">
+              {/* Top: 4 -> 2 -> 1 -> 3 */}
+              <rect x="200" y="10" width="160" height="26" rx="6" fill="#1a1f2e" stroke={tokens.accent2} strokeWidth="1.5"/>
+              <text x="280" y="27" textAnchor="middle" fill={tokens.accent2} fontSize="11.5" fontFamily="JetBrains Mono" fontWeight="bold">4 → 2 → 1 → 3</text>
+              <text x="415" y="27" fill="#94a3b8" fontSize="9.5" fontFamily="JetBrains Mono">prev=2, slow=1</text>
+
+              {/* Split arrows */}
+              <line x1="240" y1="36" x2="155" y2="62" stroke="#475569" strokeWidth="1.4"/>
+              <line x1="320" y1="36" x2="405" y2="62" stroke="#475569" strokeWidth="1.4"/>
+
+              {/* Level 1 */}
+              <rect x="95" y="64" width="120" height="24" rx="6" fill="#1a1f2e" stroke={tokens.accent} strokeWidth="1.4"/>
+              <text x="155" y="80" textAnchor="middle" fill={tokens.accent} fontSize="11" fontFamily="JetBrains Mono">4 → 2 → null</text>
+              <rect x="345" y="64" width="120" height="24" rx="6" fill="#1a1f2e" stroke={tokens.accent} strokeWidth="1.4"/>
+              <text x="405" y="80" textAnchor="middle" fill={tokens.accent} fontSize="11" fontFamily="JetBrains Mono">1 → 3 → null</text>
+
+              {/* Split to base */}
+              <line x1="130" y1="88" x2="85" y2="112" stroke="#475569" strokeWidth="1.3"/>
+              <line x1="180" y1="88" x2="225" y2="112" stroke="#475569" strokeWidth="1.3"/>
+              <line x1="380" y1="88" x2="335" y2="112" stroke="#475569" strokeWidth="1.3"/>
+              <line x1="430" y1="88" x2="475" y2="112" stroke="#475569" strokeWidth="1.3"/>
+
+              {/* Base nodes */}
+              {[
+                { x: 65, v: "4" },
+                { x: 205, v: "2" },
+                { x: 315, v: "1" },
+                { x: 455, v: "3" },
+              ].map((b) => (
+                <g key={b.v}>
+                  <rect x={b.x} y="114" width="40" height="22" rx="5" fill="#1a1f2e" stroke={tokens.accent5} strokeWidth="1.4"/>
+                  <text x={b.x + 20} y="129" textAnchor="middle" fill={tokens.accent5} fontSize="11" fontFamily="JetBrains Mono" fontWeight="bold">{b.v}</text>
+                </g>
+              ))}
+
+              {/* Merge back */}
+              <line x1="85" y1="136" x2="145" y2="154" stroke={tokens.accent3} strokeWidth="1.4"/>
+              <line x1="225" y1="136" x2="165" y2="154" stroke={tokens.accent3} strokeWidth="1.4"/>
+              <line x1="335" y1="136" x2="395" y2="154" stroke={tokens.accent3} strokeWidth="1.4"/>
+              <line x1="475" y1="136" x2="415" y2="154" stroke={tokens.accent3} strokeWidth="1.4"/>
+
+              <rect x="110" y="155" width="90" height="22" rx="5" fill="rgba(52,211,153,0.14)" stroke={tokens.accent3} strokeWidth="1.5"/>
+              <text x="155" y="170" textAnchor="middle" fill={tokens.accent3} fontSize="11" fontFamily="JetBrains Mono" fontWeight="bold">2 → 4</text>
+              <rect x="360" y="155" width="90" height="22" rx="5" fill="rgba(52,211,153,0.14)" stroke={tokens.accent3} strokeWidth="1.5"/>
+              <text x="405" y="170" textAnchor="middle" fill={tokens.accent3} fontSize="11" fontFamily="JetBrains Mono" fontWeight="bold">1 → 3</text>
+
+              <text x="280" y="170" textAnchor="middle" fill={tokens.accent3} fontSize="11" fontFamily="JetBrains Mono" fontWeight="bold">merge → 1→2→3→4 ✓</text>
+            </svg>
+          </div>
+
+          <div className="trick-box">
+            <div className="trick-title">Interview Tips</div>
+            <ul className="ds-ul" style={{ marginBottom: 0 }}>
+              <li>
+                <strong className="ds-strong">Severing <code className="ds-code">prev.next = null</code> is mandatory:</strong>{" "}
+                Without cutting the link before <code className="ds-code">slow</code>,{" "}
+                <code className="ds-code">sortList(head)</code> will recurse infinitely on the full
+                list!
+              </li>
+              <li>
+                <strong className="ds-strong">Relink existing nodes instead of <code className="ds-code">new ListNode()</code>:</strong>{" "}
+                Allocating new nodes inside <code className="ds-code">merge()</code> creates{" "}
+                <code className="ds-code">O(n log n)</code> garbage objects. Relinking{" "}
+                <code className="ds-code">tail.next = h1</code> directly uses{" "}
+                <code className="ds-code">O(1)</code> heap space per merge.
+              </li>
+              <li>
+                <strong className="ds-strong">O(1) tail attachment:</strong> Unlike arrays where you
+                need a <code className="ds-code">while</code> loop to copy leftover elements, in a
+                linked list <code className="ds-code">tail.next = (h1 != null) ? h1 : h2;</code>{" "}
+                attaches the entire remaining sorted tail in one step.
+              </li>
+            </ul>
+          </div>
+
+          <pre className="ds-pre"><code dangerouslySetInnerHTML={{__html:`<span class="kw">class</span> <span class="type">Solution</span> {
+    <span class="kw">public</span> <span class="type">ListNode</span> <span class="fn">sortList</span>(<span class="type">ListNode</span> head) {
+        <span class="kw">if</span> (head == <span class="kw">null</span> || head.next == <span class="kw">null</span>) <span class="kw">return</span> head;
+
+        <span class="cm">// 1. Find middle and split into two halves</span>
+        <span class="type">ListNode</span> prev = <span class="kw">null</span>, slow = head, fast = head;
+        <span class="kw">while</span> (fast != <span class="kw">null</span> &amp;&amp; fast.next != <span class="kw">null</span>) {
+            prev = slow;
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        prev.next = <span class="kw">null</span>; <span class="cm">// sever left half from right half</span>
+
+        <span class="cm">// 2. Recursively sort both halves</span>
+        <span class="type">ListNode</span> h1 = <span class="fn">sortList</span>(head);
+        <span class="type">ListNode</span> h2 = <span class="fn">sortList</span>(slow);
+
+        <span class="cm">// 3. Merge two sorted lists in-place</span>
+        <span class="kw">return</span> <span class="fn">merge</span>(h1, h2);
+    }
+
+    <span class="kw">private</span> <span class="type">ListNode</span> <span class="fn">merge</span>(<span class="type">ListNode</span> h1, <span class="type">ListNode</span> h2) {
+        <span class="type">ListNode</span> dummy = <span class="kw">new</span> <span class="type">ListNode</span>(-<span class="num">1</span>);
+        <span class="type">ListNode</span> tail = dummy;
+
+        <span class="kw">while</span> (h1 != <span class="kw">null</span> &amp;&amp; h2 != <span class="kw">null</span>) {
+            <span class="kw">if</span> (h1.val &lt;= h2.val) {
+                tail.next = h1;
+                h1 = h1.next;
+            } <span class="kw">else</span> {
+                tail.next = h2;
+                h2 = h2.next;
+            }
+            tail = tail.next;
+        }
+
+        tail.next = (h1 != <span class="kw">null</span>) ? h1 : h2;
+        <span class="kw">return</span> dummy.next;
+    }
+}`}} /></pre>
+
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Approach</th>
+                <th>Time</th>
+                <th>Space</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Copy to Array + Sort + Rebuild</td>
+                <td><span className="tc tc-nlogn">O(n log n)</span></td>
+                <td><span className="tc tc-n">O(n)</span></td>
+              </tr>
+              <tr>
+                <td>Top-Down Merge Sort (Recursive)</td>
+                <td><span className="tc tc-nlogn">O(n log n)</span></td>
+                <td><span className="tc tc-log">O(log n)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
   ],
 };

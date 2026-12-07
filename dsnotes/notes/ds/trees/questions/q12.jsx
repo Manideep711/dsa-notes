@@ -26,12 +26,13 @@ export const treeQ12 = {
       </p>
 
       <div className="diagram-wrap">
-        <svg width="100%" viewBox="0 0 420 200">
-          <line x1="210" y1="25" x2="130" y2="80" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="210" y1="25" x2="290" y2="80" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="130" y1="80" x2="90"  y2="135" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="130" y1="80" x2="170" y2="135" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="290" y1="80" x2="290" y2="135" stroke="#252b3d" strokeWidth="1.5"/>
+        <svg width="100%" viewBox="0 0 420 220">
+          <line x1="210" y1="25" x2="130" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="210" y1="25" x2="290" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="130" y1="82" x2="90"  y2="137" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="130" y1="82" x2="170" y2="137" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="290" y1="82" x2="290" y2="137" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="290" y1="137" x2="290" y2="190" stroke="#252b3d" strokeWidth="1.5"/>
           {[
             ["1",210,25,tokens.accent3],
             ["2",130,82,tokens.accent5],["3",290,82,tokens.accent5],
@@ -43,7 +44,6 @@ export const treeQ12 = {
               <text x={cx} y={cy+5} textAnchor="middle" fill={col} fontSize="11" fontFamily="JetBrains Mono">{v}</text>
             </g>
           ))}
-          <line x1="290" y1="146" x2="290" y2="175" stroke="#252b3d" strokeWidth="1.5"/>
           <text x="10" y="35"  fill={tokens.accent3} fontSize="9" fontFamily="JetBrains Mono">L0 (even): [1]</text>
           <text x="10" y="95"  fill={tokens.accent5} fontSize="9" fontFamily="JetBrains Mono">L1 (odd): [3,2] ← reversed</text>
           <text x="10" y="150" fill={tokens.accent3} fontSize="9" fontFamily="JetBrains Mono">L2 (even): [4,5,6]</text>

@@ -52,11 +52,11 @@ export const treeQ2 = {
       </p>
       <div className="diagram-wrap">
         <svg width="100%" viewBox="0 0 480 185">
-          <line x1="240" y1="32" x2="100" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="240" y1="32" x2="240" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="240" y1="32" x2="380" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="100" y1="92" x2="60" y2="150" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="100" y1="92" x2="140" y2="150" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="240" y1="30" x2="100" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="240" y1="30" x2="240" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="240" y1="30" x2="380" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="100" y1="92" x2="60" y2="152" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="100" y1="92" x2="140" y2="152" stroke="#252b3d" strokeWidth="1.5"/>
           <circle cx="240" cy="30" r="20" fill="#1a1f2e" stroke="#f43f5e" strokeWidth="2"/>
           <text x="240" y="35" textAnchor="middle" fill="#f43f5e" fontSize="13" fontFamily="JetBrains Mono">1</text>
           <text x="264" y="18" fill="#64748b" fontSize="9" fontFamily="JetBrains Mono">root · Level 0</text>
@@ -204,12 +204,12 @@ export const treeQ2 = {
       <div className="trick-box">
         <div className="trick-title">Visual — Skewed (n=5) vs Balanced (n=4): max stack depth at any moment</div>
         <div className="diagram-wrap" style={{ marginTop: 12 }}>
-          <svg width="100%" viewBox="0 0 500 210">
+          <svg width="100%" viewBox="0 0 500 220">
             <text x="10" y="18" fill="#64748b" fontSize="10" fontFamily="JetBrains Mono">SKEWED — all 5 frames on stack at once</text>
-            <line x1="60" y1="38" x2="60" y2="68" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="60" y1="78" x2="60" y2="108" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="60" y1="118" x2="60" y2="148" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="60" y1="158" x2="60" y2="188" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="60" y1="28" x2="60" y2="68" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="60" y1="68" x2="60" y2="108" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="60" y1="108" x2="60" y2="148" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="60" y1="148" x2="60" y2="188" stroke="#252b3d" strokeWidth="1.5"/>
             {[["1",28],["2",68],["3",108],["4",148],["5",188]].map(([v,cy]) => (
               <g key={v}>
                 <circle cx="60" cy={cy} r="16" fill="#1a1f2e" stroke={tokens.danger} strokeWidth="1.5"/>
@@ -226,10 +226,10 @@ export const treeQ2 = {
             <text x="108" y="17" fill="#64748b" fontSize="9" fontFamily="JetBrains Mono">stack</text>
 
             <text x="270" y="18" fill="#64748b" fontSize="10" fontFamily="JetBrains Mono">BALANCED — only 3 frames at once</text>
-            <line x1="355" y1="42" x2="310" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="355" y1="42" x2="400" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="310" y1="102" x2="288" y2="152" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="310" y1="102" x2="332" y2="152" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="355" y1="28" x2="310" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="355" y1="28" x2="400" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="310" y1="92" x2="288" y2="152" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="310" y1="92" x2="332" y2="152" stroke="#252b3d" strokeWidth="1.5"/>
             {[["1",355,28],["2",310,92],["3",400,92],["4",288,152],["5",332,152]].map(([v,cx,cy]) => (
               <g key={`b${v}`}>
                 <circle cx={cx} cy={cy} r="16" fill="#1a1f2e" stroke={tokens.accent3} strokeWidth="1.5"/>

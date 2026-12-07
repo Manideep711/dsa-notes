@@ -33,8 +33,8 @@ export const treeBfsTab = {
         <>
           <p className="ds-p">The algorithm uses a Queue. Push the root, then while the queue isn't empty: pop a node, process it, and push its non-null left and right children.</p>
           
-          <div className="flex flex-col items-center my-6">
-            <svg viewBox="0 0 320 200" className="w-full max-w-lg" style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
+          <figure className="diagram-wrap">
+            <svg viewBox="0 0 340 200" className="w-full max-w-lg">
               {/* Edges */}
               <line x1="160" y1="30" x2="90" y2="90" stroke={tokens.accent2} strokeWidth="2" />
               <line x1="160" y1="30" x2="230" y2="90" stroke={tokens.accent2} strokeWidth="2" />
@@ -58,11 +58,11 @@ export const treeBfsTab = {
               <text x="130" y="155" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">5</text>
 
               {/* Order Indicator */}
-              <rect x="230" y="140" width="85" height="45" rx="5" fill="#2a2a2a" stroke="white" strokeWidth="1"/>
-              <text x="272" y="158" textAnchor="middle" fill="white" fontSize="12">Level Order:</text>
-              <text x="272" y="176" textAnchor="middle" fill={tokens.accent2} fontSize="14" fontWeight="bold">1, 2, 3, 4, 5</text>
+              <rect x="215" y="140" width="112" height="45" rx="5" fill="#2a2a2a" stroke="white" strokeWidth="1"/>
+              <text x="271" y="158" textAnchor="middle" fill="white" fontSize="12">Level Order:</text>
+              <text x="271" y="176" textAnchor="middle" fill={tokens.accent2} fontSize="13" fontWeight="bold">1, 2, 3, 4, 5</text>
             </svg>
-          </div>
+          </figure>
 
           <h3 className="ds-h3 mt-6 mb-2">Step-by-step Dry Run</h3>
           <div className="overflow-x-auto my-4">

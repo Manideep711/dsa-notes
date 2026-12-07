@@ -74,11 +74,11 @@ export const treeQ1 = {
       <div className="trick-box">
         <div className="trick-title">BFS Dry Run — Tree: [3, 9, 20, null, null, 15, 7]</div>
         <div className="diagram-wrap" style={{ marginTop: 12 }}>
-          <svg width="100%" viewBox="0 0 420 170">
-            <line x1="200" y1="30" x2="110" y2="88" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="200" y1="30" x2="290" y2="88" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="290" y1="88" x2="248" y2="145" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="290" y1="88" x2="332" y2="145" stroke="#252b3d" strokeWidth="1.5"/>
+          <svg width="100%" viewBox="0 0 420 182">
+            <line x1="200" y1="30" x2="110" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="200" y1="30" x2="290" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="290" y1="92" x2="248" y2="150" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="290" y1="92" x2="332" y2="150" stroke="#252b3d" strokeWidth="1.5"/>
             <circle cx="200" cy="30" r="20" fill="#1a1f2e" stroke="#f43f5e" strokeWidth="2"/>
             <text x="200" y="35" textAnchor="middle" fill="#f43f5e" fontSize="13" fontFamily="JetBrains Mono">3</text>
             <text x="36" y="36" fill="#64748b" fontSize="10" fontFamily="JetBrains Mono">Level 0</text>

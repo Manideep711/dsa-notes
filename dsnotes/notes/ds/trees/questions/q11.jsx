@@ -43,19 +43,18 @@ export const treeQ11 = {
       </div>
 
       <div className="diagram-wrap">
-        <svg width="100%" viewBox="0 0 480 230">
+        <svg width="100%" viewBox="0 0 480 238">
           {/* edges */}
-          <line x1="240" y1="25" x2="140" y2="80" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="240" y1="25" x2="340" y2="80" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="140" y1="80" x2="100" y2="135" stroke={tokens.accent2} strokeWidth="2.5"/>
-          <line x1="100" y1="135" x2="80" y2="190" stroke={tokens.accent2} strokeWidth="2.5"/>
-          <line x1="140" y1="80" x2="180" y2="135" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="180" y1="135" x2="160" y2="190" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="180" y1="135" x2="200" y2="190" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="340" y1="80" x2="300" y2="135" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="340" y1="80" x2="380" y2="135" stroke={tokens.accent5} strokeWidth="2.5"/>
-          <line x1="300" y1="135" x2="280" y2="190" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="300" y1="135" x2="320" y2="190" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="240" y1="25" x2="140" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="240" y1="25" x2="340" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="140" y1="82" x2="100" y2="137" stroke={tokens.accent2} strokeWidth="2.5"/>
+          <line x1="100" y1="137" x2="80" y2="192" stroke={tokens.accent2} strokeWidth="2.5"/>
+          <line x1="140" y1="82" x2="180" y2="137" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="180" y1="137" x2="160" y2="192" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="180" y1="137" x2="200" y2="192" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="340" y1="82" x2="300" y2="137" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="340" y1="82" x2="380" y2="137" stroke={tokens.accent5} strokeWidth="2.5"/>
+          <line x1="300" y1="137" x2="280" y2="192" stroke="#252b3d" strokeWidth="1.5"/>
           {/* nodes */}
           {[
             ["1",240,25,tokens.accent],

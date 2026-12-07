@@ -61,12 +61,12 @@ export const treeQ14 = {
 
       <div className="diagram-wrap">
         <svg width="100%" viewBox="0 0 460 220">
-          <line x1="230" y1="20" x2="140" y2="75" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="230" y1="20" x2="320" y2="75" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="140" y1="75" x2="100" y2="130" stroke={tokens.accent3} strokeWidth="2.5"/>
-          <line x1="140" y1="75" x2="180" y2="130" stroke={tokens.accent3} strokeWidth="2.5"/>
-          <line x1="100" y1="130" x2="80"  y2="185" stroke={tokens.accent5} strokeWidth="2.5"/>
-          <line x1="180" y1="130" x2="180" y2="185" stroke={tokens.accent2} strokeWidth="2.5"/>
+          <line x1="230" y1="20" x2="140" y2="77" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="230" y1="20" x2="320" y2="77" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="140" y1="77" x2="100" y2="132" stroke={tokens.accent3} strokeWidth="2.5"/>
+          <line x1="140" y1="77" x2="180" y2="132" stroke={tokens.accent3} strokeWidth="2.5"/>
+          <line x1="100" y1="132" x2="80"  y2="187" stroke={tokens.accent5} strokeWidth="2.5"/>
+          <line x1="180" y1="132" x2="180" y2="187" stroke={tokens.accent2} strokeWidth="2.5"/>
           {[
             ["7",230,20,"#64748b"],
             ["9",140,77,tokens.accent3],["13",320,77,"#64748b"],

@@ -29,14 +29,14 @@ export const treeQ8 = {
       </p>
 
       <div className="diagram-wrap">
-        <svg width="100%" viewBox="0 0 480 220">
+        <svg width="100%" viewBox="0 0 480 230">
           {/* tree edges */}
-          <line x1="240" y1="30" x2="140" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="240" y1="30" x2="340" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="140" y1="90" x2="90"  y2="155" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="140" y1="90" x2="190" y2="155" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="340" y1="90" x2="340" y2="155" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="90"  y1="155" x2="70" y2="200" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="240" y1="22" x2="140" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="240" y1="22" x2="340" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="140" y1="82" x2="90"  y2="147" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="140" y1="82" x2="190" y2="147" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="340" y1="82" x2="340" y2="147" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="90"  y1="147" x2="70" y2="197" stroke="#252b3d" strokeWidth="1.5"/>
           {/* nodes */}
           {[
             ["1",240,22,tokens.accent5],

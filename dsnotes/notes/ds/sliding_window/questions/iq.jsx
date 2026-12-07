@@ -935,5 +935,422 @@ export const swQuestionsTab = {
         </>
       ),
     },
+
+    // ─── Question 05: First Negative Integer in Every Window of Size K ──────
+    {
+      id: "swiq5",
+      labelText: "Question 05",
+      labelColor: tokens.accent5,
+      title: "First Negative Integer in Every Window of Size K",
+      navLabel: "First Negative in Window",
+      render: () => (
+        <>
+          <div className="callout info">
+            <div className="callout-label">Problem</div>
+            Given an array <code className="ds-code">A</code> of size{" "}
+            <code className="ds-code">N</code> and a positive integer{" "}
+            <code className="ds-code">K</code>, find the{" "}
+            <strong className="ds-strong">first negative integer</strong> for each contiguous
+            subarray (window) of size <code className="ds-code">K</code>. If a window contains no
+            negative integer, output <code className="ds-code">0</code> for that window.
+          </div>
+
+          <h3 className="ds-h3">Brute Force vs Optimal Progression</h3>
+          <div className="prop-grid">
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.danger}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.danger }}>Brute Force — O(N · K)</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                For each window start <code className="ds-code">i</code> from{" "}
+                <code className="ds-code">0</code> to <code className="ds-code">N - K</code>, scan{" "}
+                <code className="ds-code">j = 0 .. K - 1</code> and break on the first{" "}
+                <code className="ds-code">A[i + j] &lt; 0</code>. Re-scanning overlapping elements
+                wastes work.
+              </p>
+            </div>
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent3}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent3 }}>Fixed Window + Queue — O(N)</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Only <strong className="ds-strong">negative</strong> elements matter, and their{" "}
+                <strong className="ds-strong">FIFO order</strong> matters! Push negatives at the
+                rear as the window expands and pop from the front when they slide out.
+              </p>
+            </div>
+          </div>
+
+          <h3 className="ds-h3">Core Intuition — Why a Queue?</h3>
+          <p className="ds-p">
+            There are exactly <code className="ds-code">N - K + 1</code> windows of size{" "}
+            <code className="ds-code">K</code>. As the fixed window slides right by 1:
+          </p>
+          <ol className="ds-steps">
+            <li>
+              <div>
+                <strong className="ds-strong">First window [0 .. K - 1]:</strong> Enqueue every{" "}
+                <code className="ds-code">A[idx] &lt; 0</code> into{" "}
+                <code className="ds-code">q</code>. The first answer is{" "}
+                <code className="ds-code">q.isEmpty() ? 0 : q.peek()</code>.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong className="ds-strong">Slide from i = 1 to N - K:</strong>
+                <br />• <strong className="ds-strong">Remove outgoing</strong>{" "}
+                <code className="ds-code">A[i - 1]</code>: if{" "}
+                <code className="ds-code">!q.isEmpty() &amp;&amp; q.peek() == A[i - 1]</code>, call{" "}
+                <code className="ds-code">q.poll()</code>.
+                <br />• <strong className="ds-strong">Add incoming</strong>{" "}
+                <code className="ds-code">A[i + K - 1]</code>: if negative, call{" "}
+                <code className="ds-code">q.offer(A[i + K - 1])</code>.
+                <br />• Record <code className="ds-code">res[i] = q.isEmpty() ? 0 : q.peek()</code>.
+              </div>
+            </li>
+          </ol>
+
+          <div className="diagram-wrap">
+            <svg viewBox="0 0 660 165" width="100%" style={{ maxWidth: 660 }}>
+              <text x="330" y="18" textAnchor="middle" fill="var(--text2)" fontSize="11" fontWeight="600">
+                A = [12, -1, -7, 8, -15, 30, 16, 28], K = 3 → 6 windows
+              </text>
+
+              {[12, -1, -7, 8, -15, 30, 16, 28].map((val, idx) => {
+                const x = 44 + idx * 72;
+                const isNeg = val < 0;
+                return (
+                  <g key={idx}>
+                    <rect
+                      x={x}
+                      y="38"
+                      width="58"
+                      height="40"
+                      rx="6"
+                      fill={isNeg ? "rgba(239,68,68,0.16)" : "var(--surface2)"}
+                      stroke={isNeg ? "var(--danger)" : "var(--border)"}
+                      strokeWidth={isNeg ? "1.6" : "1"}
+                    />
+                    <text x={x + 29} y="63" textAnchor="middle" fill="var(--text)" fontSize="14" fontWeight="700">
+                      {val}
+                    </text>
+                    <text x={x + 29} y="94" textAnchor="middle" fill="var(--text3)" fontSize="10">
+                      idx {idx}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <rect x="112" y="33" width="210" height="50" rx="8" fill="none" stroke="var(--accent3)" strokeWidth="2" strokeDasharray="5,3" />
+              <text x="217" y="116" textAnchor="middle" fill="var(--accent3)" fontSize="10.5" fontWeight="700">
+                Window [1..3]: Queue = [-1, -7] → front = -1
+              </text>
+              <text x="330" y="142" textAnchor="middle" fill="var(--accent2)" fontSize="10.5" fontWeight="600">
+                Output: [-1, -1, -7, -15, -15, 0]
+              </text>
+            </svg>
+          </div>
+
+          <div className="trick-box">
+            <div className="trick-title">Interview Tips &amp; Dry Run (A = [12, -1, -7, 8, -15, 30, 16, 28], K = 3)</div>
+            <ul className="ds-ul" style={{ marginBottom: 10 }}>
+              <li>
+                <strong className="ds-strong">Output array ≠ auxiliary space:</strong> Returning an
+                array of size <code className="ds-code">N - K + 1</code> is required by the problem.
+                The algorithm&apos;s auxiliary space is <span className="tc tc-n">O(K)</span> (at
+                most <code className="ds-code">K</code> negatives in the queue at once).
+              </li>
+              <li>
+                <strong className="ds-strong">Duplicate negative values:</strong> Checking{" "}
+                <code className="ds-code">q.peek() == A[i - 1]</code> still works even with
+                duplicates because the <em>earlier</em> occurrence is always at the front of the FIFO
+                queue!
+              </li>
+            </ul>
+            <table className="ds-tbl" style={{ margin: 0 }}>
+              <thead>
+                <tr>
+                  <th>Window</th>
+                  <th>Out</th>
+                  <th>In</th>
+                  <th>Queue (front → rear)</th>
+                  <th>First Neg</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["[12, -1, -7]", "—", "init", "[-1, -7]", "-1"],
+                  ["[-1, -7, 8]", "12", "8", "[-1, -7]", "-1"],
+                  ["[-7, 8, -15]", "-1 (pop)", "-15 (push)", "[-7, -15]", "-7"],
+                  ["[8, -15, 30]", "-7 (pop)", "30", "[-15]", "-15"],
+                  ["[-15, 30, 16]", "8", "16", "[-15]", "-15"],
+                  ["[30, 16, 28]", "-15 (pop)", "28", "[] (empty)", "0"],
+                ].map(([win, out, inc, q, ans]) => (
+                  <tr key={win}>
+                    <td><code className="ds-code">{win}</code></td>
+                    <td style={{ color: "#f43f5e", fontSize: 12 }}>{out}</td>
+                    <td style={{ color: "#10b981", fontSize: 12 }}>{inc}</td>
+                    <td><code className="ds-code">{q}</code></td>
+                    <td><strong className="ds-strong" style={{ color: tokens.accent3 }}>{ans}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <pre className="ds-pre"><code dangerouslySetInnerHTML={{__html:`<span class="kw">class</span> <span class="type">Compute</span> {
+    <span class="kw">public long</span>[] <span class="fn">printFirstNegativeInteger</span>(<span class="kw">long</span>[] A, <span class="kw">int</span> N, <span class="kw">int</span> K) {
+        <span class="type">Queue</span>&lt;<span class="type">Long</span>&gt; q = <span class="kw">new</span> <span class="type">LinkedList</span>&lt;&gt;();
+        <span class="kw">long</span>[] res = <span class="kw">new long</span>[N - K + <span class="num">1</span>];
+
+        <span class="cm">// 1. Process first window [0 .. K - 1]</span>
+        <span class="kw">for</span> (<span class="kw">int</span> idx = <span class="num">0</span>; idx &lt; K; idx++) {
+            <span class="kw">if</span> (A[idx] &lt; <span class="num">0</span>) q.<span class="fn">offer</span>(A[idx]);
+        }
+        res[<span class="num">0</span>] = q.<span class="fn">isEmpty</span>() ? <span class="num">0</span> : q.<span class="fn">peek</span>();
+
+        <span class="cm">// 2. Slide window from i = 1 to N - K</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= N - K; i++) {
+            <span class="cm">// Remove outgoing element if it was at the front</span>
+            <span class="kw">if</span> (!q.<span class="fn">isEmpty</span>() &amp;&amp; q.<span class="fn">peek</span>() == A[i - <span class="num">1</span>]) {
+                q.<span class="fn">poll</span>();
+            }
+            <span class="cm">// Add incoming element if negative</span>
+            <span class="kw">if</span> (A[i + K - <span class="num">1</span>] &lt; <span class="num">0</span>) {
+                q.<span class="fn">offer</span>(A[i + K - <span class="num">1</span>]);
+            }
+            res[i] = q.<span class="fn">isEmpty</span>() ? <span class="num">0</span> : q.<span class="fn">peek</span>();
+        }
+        <span class="kw">return</span> res;
+    }
+}`}} /></pre>
+
+          <table className="ds-tbl">
+            <thead><tr><th>Approach</th><th>Time</th><th>Space (Aux)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Brute Force (nested loops)</td>
+                <td><span className="tc tc-bad">O(N · K)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+              </tr>
+              <tr>
+                <td>Fixed Sliding Window + Queue (Optimal)</td>
+                <td><span className="tc tc-n">O(N)</span></td>
+                <td><span className="tc tc-n">O(K)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
+
+    // ─── Question 06: Longest Substring with K Unique Characters ────────────
+    {
+      id: "swiq6",
+      labelText: "Question 06",
+      labelColor: tokens.accent5,
+      title: "Longest Substring with K Unique Characters",
+      navLabel: "K Unique Substring",
+      render: () => (
+        <>
+          <div className="callout info">
+            <div className="callout-label">Problem</div>
+            Given a lowercase string <code className="ds-code">s</code> and an integer{" "}
+            <code className="ds-code">k</code>, return the length of the{" "}
+            <strong className="ds-strong">longest substring</strong> that contains{" "}
+            <strong className="ds-strong">exact</strong> <code className="ds-code">k</code> unique
+            characters. If no such substring exists, return <code className="ds-code">-1</code>.
+          </div>
+
+          <h3 className="ds-h3">Brute Force vs Variable Sliding Window</h3>
+          <div className="prop-grid">
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.danger}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.danger }}>Brute Force — O(n²)</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Generate all substrings <code className="ds-code">s[i..j]</code>, track unique
+                characters with a <code className="ds-code">HashSet</code> or{" "}
+                <code className="ds-code">int[26]</code>, and update{" "}
+                <code className="ds-code">maxLen</code> whenever unique count equals{" "}
+                <code className="ds-code">k</code>.
+              </p>
+            </div>
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent3}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent3 }}>Variable Window — O(n)</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Expand <code className="ds-code">windowEnd</code> until{" "}
+                <code className="ds-code">uniqueCount &gt; k</code>, then shrink{" "}
+                <code className="ds-code">windowStart</code> until{" "}
+                <code className="ds-code">uniqueCount == k</code> again. Update{" "}
+                <code className="ds-code">maxLen</code> whenever{" "}
+                <code className="ds-code">uniqueCount == k</code>.
+              </p>
+            </div>
+          </div>
+
+          <h3 className="ds-h3">Core Intuition — Why HashSet Fails &amp; Exact-K Rules</h3>
+          <p className="ds-p">
+            Suppose <code className="ds-code">s = &quot;aabacbebebe&quot;</code> and{" "}
+            <code className="ds-code">k = 3</code>. When shrinking, removing one{" "}
+            <code className="ds-code">&apos;a&apos;</code> from{" "}
+            <code className="ds-code">&quot;aabac&quot;</code> does <em>not</em> remove{" "}
+            <code className="ds-code">&apos;a&apos;</code> from the window because two more{" "}
+            <code className="ds-code">&apos;a&apos;</code>s remain! A{" "}
+            <code className="ds-code">HashSet</code> cannot count duplicates — so we need a{" "}
+            <strong className="ds-strong">frequency map</strong> (<code className="ds-code">int[26]</code>{" "}
+            for lowercase English letters, or <code className="ds-code">HashMap</code> for general
+            characters):
+          </p>
+          <ul className="ds-ul">
+            <li>
+              <strong className="ds-strong">Expand (<code className="ds-code">uniqueCount &lt;= k</code>):</strong>{" "}
+              Increment <code className="ds-code">freq[ch]</code>. If it was{" "}
+              <code className="ds-code">0</code> before incrementing, increment{" "}
+              <code className="ds-code">uniqueCount</code>.
+            </li>
+            <li>
+              <strong className="ds-strong">Record (<code className="ds-code">uniqueCount == k</code>):</strong>{" "}
+              Update <code className="ds-code">maxLen = Math.max(maxLen, windowEnd - windowStart + 1)</code>.
+              Do <em>not</em> shrink yet — more duplicates of existing characters can still extend
+              the window!
+            </li>
+            <li>
+              <strong className="ds-strong">Shrink (<code className="ds-code">uniqueCount &gt; k</code>):</strong>{" "}
+              Decrement <code className="ds-code">freq[s[windowStart]]</code> and advance{" "}
+              <code className="ds-code">windowStart++</code>. Only when a character&apos;s
+              frequency hits <code className="ds-code">0</code> do we decrement{" "}
+              <code className="ds-code">uniqueCount</code>.
+            </li>
+          </ul>
+
+          <div className="diagram-wrap">
+            <svg viewBox="0 0 660 165" width="100%" style={{ maxWidth: 660 }}>
+              <text x="330" y="18" textAnchor="middle" fill="var(--text2)" fontSize="11" fontWeight="600">
+                s = &quot;aabacbebebe&quot;, k = 3 — Longest Valid Window = &quot;cbebebe&quot; (length 7)
+              </text>
+
+              {"aabacbebebe".split("").map((ch, idx) => {
+                const x = 32 + idx * 54;
+                const inBest = idx >= 4;
+                return (
+                  <g key={idx}>
+                    <rect
+                      x={x}
+                      y="38"
+                      width="44"
+                      height="40"
+                      rx="6"
+                      fill={inBest ? "rgba(16,185,129,0.2)" : "var(--surface2)"}
+                      stroke={inBest ? "var(--accent3)" : "var(--border)"}
+                      strokeWidth={inBest ? "1.8" : "1"}
+                    />
+                    <text x={x + 22} y="63" textAnchor="middle" fill="var(--text)" fontSize="14" fontWeight="700">
+                      {ch}
+                    </text>
+                    <text x={x + 22} y="94" textAnchor="middle" fill="var(--text3)" fontSize="9.5">
+                      {idx}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <rect x="244" y="33" width="376" height="50" rx="8" fill="none" stroke="var(--accent3)" strokeWidth="2" />
+              <text x="432" y="116" textAnchor="middle" fill="var(--accent3)" fontSize="11" fontWeight="700">
+                &quot;cbebebe&quot; [4..10] → unique = {"{"}c, b, e{"}"} (size 3) → len = 7
+              </text>
+              <text x="136" y="116" textAnchor="middle" fill="var(--danger)" fontSize="10.5" fontWeight="600">
+                Hit &apos;e&apos; at idx 5 → shrink [0..3]
+              </text>
+            </svg>
+          </div>
+
+          <div className="callout warn">
+            <div className="callout-label">Critical Edge Case — Fewer Than K Unique Characters</div>
+            If <code className="ds-code">s</code> has fewer than <code className="ds-code">k</code>{" "}
+            distinct characters in total (e.g., <code className="ds-code">s = &quot;aaaa&quot;, k = 2</code>),{" "}
+            <code className="ds-code">uniqueCount == k</code> is never reached. Initialize{" "}
+            <code className="ds-code">maxLen = Integer.MIN_VALUE</code> (or{" "}
+            <code className="ds-code">-1</code>) and return{" "}
+            <code className="ds-code">maxLen == Integer.MIN_VALUE ? -1 : maxLen</code>!
+          </div>
+
+          <div className="trick-box">
+            <div className="trick-title">Dry Run (s = &quot;aabacbebebe&quot;, k = 3)</div>
+            <table className="ds-tbl" style={{ margin: 0 }}>
+              <thead>
+                <tr>
+                  <th>windowEnd</th>
+                  <th>char</th>
+                  <th>uniqueCount</th>
+                  <th>Action</th>
+                  <th>Window</th>
+                  <th>maxLen</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["0..3", "a,a,b,a", "2 (< k)", "Expand", '"aaba"', "-1"],
+                  ["4", "c", "3 (== k)", "Update maxLen", '"aabac"', "5"],
+                  ["5", "b", "3 (== k)", "Update maxLen", '"aabacb"', "6"],
+                  ["6", "e", "4 (> k)", "Shrink past idx 3 ('a'→0)", '"cbe"', "6"],
+                  ["7..10", "b,e,b,e", "3 (== k)", "Expand & update", '"cbebebe"', "7 ✓"],
+                ].map(([we, ch, uc, act, win, ml]) => (
+                  <tr key={we}>
+                    <td><code className="ds-code">{we}</code></td>
+                    <td><code className="ds-code">{ch}</code></td>
+                    <td><code className="ds-code">{uc}</code></td>
+                    <td style={{ color: "#c8d3e0", fontSize: 12 }}>{act}</td>
+                    <td><code className="ds-code">{win}</code></td>
+                    <td><strong className="ds-strong" style={{ color: tokens.accent3 }}>{ml}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <pre className="ds-pre"><code dangerouslySetInnerHTML={{__html:`<span class="kw">class</span> <span class="type">Solution</span> {
+    <span class="kw">public int</span> <span class="fn">longestkSubstr</span>(<span class="type">String</span> s, <span class="kw">int</span> k) {
+        <span class="kw">int</span> windowStart = <span class="num">0</span>, maxLen = <span class="type">Integer</span>.MIN_VALUE;
+        <span class="kw">int</span> uniqueCount = <span class="num">0</span>, n = s.<span class="fn">length</span>();
+        <span class="kw">int</span>[] freqHash = <span class="kw">new int</span>[<span class="num">26</span>]; <span class="cm">// or HashMap&lt;Character, Integer&gt;</span>
+
+        <span class="kw">for</span> (<span class="kw">int</span> windowEnd = <span class="num">0</span>; windowEnd &lt; n; windowEnd++) {
+            <span class="kw">int</span> idx = s.<span class="fn">charAt</span>(windowEnd) - <span class="str">'a'</span>;
+            <span class="kw">if</span> (freqHash[idx] == <span class="num">0</span>) uniqueCount++;
+            freqHash[idx]++;
+
+            <span class="kw">if</span> (uniqueCount == k) {
+                maxLen = <span class="type">Math</span>.<span class="fn">max</span>(maxLen, windowEnd - windowStart + <span class="num">1</span>);
+            } <span class="kw">else if</span> (uniqueCount &gt; k) {
+                <span class="cm">// Shrink until uniqueCount drops back to k</span>
+                <span class="kw">while</span> (windowStart &lt; windowEnd &amp;&amp; uniqueCount &gt; k) {
+                    <span class="kw">int</span> leftIdx = s.<span class="fn">charAt</span>(windowStart++) - <span class="str">'a'</span>;
+                    freqHash[leftIdx]--;
+                    <span class="kw">if</span> (freqHash[leftIdx] == <span class="num">0</span>) uniqueCount--;
+                }
+            }
+        }
+        <span class="kw">return</span> maxLen == <span class="type">Integer</span>.MIN_VALUE ? -<span class="num">1</span> : maxLen;
+    }
+}`}} /></pre>
+
+          <table className="ds-tbl">
+            <thead><tr><th>Approach</th><th>Time</th><th>Space (Aux)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Brute Force (all substrings)</td>
+                <td><span className="tc tc-bad">O(n²)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+              </tr>
+              <tr>
+                <td>Variable Window + int[26] (Optimal)</td>
+                <td><span className="tc tc-n">O(n)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+              </tr>
+              <tr>
+                <td>Variable Window + HashMap (General chars)</td>
+                <td><span className="tc tc-n">O(n)</span></td>
+                <td><span className="tc tc-n">O(k)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
   ],
 };

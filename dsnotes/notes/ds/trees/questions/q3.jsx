@@ -26,13 +26,13 @@ export const treeQ3 = {
         edges, not nodes.
       </p>
       <div className="diagram-wrap">
-        <svg width="100%" viewBox="0 0 420 200">
+        <svg width="100%" viewBox="0 0 420 206">
           {/* edges */}
-          <line x1="210" y1="30" x2="120" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="210" y1="30" x2="300" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="120" y1="90" x2="70"  y2="155" stroke="#f43f5e" strokeWidth="2.5"/>
-          <line x1="120" y1="90" x2="170" y2="155" stroke="#f43f5e" strokeWidth="2.5"/>
-          <line x1="300" y1="90" x2="300" y2="155" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="210" y1="30" x2="120" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="210" y1="30" x2="300" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="120" y1="92" x2="70"  y2="157" stroke="#f43f5e" strokeWidth="2.5"/>
+          <line x1="120" y1="92" x2="170" y2="157" stroke="#f43f5e" strokeWidth="2.5"/>
+          <line x1="300" y1="92" x2="300" y2="157" stroke="#252b3d" strokeWidth="1.5"/>
           {/* nodes */}
           <circle cx="210" cy="30"  r="20" fill="#1a1f2e" stroke="#3b82f6" strokeWidth="1.5"/>
           <text x="210" y="35"  textAnchor="middle" fill="#3b82f6" fontSize="13" fontFamily="JetBrains Mono">1</text>

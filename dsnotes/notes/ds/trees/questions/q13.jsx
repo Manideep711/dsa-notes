@@ -26,11 +26,11 @@ export const treeQ13 = {
       </p>
 
       <div className="diagram-wrap">
-        <svg width="100%" viewBox="0 0 440 200">
-          <line x1="220" y1="25" x2="140" y2="80" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="220" y1="25" x2="300" y2="80" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="140" y1="80" x2="100" y2="135" stroke={tokens.danger} strokeWidth="2.5"/>
-          <line x1="100" y1="135" x2="80"  y2="190" stroke={tokens.danger} strokeWidth="2.5"/>
+        <svg width="100%" viewBox="0 0 440 220">
+          <line x1="220" y1="25" x2="140" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="220" y1="25" x2="300" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="140" y1="82" x2="100" y2="137" stroke={tokens.danger} strokeWidth="2.5"/>
+          <line x1="100" y1="137" x2="80"  y2="192" stroke={tokens.danger} strokeWidth="2.5"/>
           {[
             ["1",220,25,tokens.accent],
             ["2",140,82,tokens.danger],["3",300,82,tokens.accent3],
@@ -42,8 +42,8 @@ export const treeQ13 = {
               <text x={cx} y={cy+5} textAnchor="middle" fill={col} fontSize="11" fontFamily="JetBrains Mono">{v}</text>
             </g>
           ))}
-          <text x="10" y="60" fill={tokens.danger} fontSize="9" fontFamily="JetBrains Mono">Node 2: left depth=3 (2→4→5), right depth=0 → |3-0|=3 &gt; 1 ✗</text>
-          <text x="10" y="178" fill={tokens.accent3} fontSize="9" fontFamily="JetBrains Mono">Node 3: leaf, balanced trivially</text>
+          <text x="185" y="135" fill={tokens.danger} fontSize="9" fontFamily="JetBrains Mono">Node 2: left depth=3 (2→4→5), right depth=0 → |3-0|=3 &gt; 1 ✗</text>
+          <text x="185" y="155" fill={tokens.accent3} fontSize="9" fontFamily="JetBrains Mono">Node 3: leaf, balanced trivially</text>
         </svg>
         <figcaption>Node 2 violates balance: left subtree depth 3 vs right subtree depth 0 → unbalanced tree overall.</figcaption>
       </div>

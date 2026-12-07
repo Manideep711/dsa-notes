@@ -117,11 +117,11 @@ export const treeQ4 = {
         </div>
         <div className="diagram-wrap" style={{ marginTop: 12 }}>
           <svg width="100%" viewBox="0 0 440 185">
-            <line x1="220" y1="30" x2="100" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="220" y1="30" x2="220" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="220" y1="30" x2="340" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-            <line x1="100" y1="90" x2="60"  y2="152" stroke="#f43f5e" strokeWidth="2"/>
-            <line x1="100" y1="90" x2="140" y2="152" stroke="#f43f5e" strokeWidth="2"/>
+            <line x1="220" y1="30" x2="100" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="220" y1="30" x2="220" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="220" y1="30" x2="340" y2="92" stroke="#252b3d" strokeWidth="1.5"/>
+            <line x1="100" y1="92" x2="60"  y2="155" stroke="#f43f5e" strokeWidth="2"/>
+            <line x1="100" y1="92" x2="140" y2="155" stroke="#f43f5e" strokeWidth="2"/>
             <circle cx="220" cy="30"  r="18" fill="#1a1f2e" stroke="#3b82f6" strokeWidth="1.5"/>
             <text x="220" y="35"  textAnchor="middle" fill="#3b82f6" fontSize="13" fontFamily="JetBrains Mono">1</text>
             <circle cx="100" cy="92"  r="18" fill="#1a1f2e" stroke="#f43f5e" strokeWidth="2"/>

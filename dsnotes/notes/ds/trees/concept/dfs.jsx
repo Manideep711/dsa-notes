@@ -18,8 +18,8 @@ export const treeDfsTab = {
             <strong className="ds-strong">Depth-First Search</strong> goes as deep as possible down one path before backtracking. In binary trees, there are three main types of DFS, depending on when you process the <strong className="ds-strong">Root</strong> relative to its Left and Right children.
           </p>
           
-          <div className="flex flex-col items-center my-8">
-            <svg viewBox="0 0 400 200" className="w-full max-w-lg" style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
+          <figure className="diagram-wrap">
+            <svg viewBox="0 0 400 210" className="w-full max-w-lg">
               {/* Edges */}
               <line x1="200" y1="30" x2="100" y2="100" stroke={tokens.accent2} strokeWidth="2" />
               <line x1="200" y1="30" x2="300" y2="100" stroke={tokens.accent2} strokeWidth="2" />
@@ -33,7 +33,7 @@ export const treeDfsTab = {
               
               <circle cx="100" cy="100" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
               <text x="100" y="105" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">2</text>
-              <text x="50" y="105" fill="gray" fontSize="12">Left</text>
+              <text x="70" y="105" textAnchor="end" fill="gray" fontSize="12">Left</text>
               
               <circle cx="300" cy="100" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
               <text x="300" y="105" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">3</text>
@@ -45,7 +45,7 @@ export const treeDfsTab = {
               <circle cx="150" cy="170" r="22" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
               <text x="150" y="175" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">5</text>
             </svg>
-          </div>
+          </figure>
 
           <div className="callout info">
             <div className="callout-label">The Three DFS Types</div>

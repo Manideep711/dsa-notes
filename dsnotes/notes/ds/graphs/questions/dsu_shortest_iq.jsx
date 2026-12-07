@@ -843,5 +843,466 @@ export const graphDsuQuestionsTab = {
         </>
       ),
     },
+
+    // ─── Question 04: Evaluate Division (LC 399) ───────────────────────────────
+    {
+      id: "gdq4",
+      labelText: "Question 04",
+      labelColor: tokens.accent4,
+      title: "Evaluate Division (LC 399 — Medium)",
+      navLabel: "Evaluate Division",
+      render: () => (
+        <>
+          <div className="callout info">
+            <div className="callout-label">Problem</div>
+            Given an array of variable pairs <code className="ds-code">equations</code> where{" "}
+            <code className="ds-code">equations[i] = [a, b]</code> and real numbers{" "}
+            <code className="ds-code">values[i]</code> representing{" "}
+            <code className="ds-code">a / b = values[i]</code>, evaluate each query{" "}
+            <code className="ds-code">queries[j] = [c, d]</code> by returning{" "}
+            <code className="ds-code">c / d</code>. Return <code className="ds-code">-1.0</code> if an
+            answer cannot be determined (e.g. an undefined variable or disconnected variables).
+          </div>
+
+          <h3 className="ds-h3">Intuition — Chain Multiplication as a Directed Weighted Graph</h3>
+          <p className="ds-p">
+            Why is this a graph problem? Suppose you know{" "}
+            <code className="ds-code">a / b = 2.0</code> and{" "}
+            <code className="ds-code">b / c = 3.0</code>. To find{" "}
+            <code className="ds-code">a / c</code>, you chain-multiply:{" "}
+            <code className="ds-code">(a / b) × (b / c) = 2.0 × 3.0 = 6.0</code> — the intermediate
+            variable <code className="ds-code">b</code> cancels out!
+          </p>
+          <div className="prop-grid">
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent4}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent4 }}>Directed Weighted Edges</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Every equation <code className="ds-code">a / b = val</code> creates{" "}
+                <strong className="ds-strong">two</strong> directed edges:
+                <br />• <code className="ds-code">a → b</code> with weight <code className="ds-code">val</code>
+                <br />• <code className="ds-code">b → a</code> with weight <code className="ds-code">1.0 / val</code>
+              </p>
+            </div>
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent2}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent2 }}>Why Nested HashMap?</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Variables are strings, not <code className="ds-code">0..n-1</code> ints. Using{" "}
+                <code className="ds-code">HashMap&lt;String, HashMap&lt;String, Double&gt;&gt;</code>{" "}
+                gives <code className="ds-code">O(1)</code> existence checks for undefined variables
+                and <code className="ds-code">O(1)</code> direct-neighbor lookups.
+              </p>
+            </div>
+          </div>
+
+          <div className="diagram-wrap">
+            <svg viewBox="0 0 640 205" style={{ width: "100%", maxWidth: 640, height: "auto" }}>
+              <defs>
+                <marker id="gd4-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,0 L7,3.5 L0,7 Z" fill={tokens.accent4} />
+                </marker>
+                <marker id="gd4-rev" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b" />
+                </marker>
+              </defs>
+
+              {/* Component 1 */}
+              <rect x="16" y="14" width="405" height="175" rx="10" fill="rgba(167,139,250,0.05)" stroke="rgba(167,139,250,0.25)" strokeDasharray="5 4" />
+              <text x="30" y="34" fill={tokens.accent4} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">Component 1</text>
+
+              {/* Edges in Component 1 */}
+              {/* a -> b (2) and b -> a (1/2) */}
+              <line x1="128" y1="88" x2="72" y2="140" stroke={tokens.accent4} strokeWidth="2" markerEnd="url(#gd4-arr)" />
+              <text x="82" y="106" fill={tokens.accent4} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">2.0</text>
+              <line x1="84" y1="152" x2="140" y2="100" stroke="#64748b" strokeWidth="1.5" strokeDasharray="3 2" markerEnd="url(#gd4-rev)" />
+              <text x="116" y="142" fill="#94a3b8" fontSize="10" fontFamily="JetBrains Mono">0.5</text>
+
+              {/* a -> e (3) and e -> a (1/3) */}
+              <line x1="176" y1="74" x2="246" y2="74" stroke={tokens.accent3} strokeWidth="2.2" markerEnd="url(#gd4-arr)" />
+              <text x="211" y="66" textAnchor="middle" fill={tokens.accent3} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">×3.0</text>
+              <line x1="246" y1="88" x2="176" y2="88" stroke="#64748b" strokeWidth="1.5" strokeDasharray="3 2" markerEnd="url(#gd4-rev)" />
+              <text x="211" y="103" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="JetBrains Mono">1/3</text>
+
+              {/* e -> m (6) and m -> e (1/6) */}
+              <line x1="294" y1="74" x2="360" y2="74" stroke={tokens.accent3} strokeWidth="2.2" markerEnd="url(#gd4-arr)" />
+              <text x="327" y="66" textAnchor="middle" fill={tokens.accent3} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">×6.0</text>
+              <line x1="360" y1="88" x2="294" y2="88" stroke="#64748b" strokeWidth="1.5" strokeDasharray="3 2" markerEnd="url(#gd4-rev)" />
+              <text x="327" y="103" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="JetBrains Mono">1/6</text>
+
+              {/* Nodes Component 1 */}
+              {[
+                { x: 152, y: 80, lbl: "a", c: tokens.accent4 },
+                { x: 56, y: 156, lbl: "b", c: "#94a3b8" },
+                { x: 270, y: 80, lbl: "e", c: tokens.accent3 },
+                { x: 384, y: 80, lbl: "m", c: tokens.accent3 },
+              ].map((n) => (
+                <g key={n.lbl}>
+                  <circle cx={n.x} cy={n.y} r="20" fill="#0f172a" stroke={n.c} strokeWidth="2.2" />
+                  <text x={n.x} y={n.y + 5} textAnchor="middle" fill="#f8fafc" fontSize="14" fontFamily="JetBrains Mono" fontWeight="700">{n.lbl}</text>
+                </g>
+              ))}
+              <text x="235" y="162" textAnchor="middle" fill={tokens.accent3} fontSize="11" fontFamily="JetBrains Mono">
+                Query a/m: try b (dead end → backtrack), then a→e→m = 3×6 = 18.0 ✓
+              </text>
+
+              {/* Component 2 */}
+              <rect x="444" y="14" width="180" height="175" rx="10" fill="rgba(248,113,113,0.05)" stroke="rgba(248,113,113,0.25)" strokeDasharray="5 4" />
+              <text x="458" y="34" fill={tokens.danger} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">Component 2</text>
+
+              <line x1="504" y1="84" x2="564" y2="84" stroke={tokens.accent2} strokeWidth="2" markerEnd="url(#gd4-arr)" />
+              <text x="534" y="76" textAnchor="middle" fill={tokens.accent2} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">4.0</text>
+              <line x1="564" y1="98" x2="504" y2="98" stroke="#64748b" strokeWidth="1.5" strokeDasharray="3 2" markerEnd="url(#gd4-rev)" />
+              <text x="534" y="113" textAnchor="middle" fill="#94a3b8" fontSize="10" fontFamily="JetBrains Mono">1/4</text>
+
+              {[
+                { x: 484, y: 90, lbl: "c" },
+                { x: 586, y: 90, lbl: "q" },
+              ].map((n) => (
+                <g key={n.lbl}>
+                  <circle cx={n.x} cy={n.y} r="20" fill="#0f172a" stroke={tokens.accent2} strokeWidth="2.2" />
+                  <text x={n.x} y={n.y + 5} textAnchor="middle" fill="#f8fafc" fontSize="14" fontFamily="JetBrains Mono" fontWeight="700">{n.lbl}</text>
+                </g>
+              ))}
+              <text x="534" y="162" textAnchor="middle" fill={tokens.danger} fontSize="11" fontFamily="JetBrains Mono">
+                Query c/a → -1.0
+              </text>
+            </svg>
+            <figcaption>
+              Each equation builds forward (<code className="ds-code">val</code>) and reverse (<code className="ds-code">1/val</code>) edges.
+              Disconnected components (<code className="ds-code">c</code> and <code className="ds-code">a</code>) return <code className="ds-code">-1.0</code>.
+            </figcaption>
+          </div>
+
+          <div className="trick-box">
+            <div className="trick-title">Interview Tips — Edge Cases &amp; Backtracking Trick</div>
+            <ul className="ds-ul" style={{ marginBottom: 0 }}>
+              <li>
+                <strong className="ds-strong">Undefined variable check first:</strong> If{" "}
+                <code className="ds-code">!map.containsKey(src) || !map.containsKey(dst)</code>, immediately
+                store <code className="ds-code">-1.0</code>. This correctly handles queries like{" "}
+                <code className="ds-code">["x", "x"]</code> when <code className="ds-code">"x"</code> is not in any equation!
+              </li>
+              <li>
+                <strong className="ds-strong">Same variable shortcut:</strong> If both exist and{" "}
+                <code className="ds-code">src.equals(dst)</code>, return <code className="ds-code">1.0</code>{" "}
+                without running DFS.
+              </li>
+              <li>
+                <strong className="ds-strong">Pass-by-value product in DFS:</strong> Passing{" "}
+                <code className="ds-code">prod * weight</code> directly as a parameter to the recursive call
+                automatically restores <code className="ds-code">prod</code> when a branch backtracks (no manual division needed).
+                Still unmark <code className="ds-code">visited.remove(src)</code> and stop as soon as{" "}
+                <code className="ds-code">retVal != -1.0</code>.
+              </li>
+            </ul>
+          </div>
+
+          <h3 className="ds-h3">Dry Run — Queries on Equations [a/b=2, a/e=3, e/m=6, c/q=4]</h3>
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Query</th>
+                <th>DFS / Check</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["[a, e]", "Direct neighbor in map.get(\"a\")", "3.0"],
+                ["[b, a]", "Reverse edge in map.get(\"b\")", "0.5"],
+                ["[a, a]", "Both in map & equal", "1.0"],
+                ["[x, x]", "\"x\" not in map → undefined", "-1.0"],
+                ["[a, m]", "a→b (dead end, backtrack) → a→e (×3) → m (×6)", "18.0"],
+                ["[c, a]", "c→q (visited c) → no path to a", "-1.0"],
+              ].map(([q, d, r]) => (
+                <tr key={q}>
+                  <td><code className="ds-code">{q}</code></td>
+                  <td style={{ color: "#c8d3e0" }}>{d}</td>
+                  <td style={{ color: r === "-1.0" ? tokens.danger : tokens.accent3, fontWeight: 700 }}>{r}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <pre className="ds-pre">
+            <code
+              dangerouslySetInnerHTML={{
+                __html: `<span class="kw">class</span> <span class="type">EvaluateDivision</span> {
+    <span class="kw">public double</span>[] <span class="fn">calcEquation</span>(
+            <span class="type">List</span>&lt;<span class="type">List</span>&lt;<span class="type">String</span>&gt;&gt; equations, <span class="kw">double</span>[] values, <span class="type">List</span>&lt;<span class="type">List</span>&lt;<span class="type">String</span>&gt;&gt; queries) {
+
+        <span class="type">Map</span>&lt;<span class="type">String</span>, <span class="type">Map</span>&lt;<span class="type">String</span>, <span class="type">Double</span>&gt;&gt; map = <span class="kw">new</span> <span class="type">HashMap</span>&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; equations.<span class="fn">size</span>(); i++) {
+            <span class="type">String</span> u = equations.<span class="fn">get</span>(i).<span class="fn">get</span>(<span class="num">0</span>);
+            <span class="type">String</span> v = equations.<span class="fn">get</span>(i).<span class="fn">get</span>(<span class="num">1</span>);
+            <span class="kw">double</span> val = values[i];
+            map.<span class="fn">computeIfAbsent</span>(u, k -&gt; <span class="kw">new</span> <span class="type">HashMap</span>&lt;&gt;()).<span class="fn">put</span>(v, val);
+            map.<span class="fn">computeIfAbsent</span>(v, k -&gt; <span class="kw">new</span> <span class="type">HashMap</span>&lt;&gt;()).<span class="fn">put</span>(u, <span class="num">1.0</span> / val);
+        }
+
+        <span class="kw">double</span>[] res = <span class="kw">new double</span>[queries.<span class="fn">size</span>()];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; queries.<span class="fn">size</span>(); i++) {
+            <span class="type">String</span> src = queries.<span class="fn">get</span>(i).<span class="fn">get</span>(<span class="num">0</span>);
+            <span class="type">String</span> dst = queries.<span class="fn">get</span>(i).<span class="fn">get</span>(<span class="num">1</span>);
+            <span class="kw">if</span> (!map.<span class="fn">containsKey</span>(src) || !map.<span class="fn">containsKey</span>(dst)) {
+                res[i] = -<span class="num">1.0</span>;
+            } <span class="kw">else if</span> (src.<span class="fn">equals</span>(dst)) {
+                res[i] = <span class="num">1.0</span>;
+            } <span class="kw">else</span> {
+                res[i] = <span class="fn">dfs</span>(src, dst, <span class="num">1.0</span>, <span class="kw">new</span> <span class="type">HashSet</span>&lt;&gt;(), map);
+            }
+        }
+        <span class="kw">return</span> res;
+    }
+
+    <span class="kw">private double</span> <span class="fn">dfs</span>(<span class="type">String</span> src, <span class="type">String</span> target, <span class="kw">double</span> prod,
+                       <span class="type">Set</span>&lt;<span class="type">String</span>&gt; visited, <span class="type">Map</span>&lt;<span class="type">String</span>, <span class="type">Map</span>&lt;<span class="type">String</span>, <span class="type">Double</span>&gt;&gt; map) {
+        visited.<span class="fn">add</span>(src);
+        <span class="kw">double</span> ret = -<span class="num">1.0</span>;
+        <span class="type">Map</span>&lt;<span class="type">String</span>, <span class="type">Double</span>&gt; nbrs = map.<span class="fn">get</span>(src);
+        <span class="kw">if</span> (nbrs.<span class="fn">containsKey</span>(target)) {
+            ret = prod * nbrs.<span class="fn">get</span>(target);
+        } <span class="kw">else</span> {
+            <span class="kw">for</span> (<span class="type">String</span> next : nbrs.<span class="fn">keySet</span>()) {
+                <span class="kw">if</span> (!visited.<span class="fn">contains</span>(next)) {
+                    ret = <span class="fn">dfs</span>(next, target, prod * nbrs.<span class="fn">get</span>(next), visited, map);
+                    <span class="kw">if</span> (ret != -<span class="num">1.0</span>) <span class="kw">break</span>;
+                }
+            }
+        }
+        visited.<span class="fn">remove</span>(src);
+        <span class="kw">return</span> ret;
+    }
+}`,
+              }}
+            />
+          </pre>
+
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Complexity</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Time</td>
+                <td><span className="tc tc-n">O(M + Q · (V + E))</span></td>
+                <td><code className="ds-code">M</code> equations to build map; up to <code className="ds-code">V + E</code> per query</td>
+              </tr>
+              <tr>
+                <td>Space</td>
+                <td><span className="tc tc-n">O(V + E)</span></td>
+                <td>Adjacency map + <code className="ds-code">O(V)</code> visited set &amp; recursion stack</td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
+
+    // ─── Question 05: Number of Operations to Make Network Connected (LC 1319)
+    {
+      id: "gdq5",
+      labelText: "Question 05",
+      labelColor: tokens.accent4,
+      title: "Number of Operations to Make Network Connected (LC 1319)",
+      navLabel: "Network Connected",
+      render: () => (
+        <>
+          <div className="callout info">
+            <div className="callout-label">Problem</div>
+            You are given <code className="ds-code">n</code> computers numbered{" "}
+            <code className="ds-code">0 .. n - 1</code> and an array{" "}
+            <code className="ds-code">connections</code> where{" "}
+            <code className="ds-code">connections[i] = [a, b]</code> is an Ethernet cable between{" "}
+            <code className="ds-code">a</code> and <code className="ds-code">b</code>. You may extract
+            any existing cable and reconnect any two disconnected computers. Return the{" "}
+            <strong className="ds-strong">minimum operations</strong> needed to connect all computers,
+            or <code className="ds-code">-1</code> if impossible.
+          </div>
+
+          <h3 className="ds-h3">Intuition — Spanning Tree Check + DSU Component Counting</h3>
+          <p className="ds-p">
+            Connecting <code className="ds-code">n</code> nodes into a single connected component
+            requires at least <code className="ds-code">n - 1</code> edges (a spanning tree).
+            That gives an instant <code className="ds-code">O(1)</code> feasibility check:
+          </p>
+          <div className="prop-grid">
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.danger}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.danger }}>Early Check: cables &lt; n - 1</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                If <code className="ds-code">connections.length &lt; n - 1</code>, return{" "}
+                <code className="ds-code">-1</code> immediately. Otherwise, enough cables exist
+                (every cycle edge is a spare cable!).
+              </p>
+            </div>
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent3}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent3 }}>Minimum Moves = components - 1</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Union all edges via DSU. If <code className="ds-code">k</code> components remain
+                (equivalently <code className="ds-code">usedWires = n - k</code> spanning edges), we need{" "}
+                <code className="ds-code">k - 1 = (n - 1) - usedWires</code> moves.
+              </p>
+            </div>
+          </div>
+
+          <div className="diagram-wrap">
+            <svg viewBox="0 0 640 190" style={{ width: "100%", maxWidth: 640, height: "auto" }}>
+              {/* Component 1 */}
+              <rect x="20" y="16" width="290" height="156" rx="10" fill="rgba(167,139,250,0.06)" stroke="rgba(167,139,250,0.3)" strokeDasharray="5 4" />
+              <text x="34" y="36" fill={tokens.accent4} fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">Component 1 (2 spare cables)</text>
+
+              {/* Spanning edges */}
+              <line x1="80" y1="70" x2="210" y2="70" stroke={tokens.accent3} strokeWidth="2.2" />
+              <line x1="80" y1="70" x2="80" y2="140" stroke={tokens.accent3} strokeWidth="2.2" />
+              <line x1="80" y1="70" x2="210" y2="140" stroke={tokens.accent3} strokeWidth="2.2" />
+              {/* Redundant cycle edges */}
+              <line x1="210" y1="70" x2="80" y2="140" stroke={tokens.danger} strokeWidth="2" strokeDasharray="4 3" />
+              <line x1="210" y1="70" x2="210" y2="140" stroke={tokens.danger} strokeWidth="2" strokeDasharray="4 3" />
+
+              {[
+                { x: 80, y: 70, lbl: "0" },
+                { x: 210, y: 70, lbl: "1" },
+                { x: 80, y: 140, lbl: "2" },
+                { x: 210, y: 140, lbl: "3" },
+              ].map((n) => (
+                <g key={n.lbl}>
+                  <circle cx={n.x} cy={n.y} r="17" fill="#0f172a" stroke={tokens.accent4} strokeWidth="2" />
+                  <text x={n.x} y={n.y + 5} textAnchor="middle" fill="#f8fafc" fontSize="13" fontFamily="JetBrains Mono" fontWeight="700">{n.lbl}</text>
+                </g>
+              ))}
+
+              {/* Rewiring arrows */}
+              <path d="M 320 75 Q 375 45 430 75" fill="none" stroke={tokens.accent2} strokeWidth="2" strokeDasharray="5 3" />
+              <path d="M 320 135 Q 425 165 535 135" fill="none" stroke={tokens.accent2} strokeWidth="2" strokeDasharray="5 3" />
+              <text x="375" y="50" textAnchor="middle" fill={tokens.accent2} fontSize="10" fontFamily="JetBrains Mono">move cable #1</text>
+              <text x="425" y="168" textAnchor="middle" fill={tokens.accent2} fontSize="10" fontFamily="JetBrains Mono">move cable #2</text>
+
+              {/* Isolated Components 4 & 5 */}
+              <rect x="415" y="45" width="76" height="80" rx="10" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.3)" strokeDasharray="4 3" />
+              <circle cx="453" cy="85" r="17" fill="#0f172a" stroke={tokens.accent2} strokeWidth="2" />
+              <text x="453" y="90" textAnchor="middle" fill="#f8fafc" fontSize="13" fontFamily="JetBrains Mono" fontWeight="700">4</text>
+
+              <rect x="520" y="45" width="76" height="80" rx="10" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.3)" strokeDasharray="4 3" />
+              <circle cx="558" cy="85" r="17" fill="#0f172a" stroke={tokens.accent2} strokeWidth="2" />
+              <text x="558" y="90" textAnchor="middle" fill="#f8fafc" fontSize="13" fontFamily="JetBrains Mono" fontWeight="700">5</text>
+            </svg>
+            <figcaption>
+              <code className="ds-code">n = 6</code>, 5 cables (<code className="ds-code">&ge; 5</code>).
+              3 components remain (<code className="ds-code">{`{0,1,2,3}`}</code>, <code className="ds-code">{`{4}`}</code>, <code className="ds-code">{`{5}`}</code>), so{" "}
+              <code className="ds-code">components - 1 = 2</code> cables are moved from redundant cycles.
+            </figcaption>
+          </div>
+
+          <div className="trick-box">
+            <div className="trick-title">Interview Tips — Why Two Formulas Match</div>
+            <ul className="ds-ul" style={{ marginBottom: 0 }}>
+              <li>
+                <strong className="ds-strong">Two equivalent ways to compute the answer:</strong>
+                <br />• Start <code className="ds-code">components = n</code>, decrement on each successful{" "}
+                <code className="ds-code">union(u, v)</code> → return <code className="ds-code">components - 1</code>.
+                <br />• Count <code className="ds-code">usedWires</code> on each successful union → return{" "}
+                <code className="ds-code">(n - 1) - usedWires</code>. Since <code className="ds-code">components = n - usedWires</code>, both are identical!
+              </li>
+              <li>
+                <strong className="ds-strong">Skip redundant edges:</strong> When{" "}
+                <code className="ds-code">find(u) == find(v)</code>, the nodes are already connected—do not
+                decrement <code className="ds-code">components</code> (that cable is spare).
+              </li>
+            </ul>
+          </div>
+
+          <h3 className="ds-h3">Dry Run — n = 6, connections = [[0,1], [0,2], [0,3], [1,2], [1,3]]</h3>
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Edge</th>
+                <th>find(u) vs find(v)</th>
+                <th>Action</th>
+                <th>Components</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Init", "0..5 self-parents", "—", "6"],
+                ["[0, 1]", "0 ≠ 1", "Union(0, 1)", "5"],
+                ["[0, 2]", "0 ≠ 2", "Union(0, 2)", "4"],
+                ["[0, 3]", "0 ≠ 3", "Union(0, 3)", "3"],
+                ["[1, 2]", "0 == 0", "Already connected (spare wire)", "3"],
+                ["[1, 3]", "0 == 0", "Already connected (spare wire)", "3 → ans = 3 - 1 = 2"],
+              ].map(([e, f, a, c]) => (
+                <tr key={e}>
+                  <td><code className="ds-code">{e}</code></td>
+                  <td style={{ color: "#c8d3e0" }}>{f}</td>
+                  <td style={{ color: a.includes("spare") ? tokens.danger : tokens.accent3 }}>{a}</td>
+                  <td style={{ color: tokens.accent4, fontWeight: 700 }}>{c}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <pre className="ds-pre">
+            <code
+              dangerouslySetInnerHTML={{
+                __html: `<span class="kw">class</span> <span class="type">NetworkConnected</span> {
+    <span class="kw">public int</span> <span class="fn">makeConnected</span>(<span class="kw">int</span> n, <span class="kw">int</span>[][] connections) {
+        <span class="kw">if</span> (connections.length &lt; n - <span class="num">1</span>) <span class="kw">return</span> -<span class="num">1</span>; <span class="cm">// need at least n - 1 cables</span>
+
+        <span class="kw">int</span>[] parent = <span class="kw">new int</span>[n];
+        <span class="kw">int</span>[] size = <span class="kw">new int</span>[n];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) { parent[i] = i; size[i] = <span class="num">1</span>; }
+
+        <span class="kw">int</span> components = n;
+        <span class="kw">for</span> (<span class="kw">int</span>[] c : connections) {
+            <span class="kw">if</span> (<span class="fn">union</span>(parent, size, c[<span class="num">0</span>], c[<span class="num">1</span>])) {
+                components--;
+            }
+        }
+        <span class="kw">return</span> components - <span class="num">1</span>;
+    }
+
+    <span class="kw">private int</span> <span class="fn">find</span>(<span class="kw">int</span>[] parent, <span class="kw">int</span> x) {
+        <span class="kw">if</span> (parent[x] != x) parent[x] = <span class="fn">find</span>(parent, parent[x]);
+        <span class="kw">return</span> parent[x];
+    }
+
+    <span class="kw">private boolean</span> <span class="fn">union</span>(<span class="kw">int</span>[] parent, <span class="kw">int</span>[] size, <span class="kw">int</span> u, <span class="kw">int</span> v) {
+        <span class="kw">int</span> ru = <span class="fn">find</span>(parent, u), rv = <span class="fn">find</span>(parent, v);
+        <span class="kw">if</span> (ru == rv) <span class="kw">return false</span>;
+        <span class="kw">if</span> (size[ru] &lt; size[rv]) { parent[ru] = rv; size[rv] += size[ru]; }
+        <span class="kw">else</span> { parent[rv] = ru; size[ru] += size[rv]; }
+        <span class="kw">return true</span>;
+    }
+}`,
+              }}
+            />
+          </pre>
+
+          <table className="ds-tbl">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Complexity</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Time</td>
+                <td><span className="tc tc-n">O(N + E · α(N))</span></td>
+                <td><code className="ds-code">N</code> nodes init + <code className="ds-code">E</code> DSU unions</td>
+              </tr>
+              <tr>
+                <td>Space</td>
+                <td><span className="tc tc-n">O(N)</span></td>
+                <td><code className="ds-code">parent[]</code> and <code className="ds-code">size[]</code> arrays</td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
   ],
 };

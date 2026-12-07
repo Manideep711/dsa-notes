@@ -23,8 +23,8 @@ export const treeUniqueTab = {
             
             <div className="flex flex-col md:flex-row justify-center items-center gap-8 mt-6">
               {/* Left Skewed */}
-              <div className="flex flex-col items-center">
-                <svg viewBox="0 0 100 120" className="w-[100px]" style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
+              <figure className="diagram-wrap" style={{ margin: 0 }}>
+                <svg viewBox="-5 0 110 125" className="w-[110px]">
                   <line x1="80" y1="20" x2="50" y2="60" stroke={tokens.accent2} strokeWidth="2" />
                   <line x1="50" y1="60" x2="20" y2="100" stroke={tokens.accent2} strokeWidth="2" />
                   
@@ -37,12 +37,12 @@ export const treeUniqueTab = {
                   <circle cx="20" cy="100" r="14" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
                   <text x="20" y="105" textAnchor="middle" fill="white" fontSize="12" fontWeight="bold">3</text>
                 </svg>
-                <span className="text-xs text-gray-400 mt-2">Left Skewed</span>
-              </div>
+                <figcaption>Left Skewed</figcaption>
+              </figure>
 
               {/* Balanced */}
-              <div className="flex flex-col items-center">
-                <svg viewBox="0 0 100 120" className="w-[100px]" style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
+              <figure className="diagram-wrap" style={{ margin: 0 }}>
+                <svg viewBox="-5 0 110 125" className="w-[110px]">
                   <line x1="50" y1="20" x2="20" y2="60" stroke={tokens.accent2} strokeWidth="2" />
                   <line x1="50" y1="20" x2="80" y2="60" stroke={tokens.accent2} strokeWidth="2" />
                   
@@ -55,12 +55,12 @@ export const treeUniqueTab = {
                   <circle cx="80" cy="60" r="14" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
                   <text x="80" y="65" textAnchor="middle" fill="white" fontSize="12" fontWeight="bold">3</text>
                 </svg>
-                <span className="text-xs text-gray-400 mt-2">Balanced</span>
-              </div>
+                <figcaption>Balanced</figcaption>
+              </figure>
 
               {/* Right Skewed */}
-              <div className="flex flex-col items-center">
-                <svg viewBox="0 0 100 120" className="w-[100px]" style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
+              <figure className="diagram-wrap" style={{ margin: 0 }}>
+                <svg viewBox="-5 0 110 125" className="w-[110px]">
                   <line x1="20" y1="20" x2="50" y2="60" stroke={tokens.accent2} strokeWidth="2" />
                   <line x1="50" y1="60" x2="80" y2="100" stroke={tokens.accent2} strokeWidth="2" />
                   
@@ -73,8 +73,8 @@ export const treeUniqueTab = {
                   <circle cx="80" cy="100" r="14" fill="#1e1e1e" stroke={tokens.accent2} strokeWidth="2" />
                   <text x="80" y="105" textAnchor="middle" fill="white" fontSize="12" fontWeight="bold">3</text>
                 </svg>
-                <span className="text-xs text-gray-400 mt-2">Right Skewed</span>
-              </div>
+                <figcaption>Right Skewed</figcaption>
+              </figure>
             </div>
             
             <div className="mt-4 text-center italic text-sm text-gray-300">

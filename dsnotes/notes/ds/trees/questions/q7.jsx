@@ -40,12 +40,12 @@ export const treeQ7 = {
       </div>
 
       <div className="diagram-wrap">
-        <svg width="100%" viewBox="0 0 440 200">
-          <line x1="220" y1="30" x2="130" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="220" y1="30" x2="310" y2="90" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="130" y1="90" x2="85"  y2="155" stroke={tokens.accent3} strokeWidth="2.5"/>
-          <line x1="130" y1="90" x2="175" y2="155" stroke="#252b3d" strokeWidth="1.5"/>
-          <line x1="310" y1="90" x2="310" y2="155" stroke={tokens.accent3} strokeWidth="2.5"/>
+        <svg width="100%" viewBox="0 0 440 218">
+          <line x1="220" y1="22" x2="130" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="220" y1="22" x2="310" y2="82" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="130" y1="82" x2="85"  y2="148" stroke={tokens.accent3} strokeWidth="2.5"/>
+          <line x1="130" y1="82" x2="175" y2="148" stroke="#252b3d" strokeWidth="1.5"/>
+          <line x1="310" y1="82" x2="310" y2="148" stroke={tokens.accent3} strokeWidth="2.5"/>
           {[["7",220,22,"#3b82f6"],["1",130,82,"#3b82f6"],["2",310,82,"#3b82f6"],
             ["3",85,148,tokens.accent3],["4",175,148,"#64748b"],["5",310,148,tokens.accent3]
           ].map(([v,cx,cy,col]) => (
@@ -54,8 +54,8 @@ export const treeQ7 = {
               <text x={cx} y={cy+5} textAnchor="middle" fill={col} fontSize="13" fontFamily="JetBrains Mono">{v}</text>
             </g>
           ))}
-          <text x="10" y="168" fill={tokens.accent3} fontSize="10" fontFamily="JetBrains Mono">3 &amp; 5 → cousins ✓ (same level, diff parents)</text>
-          <text x="10" y="185" fill="#64748b" fontSize="10" fontFamily="JetBrains Mono">3 &amp; 4 → siblings ✗ (same level, same parent=1)</text>
+          <text x="10" y="188" fill={tokens.accent3} fontSize="10" fontFamily="JetBrains Mono">3 &amp; 5 → cousins ✓ (same level, diff parents)</text>
+          <text x="10" y="205" fill="#64748b" fontSize="10" fontFamily="JetBrains Mono">3 &amp; 4 → siblings ✗ (same level, same parent=1)</text>
         </svg>
         <figcaption>Nodes 3 and 5: same depth (level 2), different parents (1 and 2) → cousins. Nodes 3 and 4: same parent (1) → siblings, not cousins.</figcaption>
       </div>

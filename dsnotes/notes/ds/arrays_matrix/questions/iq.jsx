@@ -621,5 +621,248 @@ export const arraysQuestionsTab = {
         </>
       ),
     },
+
+    // ─── Question 04 ────────────────────────────────────────────────────────
+    {
+      id: "aiq4",
+      labelText: "Question 04",
+      labelColor: tokens.accent5,
+      title: "Median of a Row-Wise Sorted Matrix & Kth Smallest in Sorted Matrix (LC 378)",
+      navLabel: "Matrix Median & Kth Smallest",
+      render: () => (
+        <>
+          {/* ── PART A: MEDIAN OF ROW-WISE SORTED MATRIX ── */}
+          <div className="callout info">
+            <div className="callout-label">Part A — Problem: Median of a Row-Wise Sorted Matrix</div>
+            Given an <code className="ds-code">R × C</code> matrix where <strong className="ds-strong">both R and C are odd</strong> and every row is sorted in ascending order (with no guaranteed ordering between rows), find the <strong className="ds-strong">median</strong> of the matrix.
+          </div>
+
+          <h3 className="ds-h3">Brute Force → Optimal (Binary Search on Value Space)</h3>
+          <div className="prop-grid">
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent4}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent4 }}>Brute Force — Flatten &amp; Sort</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Copy all <code className="ds-code">R · C</code> elements into a 1D array, sort it, and return <code className="ds-code">arr[N / 2]</code>. Takes <code className="ds-code">O(RC log(RC))</code> time and <code className="ds-code">O(RC)</code> space — completely ignores that rows are already sorted!
+              </p>
+            </div>
+            <div className="prop-card" style={{ borderLeft: `3px solid ${tokens.accent3}` }}>
+              <h4 className="ds-h4" style={{ color: tokens.accent3 }}>Optimal — Nested Binary Search</h4>
+              <p className="ds-p" style={{ color: "#c8d3e0", marginBottom: 0 }}>
+                Binary search on the <strong className="ds-strong">value range</strong> <code className="ds-code">[min, max]</code>. For each candidate <code className="ds-code">mid</code>, count how many elements are <code className="ds-code">≤ mid</code> using a second binary search on each sorted row.
+              </p>
+            </div>
+          </div>
+
+          <h3 className="ds-h3">Core Intuition — Why Binary Search on Value Space Works</h3>
+          <p className="ds-p">
+            Since <code className="ds-code">R</code> and <code className="ds-code">C</code> are both odd, <code className="ds-code">N = R × C</code> is always <strong className="ds-strong">odd</strong> — so there is a unique middle element at 0-based index <code className="ds-code">N / 2</code> (with <code className="ds-code">N / 2</code> elements smaller than or equal to it before it).
+          </p>
+          <ol className="ds-steps">
+            <li>
+              <div>
+                <strong className="ds-strong">Define the Search Space:</strong> Either use the problem constraint (e.g., <code className="ds-code">[1, 2000]</code>) or compute <code className="ds-code">start = min(matrix[i][0])</code> and <code className="ds-code">end = max(matrix[i][C - 1])</code> across all rows in <code className="ds-code">O(R)</code>.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong className="ds-strong">Count Elements ≤ <code className="ds-code">mid</code> (<code className="ds-code">countLessOrEqual</code>):</strong> For each row, run upper-bound binary search (<code className="ds-code">if (row[m] &lt;= target) lo = m + 1; else hi = m - 1;</code>). When the loop ends, <code className="ds-code">lo</code> is the exact count of elements <code className="ds-code">≤ target</code> in that row! Sum <code className="ds-code">lo</code> across all <code className="ds-code">R</code> rows.
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong className="ds-strong">Shrink the Value Range:</strong> If <code className="ds-code">count &lt;= N / 2</code>, <code className="ds-code">mid</code> is too small to be the median → <code className="ds-code">start = mid + 1</code>. Otherwise (<code className="ds-code">count &gt; N / 2</code>), <code className="ds-code">mid</code> could be the median or larger → <code className="ds-code">end = mid - 1</code>. When <code className="ds-code">start &gt; end</code>, return <code className="ds-code">start</code>.
+              </div>
+            </li>
+          </ol>
+
+          <div className="diagram-wrap">
+            <svg width="100%" viewBox="0 0 560 155">
+              {/* Matrix */}
+              <text x="90" y="18" textAnchor="middle" fill={tokens.textSecondary} fontSize="11" fontFamily="JetBrains Mono" fontWeight="bold">3×3 Row-Sorted Matrix</text>
+              {[
+                [1, 3, 5],
+                [2, 6, 9],
+                [3, 6, 9],
+              ].map((row, r) =>
+                row.map((val, c) => (
+                  <g key={`${r}-${c}`}>
+                    <rect
+                      x={22 + c * 46}
+                      y={28 + r * 36}
+                      width="42"
+                      height="32"
+                      rx="5"
+                      fill={val === 5 ? "rgba(52,211,153,0.18)" : "#1a1f2e"}
+                      stroke={val === 5 ? tokens.accent3 : tokens.accent2}
+                      strokeWidth={val === 5 ? "2" : "1.2"}
+                    />
+                    <text x={43 + c * 46} y={49 + r * 36} textAnchor="middle" fill={val === 5 ? tokens.accent3 : tokens.text} fontSize="13" fontFamily="JetBrains Mono" fontWeight="bold">{val}</text>
+                  </g>
+                ))
+              )}
+
+              {/* Arrow */}
+              <line x1="172" y1="80" x2="214" y2="80" stroke={tokens.accent} strokeWidth="1.8" />
+              <polygon points="214,76 222,80 214,84" fill={tokens.accent} />
+              <text x="195" y="70" textAnchor="middle" fill={tokens.accent} fontSize="9.5" fontFamily="JetBrains Mono">N/2 = 4</text>
+
+              {/* Conceptual 1D sorted */}
+              <text x="388" y="34" textAnchor="middle" fill={tokens.textSecondary} fontSize="11" fontFamily="JetBrains Mono" fontWeight="bold">Conceptual Sorted 1D (N = 9)</text>
+              {[1, 2, 3, 3, 5, 6, 6, 9, 9].map((v, idx) => (
+                <g key={idx}>
+                  <rect
+                    x={232 + idx * 35}
+                    y="48"
+                    width="31"
+                    height="34"
+                    rx="5"
+                    fill={idx === 4 ? "rgba(52,211,153,0.22)" : "#1a1f2e"}
+                    stroke={idx === 4 ? tokens.accent3 : "#334155"}
+                    strokeWidth={idx === 4 ? "2" : "1.2"}
+                  />
+                  <text x={247 + idx * 35} y="69" textAnchor="middle" fill={idx === 4 ? tokens.accent3 : tokens.text} fontSize="12" fontFamily="JetBrains Mono" fontWeight="bold">{v}</text>
+                  <text x={247 + idx * 35} y="96" textAnchor="middle" fill={idx === 4 ? tokens.accent3 : "#64748b"} fontSize="9" fontFamily="JetBrains Mono">{idx}</text>
+                </g>
+              ))}
+              <text x="388" y="122" textAnchor="middle" fill={tokens.accent3} fontSize="10.5" fontFamily="JetBrains Mono" fontWeight="bold">count(≤ 4) = 4 ≤ 4 → move right | count(≤ 5) = 5 &gt; 4 → move left → ans = 5</text>
+            </svg>
+          </div>
+
+          <table className="ds-tbl">
+            <thead>
+              <tr><th>Iteration (start..end)</th><th>mid</th><th>countLessOrEqual(mid) per row</th><th>Total count vs N/2 (4)</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              {[
+                ["1 .. 9", "5", "3 (r0) + 1 (r1) + 1 (r2)", "5 > 4", "end = 5 - 1 = 4"],
+                ["1 .. 4", "2", "1 (r0) + 1 (r1) + 0 (r2)", "2 ≤ 4", "start = 2 + 1 = 3"],
+                ["3 .. 4", "3", "2 (r0) + 1 (r1) + 1 (r2)", "4 ≤ 4", "start = 3 + 1 = 4"],
+                ["4 .. 4", "4", "2 (r0) + 1 (r1) + 1 (r2)", "4 ≤ 4", "start = 4 + 1 = 5 → loop ends, return 5 ✓"],
+              ].map(([rng, mid, perRow, cmp, act]) => (
+                <tr key={rng}>
+                  <td><code className="ds-code">{rng}</code></td>
+                  <td><code className="ds-code">{mid}</code></td>
+                  <td style={{ color: "#c8d3e0", fontSize: 12 }}>{perRow}</td>
+                  <td><code className="ds-code">{cmp}</code></td>
+                  <td style={{ color: tokens.accent3, fontSize: 12 }}>{act}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <pre className="ds-pre"><code dangerouslySetInnerHTML={{ __html: `<span class="kw">class</span> <span class="type">Solution</span> {
+    <span class="kw">public int</span> <span class="fn">median</span>(<span class="kw">int</span>[][] matrix, <span class="kw">int</span> R, <span class="kw">int</span> C) {
+        <span class="kw">int</span> start = Integer.MAX_VALUE, end = Integer.MIN_VALUE;
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; R; i++) {
+            start = Math.<span class="fn">min</span>(start, matrix[i][<span class="num">0</span>]);
+            end = Math.<span class="fn">max</span>(end, matrix[i][C - <span class="num">1</span>]);
+        }
+
+        <span class="kw">int</span> medianIdx = (R * C) / <span class="num">2</span>;
+        <span class="kw">while</span> (start &lt;= end) {
+            <span class="kw">int</span> mid = start + (end - start) / <span class="num">2</span>;
+            <span class="kw">int</span> count = <span class="fn">countLessOrEqual</span>(matrix, mid);
+            <span class="kw">if</span> (count &lt;= medianIdx) {
+                start = mid + <span class="num">1</span>;
+            } <span class="kw">else</span> {
+                end = mid - <span class="num">1</span>;
+            }
+        }
+        <span class="kw">return</span> start;
+    }
+
+    <span class="kw">private int</span> <span class="fn">countLessOrEqual</span>(<span class="kw">int</span>[][] matrix, <span class="kw">int</span> target) {
+        <span class="kw">int</span> total = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span>[] row : matrix) {
+            <span class="kw">int</span> lo = <span class="num">0</span>, hi = row.length - <span class="num">1</span>;
+            <span className="kw">while</span> (lo &lt;= hi) {
+                <span class="kw">int</span> m = lo + (hi - lo) / <span class="num">2</span>;
+                <span class="kw">if</span> (row[m] &lt;= target) lo = m + <span class="num">1</span>;
+                <span class="kw">else</span> hi = m - <span class="num">1</span>;
+            }
+            total += lo; <span class="cm">// lo = number of elements &lt;= target in this row</span>
+        }
+        <span class="kw">return</span> total;
+    }
+}` }} /></pre>
+
+          {/* ── PART B: KTH SMALLEST ELEMENT IN A SORTED MATRIX (LC 378) ── */}
+          <div className="callout info" style={{ marginTop: 22 }}>
+            <div className="callout-label">Part B — Problem: Kth Smallest Element in a Sorted Matrix (LC 378)</div>
+            Given an <code className="ds-code">n × n</code> matrix where <strong className="ds-strong">every row and every column</strong> is sorted in ascending order, return the <code className="ds-code">k</code>-th smallest element in the matrix (1-indexed, in sorted order, not <code className="ds-code">k</code>-th distinct). Must use better than <code className="ds-code">O(n²)</code> memory.
+          </div>
+
+          <h3 className="ds-h3">Direct Connection to Matrix Median</h3>
+          <p className="ds-p">
+            In Part A, the median had <code className="ds-code">N / 2</code> elements before it. Here, the <code className="ds-code">k</code>-th smallest element has <code className="ds-code">k - 1</code> elements before it! Furthermore, because <strong className="ds-strong">both rows and columns are sorted</strong>, the global minimum is guaranteed to be <code className="ds-code">matrix[0][0]</code> and the global maximum is <code className="ds-code">matrix[n - 1][n - 1]</code> — no <code className="ds-code">O(R)</code> scan needed to find the search bounds.
+          </p>
+
+          <div className="trick-box">
+            <div className="trick-title">Interview Tips (Value-Space Binary Search)</div>
+            <ul className="ds-ul" style={{ marginBottom: 0 }}>
+              <li><strong className="ds-strong">Why <code className="ds-code">start</code> is guaranteed to exist in the matrix:</strong> <code className="ds-code">mid</code> can be a value absent from the matrix (e.g. <code className="ds-code">4</code> or <code className="ds-code">12</code>). However, the loop finds the <em>smallest</em> integer <code className="ds-code">v</code> with <code className="ds-code">countLessOrEqual(v) &gt;= k</code>. If <code className="ds-code">v</code> were not in the matrix, <code className="ds-code">v - 1</code> would have the exact same count, so <code className="ds-code">end</code> would move below <code className="ds-code">v</code>. Hence <code className="ds-code">start</code> always lands on an actual matrix element!</li>
+              <li><strong className="ds-strong"><code className="ds-code">count &lt;= k - 1</code> vs <code className="ds-code">count &lt; k</code>:</strong> Since <code className="ds-code">count</code> is an integer, <code className="ds-code">count &lt;= k - 1</code> is mathematically identical to <code className="ds-code">count &lt; k</code>. Using <code className="ds-code">count &lt; k</code> avoids <code className="ds-code">k - 1</code> off-by-one slips.</li>
+              <li><strong className="ds-strong">Duplicates handled automatically:</strong> Using <code className="ds-code">&lt;=</code> in <code className="ds-code">countLessOrEqual</code> counts duplicates properly, so LC 378 returns the <code className="ds-code">k</code>-th smallest in sorted order (not <code className="ds-code">k</code>-th distinct).</li>
+            </ul>
+          </div>
+
+          <pre className="ds-pre"><code dangerouslySetInnerHTML={{ __html: `<span class="kw">class</span> <span class="type">Solution</span> {
+    <span class="kw">public int</span> <span class="fn">kthSmallest</span>(<span class="kw">int</span>[][] matrix, <span class="kw">int</span> k) {
+        <span class="kw">int</span> n = matrix.length;
+        <span class="kw">int</span> start = matrix[<span class="num">0</span>][<span class="num">0</span>];
+        <span class="kw">int</span> end = matrix[n - <span class="num">1</span>][n - <span class="num">1</span>];
+
+        <span class="kw">while</span> (start &lt;= end) {
+            <span class="kw">int</span> mid = start + (end - start) / <span class="num">2</span>;
+            <span class="kw">int</span> count = <span class="fn">countLessOrEqual</span>(matrix, mid);
+            <span class="kw">if</span> (count &lt; k) { <span class="cm">// equivalent to count &lt;= k - 1</span>
+                start = mid + <span class="num">1</span>;
+            } <span class="kw">else</span> {
+                end = mid - <span class="num">1</span>;
+            }
+        }
+        <span class="kw">return</span> start;
+    }
+
+    <span class="kw">private int</span> <span class="fn">countLessOrEqual</span>(<span class="kw">int</span>[][] matrix, <span class="kw">int</span> target) {
+        <span class="kw">int</span> total = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span>[] row : matrix) {
+            <span class="kw">int</span> lo = <span class="num">0</span>, hi = row.length - <span class="num">1</span>;
+            <span class="kw">while</span> (lo &lt;= hi) {
+                <span class="kw">int</span> m = lo + (hi - lo) / <span class="num">2</span>;
+                <span class="kw">if</span> (row[m] &lt;= target) lo = m + <span class="num">1</span>;
+                <span class="kw">else</span> hi = m - <span class="num">1</span>;
+            }
+            total += lo;
+        }
+        <span class="kw">return</span> total;
+    }
+}` }} /></pre>
+
+          <table className="ds-tbl">
+            <thead>
+              <tr><th>Problem / Approach</th><th>Time Complexity</th><th>Space Complexity</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Matrix Median (Flatten &amp; Sort)</td>
+                <td><span className="tc tc-bad">O(RC log(RC))</span></td>
+                <td><span className="tc tc-n">O(RC)</span></td>
+              </tr>
+              <tr>
+                <td>Matrix Median (Value-Space BS + Row BS)</td>
+                <td><span className="tc tc-nlogn">O(log(max - min) · R log C)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+              </tr>
+              <tr>
+                <td>LC 378 Kth Smallest (Value-Space BS + Row BS)</td>
+                <td><span className="tc tc-nlogn">O(log(max - min) · n log n)</span></td>
+                <td><span className="tc tc-1">O(1)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </>
+      ),
+    },
   ],
 };
