@@ -1,14 +1,15 @@
 import { sortingDacTab } from "./concept/divide_conquer";
 import { sortingLinearTab } from "./concept/cyclic_counting";
+import { sortingQuestionsTab } from "./questions/iq";
 
 export const SORTING_DS = {
   id: "sorting",
   label: "Sorting Patterns",
   abbr: "Srt",
-  description:
-    "Sorting Comparison Table, Merge Sort & Count Inversions, Randomized Quick Sort, Counting & Radix Sort, and Cyclic Sort Pattern (LC 268, 442, 41).",
+  description: "Comparison & Non-Comparison Sorting, Merge/Quick Sort, Cyclic Sort, and Interview Questions.",
   tabs: [
     sortingDacTab,
     sortingLinearTab,
+    sortingQuestionsTab,
   ],
 };

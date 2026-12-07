@@ -1,11 +1,15 @@
 import { stringBasicsTab } from "./concept/basics";
 import { stringMatchingTab } from "./concept/pattern_matching";
+import { stringQuestionsTab } from "./questions/iq";
 
 export const STRINGS_DS = {
   id: "strings",
   label: "Strings & KMP",
   abbr: "Str",
-  description:
-    "String immutability & StringBuilder, frequency arrays, palindrome expansion, Rabin-Karp rolling hash, and O(n + m) KMP pattern matching.",
-  tabs: [stringBasicsTab, stringMatchingTab],
+  description: "String Immutability, StringBuilder, Frequency Arrays, Rabin-Karp, KMP, and Interview Questions.",
+  tabs: [
+    stringBasicsTab,
+    stringMatchingTab,
+    stringQuestionsTab,
+  ],
 };

@@ -1,11 +1,15 @@
 import { hashConceptsTab } from "./concept/concepts";
 import { prefixSumsTab } from "./concept/prefix_sums";
+import { hashQuestionsTab } from "./questions/iq";
 
 export const HASHING_DS = {
   id: "hashing",
   label: "Hashing & Prefix",
   abbr: "Hm",
-  description:
-    "Hash functions, collisions & separate chaining, load factor & rehashing, Java HashMap/HashSet & equals/hashCode contract, plus Prefix Sum + HashMap patterns (LC 560, LC 974, LC 128).",
-  tabs: [hashConceptsTab, prefixSumsTab],
+  description: "Hash Functions, Collisions, Load Factor, Prefix Sums, and Interview Questions.",
+  tabs: [
+    hashConceptsTab,
+    prefixSumsTab,
+    hashQuestionsTab,
+  ],
 };

@@ -1,13 +1,15 @@
 import { queueConceptsTab } from "./concept/concepts";
 import { queueDequeTab } from "./concept/deque_patterns";
+import { queueQuestionsTab } from "./questions/iq";
 
 export const QUEUES_DS = {
   id: "queues",
   label: "Queues",
   abbr: "Q",
-  description: "FIFO fundamentals, Circular Queue, Deque, Queue/Stack simulations, and Sliding Window Maximum.",
+  description: "FIFO Queue, Circular Queue, Deque, Sliding Window Maximum, and Interview Questions.",
   tabs: [
     queueConceptsTab,
     queueDequeTab,
+    queueQuestionsTab,
   ],
 };
