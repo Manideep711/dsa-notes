@@ -1,4 +1,7 @@
+import { MATH_COMPLEXITY_DS } from "./ds/math_complexity/index.js";
 import { BIT_DS } from "./ds/bit_manipulation/index.js";
+import { ARRAYS_MATRIX_DS } from "./ds/arrays_matrix/index.js";
+import { STRINGS_DS } from "./ds/strings/index.js";
 import { SORTING_DS } from "./ds/sorting/index.js";
 import { HASHING_DS } from "./ds/hashing/index.js";
 import { BINARY_SEARCH_DS } from "./ds/binary_search/index.js";
@@ -17,7 +20,10 @@ import { DP_DS } from "./ds/dp/index.js";
 
 // Add one imported note file here, then append it to DATA.
 export const DATA = [
+  MATH_COMPLEXITY_DS,
   BIT_DS,
+  ARRAYS_MATRIX_DS,
+  STRINGS_DS,
   SORTING_DS,
   HASHING_DS,
   BINARY_SEARCH_DS,
