@@ -596,5 +596,101 @@ export const iqTab = {
             </>
           ),
         },
+        {
+          id: "iq8",
+          labelText: "Question 08",
+          labelColor: tokens.accent3,
+          title: "Smallest Range Covering Elements from K Lists",
+          navLabel: "Smallest Range K Lists",
+          render: () => (
+            <>
+              <div className="callout info">
+                <div className="callout-label">LeetCode 632 — Hard</div>
+                Given <code className="ds-code">k</code> lists of sorted integers in non-decreasing order, find the <strong className="ds-strong">smallest range</strong> <code className="ds-code">[a, b]</code> that includes at least one number from each of the <code className="ds-code">k</code> lists. Range <code className="ds-code">[a, b]</code> is smaller than <code className="ds-code">[c, d]</code> if <code className="ds-code">b - a &lt; d - c</code>, or <code className="ds-code">a &lt; c</code> if lengths are equal.
+              </div>
+              <h3 className="ds-h3">Brute Force (K-Pointers) vs Min-Heap + maxVal</h3>
+              <div className="prop-grid">
+                <div className="prop-card">
+                  <h4 className="ds-h4">BRUTE FORCE — O(N · K)</h4>
+                  <p className="ds-p" style={{marginBottom:0}}>Keep <code className="ds-code">K</code> pointers (one per list). Scan all <code className="ds-code">K</code> elements to find <code className="ds-code">min</code> and <code className="ds-code">max</code>, update the best range, and advance the pointer at <code className="ds-code">min</code> (advancing any other pointer can only widen the range).</p>
+                </div>
+                <div className="prop-card">
+                  <h4 className="ds-h4" style={{color:tokens.accent2}}>OPTIMIZED — O(N log K)</h4>
+                  <p className="ds-p" style={{marginBottom:0}}>Store <code className="ds-code">{"{val, listIdx, elemIdx}"}</code> in a <strong className="ds-strong">Min-Heap</strong> of size <code className="ds-code">K</code> to get <code className="ds-code">min</code> in <code className="ds-code">O(log K)</code>, and track the current maximum in a single running variable <code className="ds-code">maxVal</code>.</p>
+                </div>
+              </div>
+              <ol className="ds-steps">
+                <li><div>Push index <code className="ds-code">0</code> of all <code className="ds-code">K</code> lists into the Min-Heap while tracking <code className="ds-code">maxVal</code>.</div></li>
+                <li><div>While heap size equals <code className="ds-code">K</code>: poll <code className="ds-code">min</code>; if <code className="ds-code">maxVal - min[0]</code> beats the best range, update <code className="ds-code">[start, end]</code>.</div></li>
+                <li><div>Push the next element from <code className="ds-code">min[1]</code> (<code className="ds-code">elemIdx + 1</code>) and update <code className="ds-code">maxVal</code>. If that list is exhausted, <strong className="ds-strong">stop immediately</strong>.</div></li>
+              </ol>
+              <div className="trick-box">
+                <div className="trick-title">Dry Run: nums = [[4, 10, 15, 24], [0, 9, 12, 20], [5, 18, 22]]</div>
+                <table className="ds-tbl" style={{margin:0}}>
+                  <thead><tr><th>Step</th><th>Polled Min {"{val, list, idx}"}</th><th>maxVal</th><th>Range [min, max]</th><th>Best Range</th></tr></thead>
+                  <tbody>
+                    {[
+                      ["1", "{0, 1, 0} → push {9, 1, 1}", "5 → 9", "[0, 5] (len 5)", "[0, 5]"],
+                      ["2", "{4, 0, 0} → push {10, 0, 1}", "9 → 10", "[4, 9] (len 5)", "[0, 5]"],
+                      ["3", "{5, 2, 0} → push {18, 2, 1}", "10 → 18", "[5, 10] (len 5)", "[0, 5]"],
+                      ["4", "{9, 1, 1} → push {12, 1, 2}", "18", "[9, 18] (len 9)", "[0, 5]"],
+                      ["5", "{10, 0, 1} → push {15, 0, 2}", "18", "[10, 18] (len 8)", "[0, 5]"],
+                      ["6", "{12, 1, 2} → push {20, 1, 3}", "18 → 20", "[12, 18] (len 6)", "[0, 5]"],
+                      ["7", "{15, 0, 2} → push {24, 0, 3}", "20 → 24", "[15, 20] (len 5)", "[0, 5]"],
+                      ["8", "{18, 2, 1} → push {22, 2, 2}", "24", "[18, 24] (len 6)", "[0, 5]"],
+                      ["9", "{20, 1, 3} → list 1 exhausted!", "24", "[20, 24] (len 4)", "[20, 24]"],
+                    ].map(([s, p, m, r, b]) => (
+                      <tr key={s}>
+                        <td>{s}</td>
+                        <td><code className="ds-code">{p}</code></td>
+                        <td><span className="tc tc-1">{m}</span></td>
+                        <td>{r}</td>
+                        <td><span className="tc tc-log">{b}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <pre className="ds-pre"><code dangerouslySetInnerHTML={{__html:`<span class="kw">public int</span>[] <span class="fn">smallestRange</span>(<span class="type">List</span>&lt;<span class="type">List</span>&lt;<span class="type">Integer</span>&gt;&gt; nums) {
+    <span class="cm">// Each entry: {val, listIdx, elemIdx}</span>
+    <span class="type">PriorityQueue</span>&lt;<span class="kw">int</span>[]&gt; pq = <span class="kw">new</span> <span class="type">PriorityQueue</span>&lt;&gt;((a, b) -&gt; a[<span class="num">0</span>] - b[<span class="num">0</span>]);
+    <span class="kw">int</span> maxVal = <span class="type">Integer</span>.<span class="num">MIN_VALUE</span>;
+
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; nums.<span class="fn">size</span>(); i++) {
+        <span class="kw">int</span> val = nums.<span class="fn">get</span>(i).<span class="fn">get</span>(<span class="num">0</span>);
+        pq.<span class="fn">offer</span>(<span class="kw">new int</span>[]{val, i, <span class="num">0</span>});
+        maxVal = <span class="type">Math</span>.<span class="fn">max</span>(maxVal, val);
+    }
+
+    <span class="kw">int</span> start = <span class="num">0</span>, end = <span class="type">Integer</span>.<span class="num">MAX_VALUE</span>;
+    <span class="kw">while</span> (pq.<span class="fn">size</span>() == nums.<span class="fn">size</span>()) {
+        <span class="kw">int</span>[] min = pq.<span class="fn">poll</span>();
+        <span class="kw">int</span> minVal = min[<span class="num">0</span>], listIdx = min[<span class="num">1</span>], elemIdx = min[<span class="num">2</span>];
+
+        <span class="kw">if</span> (maxVal - minVal &lt; end - start) {
+            start = minVal;
+            end = maxVal;
+        }
+
+        <span class="kw">if</span> (elemIdx + <span class="num">1</span> &lt; nums.<span class="fn">get</span>(listIdx).<span class="fn">size</span>()) {
+            <span class="kw">int</span> nextVal = nums.<span class="fn">get</span>(listIdx).<span class="fn">get</span>(elemIdx + <span class="num">1</span>);
+            pq.<span class="fn">offer</span>(<span class="kw">new int</span>[]{nextVal, listIdx, elemIdx + <span class="num">1</span>});
+            maxVal = <span class="type">Math</span>.<span class="fn">max</span>(maxVal, nextVal);
+        } <span class="kw">else</span> {
+            <span class="kw">break</span>; <span class="cm">// One list exhausted; cannot cover all K lists anymore</span>
+        }
+    }
+    <span class="kw">return new int</span>[]{start, end};
+}`}} /></pre>
+              <table className="ds-tbl">
+                <thead><tr><th>Metric</th><th>Complexity</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Time</td><td><span className="tc tc-nlogn">O(N log K)</span></td><td>Each of the N total elements is pushed/polled at most once on a heap of size K</td></tr>
+                  <tr><td>Space</td><td><span className="tc tc-log">O(K)</span></td><td>Min-Heap holds exactly one element from each of the K lists</td></tr>
+                </tbody>
+              </table>
+            </>
+          ),
+        },
       ],
 };

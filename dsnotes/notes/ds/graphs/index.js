@@ -4,6 +4,7 @@ import { graphShortestPathTab } from "./concept/shortest_path";
 import { graphDsuMstTab } from "./concept/dsu_mst";
 import { graphGridQuestionsTab } from "./questions/grid_bfs";
 import { graphAdvancedQuestionsTab } from "./questions/advanced_iq";
+import { graphDsuQuestionsTab } from "./questions/dsu_shortest_iq";
 
 export const GRAPHS_DS = {
   id: "graphs",
@@ -17,5 +18,6 @@ export const GRAPHS_DS = {
     graphDsuMstTab,
     graphGridQuestionsTab,
     graphAdvancedQuestionsTab,
+    graphDsuQuestionsTab,
   ],
 };
