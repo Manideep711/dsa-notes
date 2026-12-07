@@ -225,7 +225,75 @@ const ALGO_META = {
       "}",
     ],
   },
+  jumpGame: {
+    id: "jumpGame",
+    label: "Jump Game",
+    badge: "Greedy · O(N)",
+    color: tokens.accent3,
+    code: [
+      "let maxReach = 0;",
+      "for (let i = 0; i < nums.length; i++) {",
+      "  if (i > maxReach) return false;",
+      "  maxReach = Math.max(maxReach, i + nums[i]);",
+      "}",
+      "return true;",
+    ],
+  },
 };
+
+function generateJumpSteps(jumpCase) {
+  const nums = jumpCase === "reachable" ? [2, 3, 1, 1, 4] : [3, 2, 1, 0, 4];
+  let maxReach = 0;
+  const steps = [];
+
+  steps.push({
+    type: "jumpGame",
+    nums,
+    i: -1,
+    maxReach: 0,
+    status: "running",
+    activeLine: 0,
+    message: `Array = [${nums.join(", ")}]. Initialize maxReach = 0.`,
+  });
+
+  for (let i = 0; i < nums.length; i++) {
+    if (i > maxReach) {
+      steps.push({
+        type: "jumpGame",
+        nums,
+        i,
+        maxReach,
+        status: "fail",
+        activeLine: 2,
+        message: `Index ${i} > maxReach (${maxReach}) → Stuck! Cannot reach end (false).`,
+      });
+      return steps;
+    }
+
+    const nextReach = Math.max(maxReach, i + nums[i]);
+    steps.push({
+      type: "jumpGame",
+      nums,
+      i,
+      maxReach: nextReach,
+      status: nextReach >= nums.length - 1 ? "success" : "running",
+      activeLine: 3,
+      message: `At i=${i} (jump=${nums[i]}): maxReach = max(${maxReach}, ${i}+${nums[i]}) = ${nextReach}.`,
+    });
+    maxReach = nextReach;
+  }
+
+  steps.push({
+    type: "jumpGame",
+    nums,
+    i: nums.length - 1,
+    maxReach,
+    status: "success",
+    activeLine: 5,
+    message: `All indices reachable! Reached last index ${nums.length - 1} (true).`,
+  });
+  return steps;
+}
 
 function generateKnapsackSteps() {
   const wt = [1, 3, 4];
@@ -1229,6 +1297,7 @@ export function AlgorithmLab() {
   const [heapVal, setHeapVal] = useState(3);
   const [avlCase, setAvlCase] = useState("LR");
   const [trieWord, setTrieWord] = useState("car");
+  const [jumpCase, setJumpCase] = useState("reachable");
   const [stepIdx, setStepIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(850);
@@ -1246,15 +1315,16 @@ export function AlgorithmLab() {
     if (algoId === "trie") return generateTrieSteps(trieWord);
     if (algoId === "monoStack") return generateMonoStackSteps();
     if (algoId === "knapsack") return generateKnapsackSteps();
+    if (algoId === "jumpGame") return generateJumpSteps(jumpCase);
     return generateHeapSteps(heapVal);
-  }, [algoId, bstTarget, heapVal, avlCase, trieWord]);
+  }, [algoId, bstTarget, heapVal, avlCase, trieWord, jumpCase]);
 
   const currentStep = steps[Math.min(stepIdx, steps.length - 1)];
 
   useEffect(() => {
     setStepIdx(0);
     setPlaying(false);
-  }, [algoId, bstTarget, heapVal, avlCase, trieWord]);
+  }, [algoId, bstTarget, heapVal, avlCase, trieWord, jumpCase]);
 
   useEffect(() => {
     if (!playing) return;
@@ -1440,6 +1510,26 @@ export function AlgorithmLab() {
             </div>
           )}
 
+          {algoId === "jumpGame" && (
+            <div className="ds-param-group">
+              <span>Array</span>
+              <div className="ds-preset-row">
+                {[
+                  { id: "reachable", label: "[2,3,1,1,4]" },
+                  { id: "stuck", label: "[3,2,1,0,4]" },
+                ].map((c) => (
+                  <button
+                    key={c.id}
+                    className={`ds-preset-btn${jumpCase === c.id ? " active" : ""}`}
+                    onClick={() => setJumpCase(c.id)}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {algoId === "trie" && (
             <div className="ds-param-group">
               <span>Query</span>
@@ -1505,7 +1595,92 @@ export function AlgorithmLab() {
         <div className="ds-lab-card">
           <div className="ds-lab-card-title">Visualization</div>
           <div className="ds-svg-stage">
-            {currentStep.type === "knapsack" ? (
+            {currentStep.type === "jumpGame" ? (
+              <svg viewBox="0 0 480 200" width="100%" style={{ maxWidth: 520, height: "auto" }}>
+                {/* Max Reach Range Bar */}
+                <rect
+                  x={44}
+                  y={140}
+                  width={Math.min(currentStep.nums.length - 1, currentStep.maxReach) * 86 + 60}
+                  height={8}
+                  rx={4}
+                  fill={currentStep.status === "fail" ? tokens.danger : tokens.accent3}
+                  opacity={0.7}
+                  style={{ transition: "width 0.25s ease" }}
+                />
+
+                {currentStep.nums.map((jump, idx) => {
+                  const x = 44 + idx * 86;
+                  const y = 62;
+                  const isCurr = currentStep.i === idx;
+                  const isReachable = idx <= currentStep.maxReach;
+                  const isStuck = currentStep.status === "fail" && isCurr;
+
+                  let fill = "#18181c";
+                  let stroke = "#3f3f46";
+                  let textColor = "#e4e4e7";
+                  if (isStuck) {
+                    fill = `${tokens.danger}2a`;
+                    stroke = tokens.danger;
+                    textColor = "#fca5a5";
+                  } else if (isCurr) {
+                    fill = meta.color;
+                    stroke = "#fff";
+                    textColor = "#09090b";
+                  } else if (isReachable) {
+                    fill = `${tokens.accent3}20`;
+                    stroke = tokens.accent3;
+                    textColor = "#6ee7b7";
+                  }
+
+                  return (
+                    <g key={idx}>
+                      <rect
+                        x={x}
+                        y={y}
+                        width={60}
+                        height={54}
+                        rx={8}
+                        fill={fill}
+                        stroke={stroke}
+                        strokeWidth={isCurr ? 2.4 : 1.6}
+                      />
+                      <text
+                        x={x + 30}
+                        y={y + 33}
+                        textAnchor="middle"
+                        fill={textColor}
+                        fontFamily="JetBrains Mono, monospace"
+                        fontSize="16"
+                        fontWeight="700"
+                      >
+                        {jump}
+                      </text>
+                      <text
+                        x={x + 30}
+                        y={y - 10}
+                        textAnchor="middle"
+                        fill={tokens.muted}
+                        fontFamily="JetBrains Mono, monospace"
+                        fontSize="11"
+                      >
+                        i={idx}
+                      </text>
+                    </g>
+                  );
+                })}
+                <text
+                  x={44}
+                  y={172}
+                  fill={currentStep.status === "fail" ? tokens.danger : tokens.accent3}
+                  fontFamily="JetBrains Mono, monospace"
+                  fontSize="11.5"
+                  fontWeight="600"
+                >
+                  maxReach = {currentStep.maxReach}
+                </text>
+              </svg>
+            ) : currentStep.type === "knapsack" ? (
               <div style={{ width: "100%", overflowX: "auto" }}>
                 <table className="ds-tbl" style={{ margin: 0, fontSize: 12.5 }}>
                   <thead>
@@ -2427,6 +2602,38 @@ export function AlgorithmLab() {
                   <div className="ds-state-cells">
                     <span className="ds-cell" style={{ borderColor: tokens.accent2, color: "#93c5fd" }}>Blue = Skip</span>
                     <span className="ds-cell visited">Green = Take</span>
+                  </div>
+                </div>
+              </>
+            )}
+
+            {currentStep.type === "jumpGame" && (
+              <>
+                <div className="ds-state-box">
+                  <div className="ds-state-label">Farthest Reachable Index</div>
+                  <div className="ds-state-cells">
+                    <span className="ds-cell visited" style={{ fontSize: 15, padding: "4px 14px" }}>
+                      {currentStep.maxReach} / {currentStep.nums.length - 1}
+                    </span>
+                  </div>
+                </div>
+                <div className="ds-state-box">
+                  <div className="ds-state-label">Status</div>
+                  <div className="ds-state-cells">
+                    <span
+                      className={`ds-cell${currentStep.status === "success" ? " visited" : ""}`}
+                      style={
+                        currentStep.status === "fail"
+                          ? { borderColor: tokens.danger, color: tokens.danger }
+                          : undefined
+                      }
+                    >
+                      {currentStep.status === "success"
+                        ? "true (End Reachable)"
+                        : currentStep.status === "fail"
+                          ? "false (Stuck)"
+                          : "Scanning..."}
+                    </span>
                   </div>
                 </div>
               </>
