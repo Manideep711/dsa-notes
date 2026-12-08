@@ -220,6 +220,54 @@ export const bitwisePatternTab = {
             </tbody>
           </table>
 
+          <h3 className="ds-h3">
+            Worked Example: <code className="ds-code">a = 5 (0101₂)</code> &amp;{" "}
+            <code className="ds-code">b = 3 (0011₂)</code>
+          </h3>
+          <div className="prop-grid">
+            <div className="prop-card">
+              <strong className="ds-strong">Bitwise AND / OR / XOR</strong>
+              <ul className="ds-ul">
+                <li>
+                  <code className="ds-code">5 &amp; 3</code>:{" "}
+                  <code className="ds-code">0101 &amp; 0011 = 0001₂ = 1</code>{" "}
+                  (only bit 0 has both bits <code className="ds-code">1</code>)
+                </li>
+                <li>
+                  <code className="ds-code">5 | 3</code>:{" "}
+                  <code className="ds-code">0101 | 0011 = 0111₂ = 7</code>{" "}
+                  (bits 0, 1, 2 have at least one <code className="ds-code">1</code>)
+                </li>
+                <li>
+                  <code className="ds-code">5 ^ 3</code>:{" "}
+                  <code className="ds-code">0101 ^ 0011 = 0110₂ = 6</code>{" "}
+                  (bits 1 and 2 differ)
+                </li>
+              </ul>
+            </div>
+            <div className="prop-card">
+              <strong className="ds-strong">Shift Progression (<code className="ds-code">× 2ᵏ</code> &amp; <code className="ds-code">/ 2ᵏ</code>)</strong>
+              <ul className="ds-ul">
+                <li>
+                  <code className="ds-code">5 &lt;&lt; 1 = 1010₂ = 10</code>,{" "}
+                  <code className="ds-code">5 &gt;&gt; 1 = 0010₂ = 2</code>
+                </li>
+                <li>
+                  <strong className="ds-strong">Left shift from 1:</strong>{" "}
+                  <code className="ds-code">1&lt;&lt;1 = 2</code>,{" "}
+                  <code className="ds-code">1&lt;&lt;2 = 4</code>,{" "}
+                  <code className="ds-code">1&lt;&lt;3 = 8</code> (<code className="ds-code">1 × 2ᵏ</code>)
+                </li>
+                <li>
+                  <strong className="ds-strong">Right shift from 8:</strong>{" "}
+                  <code className="ds-code">8&gt;&gt;1 = 4</code>,{" "}
+                  <code className="ds-code">8&gt;&gt;2 = 2</code>,{" "}
+                  <code className="ds-code">8&gt;&gt;3 = 1</code> (<code className="ds-code">8 / 2ᵏ</code>)
+                </li>
+              </ul>
+            </div>
+          </div>
+
           <div className="callout proof">
             <div className="callout-label">Why XOR Cancels Pairs &amp; Adds Without Carry</div>
             <p className="ds-p">
@@ -386,8 +434,14 @@ export const bitwisePatternTab = {
           <p className="ds-p">
             Create a single-bit mask <code className="ds-code">mask = 1 &lt;&lt; i</code>{" "}
             (or <code className="ds-code">1 &lt;&lt; (i - 1)</code> for 1-based
-            problems). Combine it with the target integer using one of four
-            atomic operations:
+            problems). Because <code className="ds-code">1 &lt;&lt; 0 = 0001₂</code>,{" "}
+            <code className="ds-code">1 &lt;&lt; 1 = 0010₂</code>,{" "}
+            <code className="ds-code">1 &lt;&lt; 2 = 0100₂</code>, and{" "}
+            <code className="ds-code">1 &lt;&lt; 3 = 1000₂</code>,{" "}
+            <code className="ds-code">1 &lt;&lt; i</code> produces a number where{" "}
+            <strong className="ds-strong">only the ith bit is 1</strong> and all
+            other bits are <code className="ds-code">0</code>. Combine it with the
+            target integer using one of four atomic operations:
           </p>
           <ul className="ds-ul">
             <li>
@@ -395,14 +449,24 @@ export const bitwisePatternTab = {
               <code className="ds-code">(n &gt;&gt; i) &amp; 1</code> shifts bit{" "}
               <code className="ds-code">i</code> down to position 0 and masks off
               everything else, returning <code className="ds-code">0</code> or{" "}
-              <code className="ds-code">1</code>. (Alternatively,{" "}
-              <code className="ds-code">(n &amp; (1 &lt;&lt; i)) != 0</code>.)
+              <code className="ds-code">1</code>. Alternatively,{" "}
+              <code className="ds-code">(n &amp; (1 &lt;&lt; i)) != 0 ? 1 : 0</code>.{" "}
+              <em>Dry run:</em> for <code className="ds-code">n = 5 (0101₂), i = 2</code>,{" "}
+              <code className="ds-code">0101 &amp; 0100 = 0100 ≠ 0</code> →{" "}
+              <code className="ds-code">1</code>; for{" "}
+              <code className="ds-code">n = 2 (0010₂), i = 2</code>,{" "}
+              <code className="ds-code">0010 &amp; 0100 = 0000</code> →{" "}
+              <code className="ds-code">0</code>.
             </li>
             <li>
               <strong className="ds-strong">Set ith bit:</strong>{" "}
               <code className="ds-code">n | (1 &lt;&lt; i)</code> forces bit{" "}
               <code className="ds-code">i</code> to <code className="ds-code">1</code>{" "}
-              while leaving all other bits untouched.
+              (<code className="ds-code">0 | 1 = 1</code>,{" "}
+              <code className="ds-code">1 | 1 = 1</code>) while leaving all other
+              bits untouched (<code className="ds-code">x | 0 = x</code>).{" "}
+              <em>Dry run:</em> for <code className="ds-code">n = 5 (0101₂), i = 1</code>,{" "}
+              <code className="ds-code">0101 | 0010 = 0111₂ = 7</code>.
             </li>
             <li>
               <strong className="ds-strong">Clear ith bit:</strong>{" "}
@@ -436,9 +500,14 @@ export const bitwisePatternTab = {
             <div className="prop-card">
               <strong className="ds-strong">Power of Two Check</strong>
               <p className="ds-p">
-                A positive power of two has <strong className="ds-strong">exactly one</strong>{" "}
-                set bit. Clearing its only set bit leaves{" "}
-                <code className="ds-code">0</code>:{" "}
+                Powers of two (<code className="ds-code">1=0001₂</code>,{" "}
+                <code className="ds-code">2=0010₂</code>,{" "}
+                <code className="ds-code">4=0100₂</code>,{" "}
+                <code className="ds-code">8=1000₂</code>) have{" "}
+                <strong className="ds-strong">exactly one</strong> set bit at a
+                single position. Clearing that only bit leaves{" "}
+                <code className="ds-code">0</code> (e.g.,{" "}
+                <code className="ds-code">8 &amp; 7 = 1000 &amp; 0111 = 0</code>):{" "}
                 <code className="ds-code">n &gt; 0 &amp;&amp; (n &amp; (n - 1)) == 0</code>.
                 The <code className="ds-code">n &gt; 0</code> guard rejects{" "}
                 <code className="ds-code">0</code> and negative values like{" "}
@@ -458,13 +527,41 @@ export const bitwisePatternTab = {
             <div className="prop-card">
               <strong className="ds-strong">Single Number (XOR Cancellation)</strong>
               <p className="ds-p">
-                In an array where every element appears twice except one,{" "}
-                <code className="ds-code">ans ^= x</code> cancels every pair (
-                <code className="ds-code">x ^ x = 0</code>) in{" "}
-                <span className="tc tc-n">O(N)</span> time and{" "}
+                In an array where every element appears twice except one—e.g.,{" "}
+                <code className="ds-code">[1, 2, 1, 4, 3, 4, 3]</code>—initializing{" "}
+                <code className="ds-code">ans = 0</code> and running{" "}
+                <code className="ds-code">ans ^= x</code> gives{" "}
+                <code className="ds-code">(1^1) ^ (4^4) ^ (3^3) ^ 2 = 0 ^ 2 = 2</code>{" "}
+                in <span className="tc tc-n">O(N)</span> time and{" "}
                 <span className="tc tc-1">O(1)</span> space.
               </p>
             </div>
+          </div>
+
+          <div className="callout info">
+            <div className="callout-label">In-Place XOR Swap — 3-Step Algebraic Proof</div>
+            <p className="ds-p">
+              Given <code className="ds-code">a_old</code> and{" "}
+              <code className="ds-code">b_old</code>, three XOR assignments swap
+              them without a third variable:
+            </p>
+            <ul className="ds-ul">
+              <li>
+                <strong className="ds-strong">Step 1:</strong>{" "}
+                <code className="ds-code">a = a ^ b</code> →{" "}
+                <code className="ds-code">a_new = a_old ^ b_old</code>
+              </li>
+              <li>
+                <strong className="ds-strong">Step 2:</strong>{" "}
+                <code className="ds-code">b = b ^ a</code> →{" "}
+                <code className="ds-code">b_new = b_old ^ (a_old ^ b_old) = a_old ^ (b_old ^ b_old) = a_old</code>
+              </li>
+              <li>
+                <strong className="ds-strong">Step 3:</strong>{" "}
+                <code className="ds-code">a = a ^ b</code> →{" "}
+                <code className="ds-code">a_final = (a_old ^ b_old) ^ a_old = b_old ^ (a_old ^ a_old) = b_old</code>
+              </li>
+            </ul>
           </div>
 
           <h3 className="ds-h3">
@@ -724,12 +821,16 @@ for (int sub = mask; sub > 0; sub = (sub - 1) & mask) {"{"}
             <div className="trick-title">Pro Tricks &amp; Shortcuts</div>
             <ul className="ds-ul">
               <li>
-                <strong className="ds-strong">Parity in 1 op:</strong>{" "}
+                <strong className="ds-strong">Parity &amp; ×2 / ÷2 in 1 op:</strong>{" "}
                 <code className="ds-code">(n &amp; 1) == 1</code> checks oddness
-                and works cleanly even on negative integers (unlike{" "}
+                (<code className="ds-code">5 &amp; 1 = 1</code>,{" "}
+                <code className="ds-code">4 &amp; 1 = 0</code>) and works cleanly
+                even on negative integers (unlike{" "}
                 <code className="ds-code">n % 2 == 1</code>, which returns{" "}
                 <code className="ds-code">-1</code> for negative odd numbers in
-                Java).
+                Java). Use <code className="ds-code">n &lt;&lt; 1</code> to
+                multiply by 2 and <code className="ds-code">n &gt;&gt; 1</code>{" "}
+                to divide by 2.
               </li>
               <li>
                 <strong className="ds-strong">In-place XOR swap:</strong>{" "}

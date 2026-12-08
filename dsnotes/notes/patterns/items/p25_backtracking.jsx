@@ -161,12 +161,16 @@ export const backtrackingPatternTab = {
             depth-first search (DFS) over an implicit{" "}
             <strong className="ds-strong">decision tree</strong>. Instead of
             materializing every candidate configuration upfront, you build one
-            partial solution incrementally: make a{" "}
+            partial solution incrementally: try a{" "}
             <strong className="ds-strong">choice</strong>,{" "}
             <strong className="ds-strong">explore</strong> deeper recursively,
-            and <strong className="ds-strong">unchoose</strong> (undo) that
-            state change on return so sibling branches start from a clean
-            slate.
+            and the moment a path cannot lead to a valid solution—or after a
+            complete solution is recorded—<strong className="ds-strong">unchoose</strong>{" "}
+            (undo/remove that state change) and try the next possibility until
+            all options are exhausted. Compared to standard recursion or DP,
+            backtracking adds that explicit{" "}
+            <strong className="ds-strong">undo step</strong> after the recursive
+            call returns so sibling branches start from a clean slate.
           </p>
 
           <div className="callout info">
@@ -175,14 +179,24 @@ export const backtrackingPatternTab = {
               <li>
                 <strong className="ds-strong">Enumerate All Valid Solutions:</strong>{" "}
                 &ldquo;Return all subsets / permutations / combinations / valid
-                maze paths&rdquo;.
+                maze paths&rdquo; (classic examples: <strong className="ds-strong">Subsets</strong>,{" "}
+                <strong className="ds-strong">Rat in a Maze</strong>,{" "}
+                <strong className="ds-strong">N-Queens</strong>,{" "}
+                <strong className="ds-strong">Sudoku Solver</strong>).
               </li>
               <li>
-                <strong className="ds-strong">Constraint Pruning:</strong>{" "}
-                Abandon a branch the moment a constraint breaks (
-                <code className="ds-code">rem &lt; 0</code>, out-of-bounds,
-                blocked cell <code className="ds-code">0</code>, or already
-                visited).
+                <strong className="ds-strong">Step-by-Step Decision Making:</strong>{" "}
+                Every step asks a binary or multi-way question—<strong className="ds-strong">pick or skip</strong>{" "}
+                (yes/no) or <strong className="ds-strong">which direction next</strong>.
+              </li>
+              <li>
+                <strong className="ds-strong">Strict Rules &amp; Constraint Pruning:</strong>{" "}
+                Constraints like <em>&ldquo;must not repeat&rdquo;</em>,{" "}
+                <em>&ldquo;must be unique&rdquo;</em>, or{" "}
+                <em>&ldquo;cannot revisit a cell in the same path&rdquo;</em> let
+                you prune immediately when <code className="ds-code">rem &lt; 0</code>,
+                out-of-bounds, blocked cell <code className="ds-code">0</code>, or
+                already visited.
               </li>
               <li>
                 <strong className="ds-strong">Small Input Bounds:</strong>{" "}
@@ -558,6 +572,24 @@ export const backtrackingPatternTab = {
             </tbody>
           </table>
 
+          <div className="callout info">
+            <div className="callout-label">Why the For-Loop Matters (e.g. [1, 2, 3] &rarr; [1, 3])</div>
+            <p className="ds-p" style={{ marginBottom: 0 }}>
+              We first plunge depth-first:{" "}
+              <code className="ds-code">[] &rarr; [1] &rarr; [1, 2] &rarr; [1, 2, 3]</code>.
+              Once index hits <code className="ds-code">n</code>, we backtrack by
+              removing <code className="ds-code">3</code> and then removing{" "}
+              <code className="ds-code">2</code>. Because the loop at{" "}
+              <code className="ds-code">[1]</code> resumes at{" "}
+              <code className="ds-code">i = 2</code>, it skips{" "}
+              <code className="ds-code">2</code> and appends{" "}
+              <code className="ds-code">3</code> to form{" "}
+              <code className="ds-code">[1, 3]</code>—generating every combination
+              of remaining elements in <span className="tc tc-bad">O(N · 2^N)</span>{" "}
+              time.
+            </p>
+          </div>
+
           <h3 className="ds-h3">
             Rat in a Maze — Lexicographical <code className="ds-code">D, L, R, U</code> &amp; Visited Unmarking
           </h3>
@@ -565,8 +597,11 @@ export const backtrackingPatternTab = {
             In <strong className="ds-strong">Rat in a Maze</strong>, we must
             return all paths from <code className="ds-code">(0, 0)</code> to{" "}
             <code className="ds-code">(n - 1, n - 1)</code> in{" "}
-            <strong className="ds-strong">lexicographical order</strong>.
-            Trying directions in the exact order{" "}
+            <strong className="ds-strong">lexicographical order</strong>, where{" "}
+            <code className="ds-code">0</code> is a blocked cell and{" "}
+            <code className="ds-code">1</code> is a free cell, and the rat
+            cannot revisit any cell within the same path. Trying directions in
+            the exact order{" "}
             <code className="ds-code">&apos;D&apos;, &apos;L&apos;, &apos;R&apos;, &apos;U&apos;</code>{" "}
             (because <code className="ds-code">&apos;D&apos; &lt; &apos;L&apos; &lt; &apos;R&apos; &lt; &apos;U&apos;</code>
             ) guarantees sorted output without calling{" "}
@@ -575,6 +610,61 @@ export const backtrackingPatternTab = {
             like <code className="ds-code">D &rarr; U &rarr; D</code>, while
             unmarking <code className="ds-code">vis[r][c] = false</code> on
             return lets a different path reuse the same open cell.
+          </p>
+
+          <div className="ds-steps">
+            <div className="ds-step">
+              <strong className="ds-strong">1. Start Guard:</strong> Begin at{" "}
+              <code className="ds-code">(0, 0)</code> only if{" "}
+              <code className="ds-code">maze[0][0] == 1</code> and{" "}
+              <code className="ds-code">maze[n - 1][n - 1] == 1</code>.
+            </div>
+            <div className="ds-step">
+              <strong className="ds-strong">2. 4-Way Direction Array:</strong>{" "}
+              Encode <code className="ds-code">D (+1, 0)</code>,{" "}
+              <code className="ds-code">L (0, -1)</code>,{" "}
+              <code className="ds-code">R (0, +1)</code>,{" "}
+              <code className="ds-code">U (-1, 0)</code> so each step maps
+              cleanly to <code className="ds-code">(nr, nc, dir[k])</code>.
+            </div>
+            <div className="ds-step">
+              <strong className="ds-strong">3. Validate Next Cell:</strong>{" "}
+              Proceed only if <code className="ds-code">0 &lt;= nr, nc &lt; n</code>,{" "}
+              <code className="ds-code">!vis[nr][nc]</code>, and{" "}
+              <code className="ds-code">maze[nr][nc] == 1</code>.
+            </div>
+            <div className="ds-step">
+              <strong className="ds-strong">4. Base Case:</strong> When{" "}
+              <code className="ds-code">r == n - 1 &amp;&amp; c == n - 1</code>,
+              add <code className="ds-code">path</code> to{" "}
+              <code className="ds-code">res</code> and return.
+            </div>
+            <div className="ds-step">
+              <strong className="ds-strong">5. Dual Backtrack:</strong> Undo{" "}
+              <strong className="ds-strong">both</strong> the direction in{" "}
+              <code className="ds-code">path</code> and{" "}
+              <code className="ds-code">vis[r][c] = false</code> so sibling paths
+              can pass through <code className="ds-code">(r, c)</code>.
+            </div>
+          </div>
+
+          <p className="ds-p">
+            <strong className="ds-strong">4&times;4 Dry Run:</strong> For{" "}
+            <code className="ds-code">
+              maze = [[1,0,0,0], [1,1,0,1], [1,1,0,0], [0,1,1,1]]
+            </code>
+            , exploring <code className="ds-code">D</code> first reaches{" "}
+            <code className="ds-code">(3, 3)</code> via{" "}
+            <code className="ds-code">&quot;DDRDRR&quot;</code>. After
+            recording it, recursion unwinds back to{" "}
+            <code className="ds-code">(1, 0)</code> (unmarking visited cells
+            along the way), then tries <code className="ds-code">R</code> to{" "}
+            <code className="ds-code">(1, 1)</code> and descends to discover the
+            second path <code className="ds-code">&quot;DRDDRR&quot;</code>.
+            Complexity: <span className="tc tc-bad">O(4^(N²))</span> time (up to
+            4 directional choices across <code className="ds-code">N²</code>{" "}
+            cells) and <span className="tc tc-n">O(N²)</span> space for{" "}
+            <code className="ds-code">vis[][]</code> plus recursion depth.
           </p>
 
           <div className="diagram-wrap">
@@ -751,12 +841,39 @@ void solve(int r, int c, int n, int[][] maze, boolean[][] vis,
                 <strong className="ds-strong">all-paths backtracking</strong>{" "}
                 and single-visit Flood Fill DFS.
               </li>
+              <li>
+                <strong className="ds-strong">
+                  Immutable <code className="ds-code">path + dir[k]</code> vs.{" "}
+                  <code className="ds-code">StringBuilder</code>:
+                </strong>{" "}
+                Passing <code className="ds-code">path + dir[k]</code> as a{" "}
+                <code className="ds-code">String</code> parameter automatically
+                reverts <code className="ds-code">path</code> when the call
+                returns (zero manual undo), whereas{" "}
+                <code className="ds-code">StringBuilder</code> avoids string
+                allocations but requires{" "}
+                <code className="ds-code">path.deleteCharAt(path.length() - 1)</code>.
+              </li>
             </ul>
           </div>
 
           <div className="callout warn">
             <div className="callout-label">Common Pitfalls</div>
             <ul className="ds-ul">
+              <li>
+                <strong className="ds-strong">
+                  Out-of-bounds crash from wrong <code className="ds-code">&amp;&amp;</code> order:
+                </strong>{" "}
+                Always check{" "}
+                <code className="ds-code">
+                  nr &gt;= 0 &amp;&amp; nc &gt;= 0 &amp;&amp; nr &lt; n &amp;&amp; nc &lt; n
+                </code>{" "}
+                <em>before</em> indexing{" "}
+                <code className="ds-code">maze[nr][nc]</code> or{" "}
+                <code className="ds-code">vis[nr][nc]</code>. Checking the
+                array values first causes an{" "}
+                <code className="ds-code">ArrayIndexOutOfBoundsException</code>.
+              </li>
               <li>
                 <strong className="ds-strong">
                   Missing start/end blocked check in Rat in a Maze:
@@ -768,10 +885,11 @@ void solve(int r, int c, int n, int[][] maze, boolean[][] vis,
               <li>
                 <strong className="ds-strong">
                   Forgetting to unmark <code className="ds-code">vis[][]</code> or{" "}
-                  <code className="ds-code">used[]</code>:
+                  <code className="ds-code">used[]</code> (dual backtrack):
                 </strong>{" "}
-                Leaves valid cells or elements permanently blocked for sibling
-                branches.
+                Undoing only <code className="ds-code">path</code> without{" "}
+                <code className="ds-code">vis[r][c] = false</code> leaves valid
+                cells or elements permanently blocked for sibling branches.
               </li>
               <li>
                 <strong className="ds-strong">
