@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AlgorithmLab } from "./AlgorithmLab";
 import { CommandPalette, MainContent, SIDEBAR_WIDTH, Sidebar, Topbar } from "./components";
 import { DATA } from "./notes";
+import { PATTERNS_DATA } from "./notes/patterns";
 import { GLOBAL_CSS } from "./styles";
 import { PALETTE } from "./tokens";
 
@@ -20,6 +21,13 @@ function useGlobalStyles() {
 
 export default function DSNotes() {
   const [mode, setMode] = useState("notes");
+  const [track, setTrack] = useState(() => {
+    try {
+      return localStorage.getItem("dsnotes:track") || "course";
+    } catch {
+      return "course";
+    }
+  });
   const [activeDsId, setActiveDsId] = useState(() => {
     try {
       return localStorage.getItem("dsnotes:ds") || DATA[0].id;
@@ -43,19 +51,21 @@ export default function DSNotes() {
 
   useGlobalStyles();
 
-  const activeDs = DATA.find((ds) => ds.id === activeDsId) || DATA[0];
-  const activeDsIndex = Math.max(0, DATA.findIndex((ds) => ds.id === activeDs.id));
+  const activeData = track === "patterns" ? PATTERNS_DATA : DATA;
+  const activeDs = activeData.find((ds) => ds.id === activeDsId) || activeData[0];
+  const activeDsIndex = Math.max(0, activeData.findIndex((ds) => ds.id === activeDs.id));
   const color = PALETTE[activeDsIndex % PALETTE.length];
   const activeTab = activeDs.tabs.find((tab) => tab.id === activeTabId) || activeDs.tabs[0];
 
   useEffect(() => {
     try {
+      localStorage.setItem("dsnotes:track", track);
       localStorage.setItem("dsnotes:ds", activeDs.id);
       if (activeTab?.id) localStorage.setItem("dsnotes:tab", activeTab.id);
     } catch {
       // ignore storage errors
     }
-  }, [activeDs.id, activeTab?.id]);
+  }, [track, activeDs.id, activeTab?.id]);
 
   // Global keyboard shortcut for Command Palette (Ctrl+K / Cmd+K or /)
   useEffect(() => {
@@ -126,8 +136,18 @@ export default function DSNotes() {
     return () => observer.disconnect();
   }, [activeDsId, activeTabId, activeTab, mode]);
 
+  function handleTrackChange(nextTrack) {
+    if (nextTrack === track) return;
+    const nextList = nextTrack === "patterns" ? PATTERNS_DATA : DATA;
+    setTrack(nextTrack);
+    setMode("notes");
+    setActiveDsId(nextList[0]?.id || "");
+    setActiveTabId(nextList[0]?.tabs[0]?.id || "");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function handleSelectDs(dsId) {
-    const nextDs = DATA.find((ds) => ds.id === dsId);
+    const nextDs = activeData.find((ds) => ds.id === dsId);
     if (!nextDs) return;
 
     setMode("notes");
@@ -171,7 +191,9 @@ export default function DSNotes() {
   return (
     <div className="ds-app">
       <Sidebar
-        data={DATA}
+        data={activeData}
+        track={track}
+        onTrackChange={handleTrackChange}
         activeDsId={activeDsId}
         activeTabId={activeTabId}
         activeSectionId={activeSectionId}
@@ -188,6 +210,7 @@ export default function DSNotes() {
           color={color}
           collapsed={sidebarCollapsed}
           mode={mode}
+          track={track}
           onModeChange={(nextMode) => {
             setMode(nextMode);
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -212,7 +235,7 @@ export default function DSNotes() {
 
       <CommandPalette
         open={searchOpen}
-        data={DATA}
+        data={activeData}
         onClose={() => setSearchOpen(false)}
         onJump={handleJump}
       />

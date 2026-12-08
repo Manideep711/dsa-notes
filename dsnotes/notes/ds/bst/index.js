@@ -8,6 +8,7 @@ import { bstIteratorTab } from "./concept/bst_iterator";
 import { bstMaxSumTab } from "./concept/max_sum_bst";
 import { bstAvlTab } from "./concept/avl";
 import { bstTreeMapTab } from "./concept/treemap";
+import { bstPracticeTab } from "./questions/practice";
 
 export const BST_DS = {
   id: "bst",
@@ -25,5 +26,6 @@ export const BST_DS = {
     bstMaxSumTab,
     bstAvlTab,
     bstTreeMapTab,
+    bstPracticeTab,
   ],
 };

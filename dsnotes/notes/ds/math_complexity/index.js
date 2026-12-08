@@ -1,6 +1,7 @@
 import { complexityTab } from "./concept/complexity";
 import { numberTheoryTab } from "./concept/number_theory";
 import { collectionsTab } from "./concept/collections";
+import { mathComplexityPracticeTab } from "./questions/practice";
 
 export const MATH_COMPLEXITY_DS = {
   id: "mathComplexity",
@@ -11,5 +12,6 @@ export const MATH_COMPLEXITY_DS = {
     complexityTab,
     numberTheoryTab,
     collectionsTab,
+    mathComplexityPracticeTab,
   ],
 };

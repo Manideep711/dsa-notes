@@ -1,6 +1,7 @@
 import { slidingWindowTab } from "./concept/sliding_window";
 import { twoPointersTab } from "./concept/two_pointers";
 import { swQuestionsTab } from "./questions/iq";
+import { slidingWindowPracticeTab } from "./questions/practice";
 
 export const SLIDING_WINDOW_DS = {
   id: "slidingWindow",
@@ -11,5 +12,6 @@ export const SLIDING_WINDOW_DS = {
     slidingWindowTab,
     twoPointersTab,
     swQuestionsTab,
+    slidingWindowPracticeTab,
   ],
 };

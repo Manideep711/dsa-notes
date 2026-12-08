@@ -1,6 +1,7 @@
 import { stringBasicsTab } from "./concept/basics";
 import { stringMatchingTab } from "./concept/pattern_matching";
 import { stringQuestionsTab } from "./questions/iq";
+import { stringsPracticeTab } from "./questions/practice";
 
 export const STRINGS_DS = {
   id: "strings",
@@ -11,5 +12,6 @@ export const STRINGS_DS = {
     stringBasicsTab,
     stringMatchingTab,
     stringQuestionsTab,
+    stringsPracticeTab,
   ],
 };

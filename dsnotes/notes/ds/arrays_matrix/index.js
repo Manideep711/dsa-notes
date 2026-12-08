@@ -1,6 +1,7 @@
 import { arraysTab } from "./concept/arrays";
 import { matrixTab } from "./concept/matrix";
 import { arraysQuestionsTab } from "./questions/iq";
+import { arraysMatrixPracticeTab } from "./questions/practice";
 
 export const ARRAYS_MATRIX_DS = {
   id: "arraysMatrix",
@@ -11,5 +12,6 @@ export const ARRAYS_MATRIX_DS = {
     arraysTab,
     matrixTab,
     arraysQuestionsTab,
+    arraysMatrixPracticeTab,
   ],
 };

@@ -133,6 +133,8 @@ function SidebarDSNode({ ds, color, active, activeTabId, activeSectionId, onSele
 
 export function Sidebar({
   data,
+  track = "course",
+  onTrackChange,
   activeDsId,
   activeTabId,
   activeSectionId,
@@ -158,10 +160,40 @@ export function Sidebar({
               <div className="ds-overline">Reference Notes</div>
             </div>
           </div>
+
+          {onTrackChange && (
+            <div
+              className="ds-mode-switch"
+              role="tablist"
+              aria-label="Curriculum track"
+              style={{ marginTop: 12, width: "100%", display: "flex" }}
+            >
+              <button
+                className={`ds-mode-btn${track === "course" ? " active" : ""}`}
+                style={{ flex: 1, textAlign: "center" }}
+                onClick={() => onTrackChange("course")}
+                role="tab"
+                aria-selected={track === "course"}
+              >
+                Course (19)
+              </button>
+              <button
+                className={`ds-mode-btn${track === "patterns" ? " active" : ""}`}
+                style={{ flex: 1, textAlign: "center" }}
+                onClick={() => onTrackChange("patterns")}
+                role="tab"
+                aria-selected={track === "patterns"}
+              >
+                25 Patterns
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="ds-sidebar-body">
-          <div className="ds-sidebar-group-label">Data Structures</div>
+          <div className="ds-sidebar-group-label">
+            {track === "patterns" ? "Pattern Revision (25)" : "Data Structures"}
+          </div>
           {data.map((ds, index) => (
             <SidebarDSNode
               key={ds.id}
@@ -186,6 +218,7 @@ export function Topbar({
   color,
   collapsed,
   mode,
+  track = "course",
   onModeChange,
   onToggleSidebar,
   onOpenSearch,
@@ -209,7 +242,7 @@ export function Topbar({
               <span className="ds-breadcrumb-current">Algorithm Lab</span>
             ) : (
               <>
-                <span>Notes</span>
+                <span>{track === "patterns" ? "25 Patterns" : "Notes"}</span>
                 <span className="ds-breadcrumb-sep">/</span>
                 <span style={{ color, fontWeight: 500 }}>{ds.label}</span>
                 {activeTab && (

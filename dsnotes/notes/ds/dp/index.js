@@ -1,6 +1,7 @@
 import { dpConceptsTab } from "./concept/concepts";
 import { dpKnapsackLcsTab } from "./concept/knapsack_lcs";
 import { dpQuestionsTab } from "./questions/iq";
+import { dpPracticeTab } from "./questions/practice";
 
 export const DP_DS = {
   id: "dp",
@@ -11,5 +12,6 @@ export const DP_DS = {
     dpConceptsTab,
     dpKnapsackLcsTab,
     dpQuestionsTab,
+    dpPracticeTab,
   ],
 };

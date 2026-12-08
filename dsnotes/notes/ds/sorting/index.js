@@ -1,6 +1,7 @@
 import { sortingDacTab } from "./concept/divide_conquer";
 import { sortingLinearTab } from "./concept/cyclic_counting";
 import { sortingQuestionsTab } from "./questions/iq";
+import { sortingPracticeTab } from "./questions/practice";
 
 export const SORTING_DS = {
   id: "sorting",
@@ -11,5 +12,6 @@ export const SORTING_DS = {
     sortingDacTab,
     sortingLinearTab,
     sortingQuestionsTab,
+    sortingPracticeTab,
   ],
 };

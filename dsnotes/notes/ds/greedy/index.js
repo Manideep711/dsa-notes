@@ -1,6 +1,7 @@
 import { greedyConceptsTab } from "./concept/concepts";
 import { greedyIntervalsTab } from "./concept/intervals_jumps";
 import { greedyQuestionsTab } from "./questions/iq";
+import { greedyPracticeTab } from "./questions/practice";
 
 export const GREEDY_DS = {
   id: "greedy",
@@ -11,5 +12,6 @@ export const GREEDY_DS = {
     greedyConceptsTab,
     greedyIntervalsTab,
     greedyQuestionsTab,
+    greedyPracticeTab,
   ],
 };

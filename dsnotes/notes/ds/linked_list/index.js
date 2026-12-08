@@ -1,6 +1,7 @@
 import { llConceptsTab } from "./concept/concepts";
 import { llPatternsTab } from "./concept/patterns";
 import { llQuestionsTab } from "./questions/iq";
+import { linkedListPracticeTab } from "./questions/practice";
 
 export const LINKED_LIST_DS = {
   id: "linkedList",
@@ -11,5 +12,6 @@ export const LINKED_LIST_DS = {
     llConceptsTab,
     llPatternsTab,
     llQuestionsTab,
+    linkedListPracticeTab,
   ],
 };

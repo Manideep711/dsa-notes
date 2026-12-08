@@ -1,6 +1,7 @@
 import { bsConceptsTab } from "./concept/concepts";
 import { bsAnswerTab } from "./concept/bs_on_answer";
 import { bsQuestionsTab } from "./questions/iq";
+import { binarySearchPracticeTab } from "./questions/practice";
 
 export const BINARY_SEARCH_DS = {
   id: "binarySearch",
@@ -11,5 +12,6 @@ export const BINARY_SEARCH_DS = {
     bsConceptsTab,
     bsAnswerTab,
     bsQuestionsTab,
+    binarySearchPracticeTab,
   ],
 };

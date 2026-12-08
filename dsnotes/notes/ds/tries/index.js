@@ -1,6 +1,7 @@
 import { trieConceptsTab } from "./concept/concepts";
 import { triePatternsTab } from "./concept/patterns";
 import { trieQuestionsTab } from "./questions/iq";
+import { triesPracticeTab } from "./questions/practice";
 
 export const TRIES_DS = {
   id: "tries",
@@ -11,5 +12,6 @@ export const TRIES_DS = {
     trieConceptsTab,
     triePatternsTab,
     trieQuestionsTab,
+    triesPracticeTab,
   ],
 };

@@ -2,6 +2,7 @@ import { heapConceptsTab } from "./concept/concepts";
 import { pqTab } from "./concept/pq";
 import { cmpTab } from "./concept/cmp";
 import { iqTab } from "./questions/iq";
+import { heapsPracticeTab } from "./questions/practice";
 
 export const HEAPS_DS = {
   id: "heaps",
@@ -12,6 +13,7 @@ export const HEAPS_DS = {
     heapConceptsTab,
     pqTab,
     cmpTab,
-    iqTab
+    iqTab,
+    heapsPracticeTab,
   ]
 };

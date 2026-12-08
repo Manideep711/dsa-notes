@@ -1,6 +1,7 @@
 import { recursionTab } from "./concept/recursion";
 import { backtrackingTab } from "./concept/backtracking";
 import { btQuestionsTab } from "./questions/iq";
+import { recursionBacktrackingPracticeTab } from "./questions/practice";
 
 export const RECURSION_DS = {
   id: "recursion",
@@ -11,5 +12,6 @@ export const RECURSION_DS = {
     recursionTab,
     backtrackingTab,
     btQuestionsTab,
+    recursionBacktrackingPracticeTab,
   ],
 };
